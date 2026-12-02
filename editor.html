@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding Editor</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2eb;--white:#fffdfa;--ink:#514638;--muted:#968875;--gold:#b58b4c;--line:#e9e0d3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"El Messiri",sans-serif}
+header{height:64px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.logo{font:700 23px "Aref Ruqaa";color:#987443}
+.btn{border:0;border-radius:9px;padding:10px 16px;background:var(--gold);color:white;font:600 14px "El Messiri";cursor:pointer}.btn.light{background:#eee6da;color:#765c36}
+.layout{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.form{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.form h1{font:700 29px "Aref Ruqaa";margin:0;color:#896a3e}.sub{color:var(--muted);margin:3px 0 20px}.group{border-top:1px solid var(--line);padding:18px 0}.group h2{font-size:17px;margin:0 0 12px;color:#896a3e}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:13px;color:#8d7b64;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fffdfa;font:14px "El Messiri";color:var(--ink)}.field.full{grid-column:1/-1}.radio{display:flex;gap:9px;flex-wrap:wrap}.radio label{border:1px solid var(--line);padding:10px 13px;border-radius:10px;cursor:pointer}.side{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;height:max-content;position:sticky;top:84px}.side h3{font:700 21px "Aref Ruqaa";margin:0 0 10px}.side p{font-size:13px;color:var(--muted);line-height:1.8}.side .btn{width:100%;margin-top:9px}.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:1fr}header{padding:0 12px}}
+</style></head><body>
+<header><div class="logo">Nova Wedding <span style="font:12px 'El Messiri';color:#968875">/ EDITOR</span></div><div><button class="btn light" onclick="location.href='index.html'">رجوع للمشاريع</button></div></header>
+<main class="layout"><section class="form"><h1>تعديل بيانات الدعوة</h1><p class="sub">كل تعديل تحفظه يظهر في صفحة المعاينة المنفصلة.</p>
+<form id="editForm">
+<div class="group"><h2>بيانات العروسين</h2><div class="grid">
+<div class="field"><label>اسم العريس</label><input id="groom" required></div><div class="field"><label>اسم العروس</label><input id="bride" required></div>
+</div></div>
+<div class="group"><h2>تفاصيل المناسبة</h2><div class="grid">
+<div class="field"><label>تاريخ المناسبة</label><input id="dateISO" type="date" required></div><div class="field"><label>وقت الحفل</label><input id="time24" type="time" required></div>
+<div class="field"><label>النص الظاهر للتاريخ</label><input id="dateLabel" placeholder="مثال: الجمعة · 20 ديسمبر 2026"></div><div class="field"><label>النص الظاهر للوقت</label><input id="time" placeholder="من 8 مساءً حتى 12:00"></div>
+<div class="field"><label>اسم القاعة</label><input id="venue"></div><div class="field"><label>المدينة والدولة</label><input id="city"></div>
+</div></div>
+<div class="group"><h2>اختيار القالب</h2><div class="grid"><div class="field full"><label>التصميم</label><select id="template"><option value="cinematic">Cinematic Lake – السينمائي</option><option value="floral">Floral Romance – رومانسي زهري</option><option value="classic">Classic Gold – كلاسيكي ذهبي</option></select></div></div><p class="note">القوالب الثلاثة في V1 تستخدم محرك الدعوة السينمائي نفسه مع معالجات بصرية مختلفة. سنضيف خلفيات مستقلة ومكتبة قوالب كاملة لاحقاً.</p></div>
+<div class="group"><h2>حالة المشروع</h2><div class="radio"><label><input type="radio" name="status" value="draft"> مسودة</label><label><input type="radio" name="status" value="published"> منشورة (محلياً)</label></div></div>
+</form></section>
+<aside class="side"><h3>إجراءات المشروع</h3><p>احفظ بيانات العميل أولاً، ثم افتح المعاينة في صفحة مستقلة لمراجعة الدعوة على شاشة كاملة.</p>
+<button class="btn" onclick="saveProject()">حفظ التعديلات</button><button class="btn light" onclick="saveAndPreview()">حفظ وفتح المعاينة</button><button class="btn light" onclick="openPreview()">معاينة بدون حفظ</button>
+<div class="note">V1 تحفظ المشاريع داخل هذا المتصفح باستخدام Local Storage. النشر العام والمزامنة السحابية وربط RSVP بقاعدة البيانات ستكون في المرحلة التالية.</div></aside></main>
+<script>
+const KEY='nova_wedding_projects_v1',id=new URLSearchParams(location.search).get('id');
+function all(){return JSON.parse(localStorage.getItem(KEY)||'[]')}
+let projects=all(),p=projects.find(x=>x.id===id);
+if(!p){alert('المشروع غير موجود في هذا المتصفح');location.href='index.html'}
+function val(k){return document.getElementById(k).value}
+function populate(){
+ const d=p.data||{};['groom','bride','dateISO','time24','dateLabel','time','venue','city'].forEach(k=>document.getElementById(k).value=d[k]||'');
+ document.getElementById('template').value=p.template||'cinematic';
+ const status=document.querySelector(`input[name="status"][value="${p.status||'draft'}"]`);if(status)status.checked=true;
+}
+function saveProject(){
+ p.data={groom:val('groom'),bride:val('bride'),dateISO:val('dateISO'),time24:val('time24'),dateLabel:val('dateLabel'),time:val('time'),venue:val('venue'),city:val('city')};
+ p.title=`${p.data.groom} & ${p.data.bride}`;p.template=val('template');p.status=document.querySelector('input[name="status"]:checked')?.value||'draft';p.updated=new Date().toISOString();
+ localStorage.setItem(KEY,JSON.stringify(projects));alert('تم حفظ بيانات الدعوة في هذا المتصفح.');
+}
+function saveAndPreview(){saveProject();openPreview()}
+function openPreview(){window.open('preview.html?id='+encodeURIComponent(id),'_blank')}
+populate();
+</script></body></html>
