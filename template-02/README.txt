@@ -1,5 +1,33 @@
-Nova Wedding Template 02 — Editor Update V2
-Replace template-02/template2-editor.html and template-02/invitation-template-2.html with these files.
-Keep existing assets/royal-hero-garden.png and the 15 PNG assets in assets/.
-Features: theme presets and custom page/card/text/accent colors; font selector; per-decoration enable/size/opacity; falling petals/snow/sparkles with density, opacity and speed; optional intro MP4 URL.
-Important: data uses localStorage, so editor and preview must be opened on the same browser/device and same GitHub Pages origin. Upload the MP4 separately and provide its raw GitHub Pages URL. The CSS envelope is a fallback; final cinematic envelope MP4 is not included yet.
+NOVA WEDDING — THE FOUNTAIN / TEMPLATE 02 — V1
+
+Upload these two files into your GitHub repository folder:
+  template-02/template2-editor.html
+  template-02/invitation-template-2.html
+
+Keep your existing template-02/assets folder. The current hero fallback points to:
+  assets/royal-hero-garden.png
+
+Recommended media files to add later:
+  assets/fountain-hero.jpg      (replace the current hero fallback with your fountain scene)
+  assets/glimpse-01.jpg
+  assets/glimpse-02.jpg
+  assets/story.jpg
+  assets/accommodation.jpg
+  assets/couple-final.jpg
+  assets/intro-envelope.mp4    (optional cinematic intro video)
+  assets/wedding-music.mp3
+
+HOW TO USE
+1. Open https://YOUR-USERNAME.github.io/YOUR-REPO/template-02/template2-editor.html
+2. Enter names, date, time, venue, map, copy, event schedule and FAQ.
+3. Upload image files from the editor or provide a relative media URL.
+4. Choose Royal Envelope, Cinematic Video, or Direct Reveal.
+5. Upload music or provide a relative audio URL.
+6. Save & Preview. The editor opens invitation-template-2.html as the preview. Use the same browser/device.
+
+IMPORTANT LIMITATIONS
+- Editor data is stored in browser localStorage on the same GitHub Pages origin. It is not cloud storage and is not shared across devices/browsers.
+- Uploaded photos/music are stored as browser data URLs. Very large files may exceed browser storage limits; for production, upload media into assets and use relative paths.
+- Cinematic Video mode requires a real MP4 file. The included Royal Envelope is a CSS interactive prototype, not a rendered frame-by-frame video.
+- RSVP form is visual only; no guest database/backend is connected yet.
+- The supplied existing hero image is only a fallback. For a faithful fountain hero, upload the exact fountain artwork/photo from the reference workflow.
