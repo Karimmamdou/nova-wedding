@@ -37,6 +37,8 @@ main{position:relative;z-index:2;padding-bottom:0}
 :root{--names-font:"Great Vibes";--heading-font:"Cormorant Garamond";--body-font:"Cormorant Garamond";--names-size:clamp(56px,15vw,104px);--heading-size:clamp(36px,9vw,54px);--body-size:20px}
 body{font-family:var(--body-font),serif}
 .hero-names,.footer-names{font-family:var(--names-font),cursive!important;font-size:var(--names-size)!important;line-height:1.2}
+/* V1.3.1 fix: show the couple names over the hero background. */
+.hero-names{display:block!important;visibility:visible!important;opacity:1;position:relative;z-index:3;unicode-bidi:plaintext;overflow-wrap:anywhere;}
 .section-title{font-family:var(--heading-font),serif!important;font-size:var(--heading-size)!important}
 .body-copy{font-family:var(--body-font),serif!important;font-size:var(--body-size)!important}
 body.arabic-mode{direction:rtl;text-align:right;font-family:var(--body-font),serif}
