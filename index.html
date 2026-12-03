@@ -1,50 +1,17 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nova Wedding | Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f2eb;--panel:#fffdfa;--ink:#514638;--muted:#968875;--gold:#b58b4c;--line:#e9e0d3;--green:#56836b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"El Messiri",sans-serif}
-.top{height:68px;background:#fffdfa;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:3}
-.brand{font:700 25px "Aref Ruqaa";color:#9b7948}.brand small{font:12px "El Messiri";color:var(--muted);margin-right:8px}
-.wrap{max-width:1180px;margin:32px auto;padding:0 20px}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}.heading h1{font:700 32px "Aref Ruqaa";margin:0;color:#896a3e}.heading p{margin:4px 0;color:var(--muted)}
-.btn{border:0;border-radius:10px;padding:11px 18px;background:var(--gold);color:white;font:600 15px "El Messiri";cursor:pointer}.btn.secondary{background:#eee6da;color:#765c36}.btn.danger{background:#f7e8e5;color:#a55348}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.stat,.panel,.project{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.stat span{display:block;color:var(--muted);font-size:13px}.stat b{font:700 30px "Aref Ruqaa";color:#9b7948}
-.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0}.search{border:1px solid var(--line);border-radius:10px;background:white;padding:11px 14px;font:14px "El Messiri";width:min(100%,320px)}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{padding:0;overflow:hidden}.thumb{height:160px;background:linear-gradient(140deg,#e9decc,#87917d 45%,#e5d0b6);display:grid;place-items:center;color:white;font:30px "Aref Ruqaa";position:relative}.thumb.floral{background:linear-gradient(140deg,#ead7d8,#b88c91,#f1e7d8)}.thumb.classic{background:linear-gradient(140deg,#d8c49b,#7b694d,#efe2c6)}.pbody{padding:16px}.pbody h3{margin:0;font-size:20px}.meta{color:var(--muted);font-size:13px;margin:3px 0 13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{padding:8px 12px;font-size:13px}
-.empty{padding:42px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:16px;display:none}
-@media(max-width:800px){.projects{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.projects,.stats{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.top{padding:0 15px}}
-</style></head><body>
-<header class="top"><div class="brand">Nova Wedding <small>ADMIN STUDIO</small></div><div style="font-size:13px;color:#968875">لوحة إدارة الدعوات</div></header>
-<main class="wrap">
- <div class="heading"><div><h1>إدارة الدعوات</h1><p>أنشئ دعوات العملاء وعدّلها وانشر معاينتها من مكان واحد.</p></div><button class="btn" onclick="newProject()">＋ إنشاء دعوة جديدة</button></div>
- <section class="stats"><div class="stat"><span>إجمالي المشاريع</span><b id="total">0</b></div><div class="stat"><span>مسودات</span><b id="drafts">0</b></div><div class="stat"><span>منشورة (محلياً)</span><b id="published">0</b></div></section>
- <div class="toolbar"><h2 style="font:700 24px 'Aref Ruqaa';margin:0">مشاريع العملاء</h2><input id="search" class="search" placeholder="ابحث باسم العروسين..." oninput="render()"></div>
- <div id="projects" class="projects"></div><div id="empty" class="empty">لا توجد دعوات بعد. ابدأ بإنشاء أول دعوة.</div>
-</main>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding V2 — Admin Studio</title><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f6f2eb;--card:#fffdfa;--ink:#514638;--muted:#968875;--gold:#b58b4c;--line:#e9e0d3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"El Messiri",sans-serif}.top{background:#fffdfa;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4}.logo{font:700 26px "Aref Ruqaa";color:#987443}.wrap{max-width:1180px;margin:30px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#2b211b,#6e5335);color:#fff;padding:30px;border-radius:20px;margin-bottom:20px}.hero h1{font:700 34px "Aref Ruqaa";margin:0}.hero p{color:#eadcc7;margin:6px 0 0}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.tile,.panel,.project{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.tile a{color:inherit;text-decoration:none;display:block}.tile b{display:block;font-size:18px;color:#896a3e}.tile span{font-size:12px;color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:0;border-radius:9px;padding:10px 16px;background:var(--gold);color:white;font:600 14px "El Messiri";cursor:pointer}.btn.alt{background:#eee6da;color:#765c36}.btn.red{background:#f7e8e5;color:#a55348}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.project h3{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{padding:7px 11px;font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:#fff}@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}} 
+</style></head><body><header class="top"><div class="logo">Nova Wedding <small style="font:12px 'El Messiri';color:#968875">V2 · ADMIN STUDIO</small></div><span class="muted">مساحة إدارة القوالب والدعوات</span></header><main class="wrap"><section class="hero"><h1>مرحباً بك في Nova Studio</h1><p>إدارة مستقلة للانترو، القوالب، الوسائط، ومشاريع العملاء.</p></section><section class="tiles">
+<div class="tile"><a href="intro-studio.html"><b>✉ Intro Manager</b><span>إضافة صور الانترو وترتيب المشاهد</span></a></div>
+<div class="tile"><a href="template-studio.html"><b>✧ Template Manager</b><span>الخلفية والخطوط والزخارف</span></a></div>
+<div class="tile"><a href="media-studio.html"><b>♫ Media Manager</b><span>الموسيقى والصور والملفات</span></a></div>
+<div class="tile"><a href="README.html"><b>ⓘ دليل التشغيل</b><span>طريقة الاستخدام وحدود النسخة</span></a></div></section>
+<section class="panel"><div class="row"><div><h2 style="margin:0;font:700 25px 'Aref Ruqaa';color:#896a3e">دعوات العملاء</h2><div class="muted">كل دعوة لها بيانات مستقلة ورابط معاينة خاص بها.</div></div><button class="btn" onclick="createProject()">＋ دعوة جديدة</button></div><div id="projects" class="projects"></div><div id="empty" class="empty" hidden>لا توجد دعوات بعد. أنشئ أول دعوة.</div></section></main>
 <script>
-const KEY='nova_wedding_projects_v1';
-const starter=[
-{id:'demo',title:'آدم & سلمى',template:'cinematic',status:'draft',updated:new Date().toISOString(),data:{groom:'آدم',bride:'سلمى',dateLabel:'الجمعة · 20 نوفمبر 2026',dateISO:'2026-11-20',time:'من 8:00 مساءً حتى 12:00',time24:'20:00',venue:'قاعة ...',city:'الرياض، المملكة العربية السعودية'}}
-];
-function getAll(){try{return JSON.parse(localStorage.getItem(KEY))||starter}catch(e){return starter}}
-function saveAll(a){localStorage.setItem(KEY,JSON.stringify(a))}
-if(!localStorage.getItem(KEY))saveAll(starter);
-function render(){
- const q=(document.getElementById('search').value||'').trim();
- const all=getAll(),filtered=all.filter(p=>(p.title+' '+p.data.groom+' '+p.data.bride).includes(q));
- document.getElementById('total').textContent=all.length;
- document.getElementById('drafts').textContent=all.filter(p=>p.status==='draft').length;
- document.getElementById('published').textContent=all.filter(p=>p.status==='published').length;
- document.getElementById('empty').style.display=filtered.length?'none':'block';
- document.getElementById('projects').innerHTML=filtered.map(p=>`<article class="project"><div class="thumb ${p.template}">${p.template==='floral'?'❀':p.template==='classic'?'✧':'آ & س'}</div><div class="pbody"><h3>${esc(p.title)}</h3><div class="meta">${templateName(p.template)} · ${p.status==='published'?'منشورة':'مسودة'} · ${new Date(p.updated).toLocaleDateString('ar-EG')}</div><div class="actions"><button class="btn" onclick="editProject('${p.id}')">تعديل</button><button class="btn secondary" onclick="previewProject('${p.id}')">معاينة</button><button class="btn danger" onclick="removeProject('${p.id}')">حذف</button></div></div></article>`).join('');
-}
-function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function templateName(t){return ({cinematic:'Cinematic Lake',floral:'Floral Romance',classic:'Classic Gold'})[t]||t}
-function newProject(){const id='w_'+Date.now();const all=getAll();all.unshift({id,title:'دعوة جديدة',template:'cinematic',status:'draft',updated:new Date().toISOString(),data:{groom:'اسم العريس',bride:'اسم العروس',dateLabel:'تاريخ المناسبة',dateISO:'2027-01-01',time:'من 8 مساءً',time24:'20:00',venue:'اسم القاعة',city:'المدينة'}});saveAll(all);location.href='editor.html?id='+id}
-function editProject(id){location.href='editor.html?id='+encodeURIComponent(id)}
-function previewProject(id){window.open('preview.html?id='+encodeURIComponent(id),'_blank')}
-function removeProject(id){if(!confirm('هل تريد حذف هذه الدعوة؟'))return;saveAll(getAll().filter(p=>p.id!==id));render()}
-render();
+const KEY='nova_wedding_projects_v2';
+function all(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function createProject(){let id='nw_'+Date.now();let a=all();a.unshift({id,title:'دعوة جديدة',status:'draft',introId:'default',templateId:'default',data:{groom:'اسم العريس',bride:'اسم العروس',date:'2027-01-01',dateText:'التاريخ',time:'الوقت',venue:'اسم القاعة',city:'المدينة',message:'يسعدنا دعوتكم لمشاركتنا فرحتنا',dressCode:'',locationUrl:''},style:{nameFont:'Aref Ruqaa',bodyFont:'El Messiri',nameColor:'#fff4dc',accent:'#c9a96e',nameSize:48},media:{musicId:''},updated:new Date().toISOString()});save(a);location.href='invitation-editor.html?id='+id}
+function render(){let a=all();document.getElementById('empty').hidden=!!a.length;document.getElementById('projects').innerHTML=a.map(p=>`<article class="project"><h3>${esc(p.data?.groom)} & ${esc(p.data?.bride)}</h3><div class="muted">${esc(p.data?.dateText||p.data?.date)} · ${p.status==='published'?'منشورة':'مسودة'}</div><div class="actions"><button class="btn" onclick="location.href='invitation-editor.html?id=${encodeURIComponent(p.id)}'">تعديل</button><button class="btn alt" onclick="window.open('invitation.html?id=${encodeURIComponent(p.id)}','_blank')">معاينة</button><button class="btn red" onclick="removeP('${p.id}')">حذف</button></div></article>`).join('')}
+function removeP(id){if(confirm('حذف الدعوة؟')){save(all().filter(x=>x.id!==id));render()}}render();
 </script></body></html>
