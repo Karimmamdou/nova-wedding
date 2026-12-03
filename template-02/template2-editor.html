@@ -31,7 +31,13 @@
 <section class="panel"><h2>الموسيقى</h2><div class="grid">
 <div class="field"><label>رفع ملف موسيقى MP3 / M4A</label><input id="musicFile" type="file" accept="audio/*"></div>
 <div class="field"><label>أو رابط ملف صوتي</label><input id="musicUrl" placeholder="assets/wedding-music.mp3"></div>
-</div><p class="hint">التشغيل يبدأ بعد تفاعل المستخدم مع الانترو احتراماً لسياسات تشغيل الصوت في المتصفحات.</p></section>
+</div><p class="hint">التشغيل يبدأ عند ضغط الضيف على زر فتح الدعوة. للملفات الكبيرة، ارفع ملف MP3 داخل assets واكتب مساره في خانة الرابط لتجنب امتلاء مساحة المتصفح.</p></section>
+<section class="panel"><h2>البتلات المتساقطة — Falling Petals</h2><div class="grid">
+<div class="field"><label>تشغيل / إيقاف البتلات</label><select id="petalsEnabled"><option value="true">تشغيل</option><option value="false">إيقاف</option></select></div>
+<div class="field"><label>كثافة البتلات (0–100)</label><input id="petalsAmount" type="number" min="0" max="100" step="1" value="45"></div>
+<div class="field"><label>سرعة التساقط (0.2–3)</label><input id="petalsSpeed" type="number" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="field"><label>الشفافية (10–100%)</label><input id="petalsOpacity" type="number" min="10" max="100" step="1" value="55"></div>
+</div><p class="hint">تحكم في تشغيل البتلات وكثافتها وسرعتها ودرجة ظهورها. احفظ التعديلات ثم افتح المعاينة.</p></section>
 <section class="panel"><h2>معلومات الأحداث</h2><div class="grid">
 <div class="field"><label>الحدث الأول</label><input id="event1" value="Guest Arrival · 5:30 PM"></div><div class="field"><label>الحدث الثاني</label><input id="event2" value="The Ceremony · 6:30 PM"></div>
 <div class="field"><label>الحدث الثالث</label><input id="event3" value="Dinner · 8:00 PM"></div><div class="field"><label>الحدث الرابع</label><input id="event4" value="First Dance · 9:30 PM"></div>
@@ -42,7 +48,7 @@
 </main>
 <script>
 const KEY='nova_fountain_invitation_v1';
-const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','story','storyTitle','eventsTitle','accommodation','gifts','introMode','introButtonText','introSequenceURL','heroMediaMode','heroVideoURL','musicUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a'];
+const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','story','storyTitle','eventsTitle','accommodation','gifts','introMode','introButtonText','introSequenceURL','heroMediaMode','heroVideoURL','musicUrl','petalsEnabled','petalsAmount','petalsSpeed','petalsOpacity','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a'];
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 async function toData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
 async function saveData(){let d=read();ids.forEach(id=>{let el=document.getElementById(id);d[id]=el.type==='checkbox'?el.checked:el.value});
