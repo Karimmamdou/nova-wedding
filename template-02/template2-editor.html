@@ -29,6 +29,19 @@
 <div class="field"><label>رابط فيديو الانترو MP4 (اختياري لنمط الفيديو)</label><input id="introVideo" placeholder="assets/intro-envelope.mp4"></div>
 <div class="field"><label>صورة غلاف الانترو (اختياري)</label><input id="introPoster" placeholder="assets/intro-poster.jpg"></div>
 </div><p class="hint">Royal Envelope يعرض ظرفاً تفاعلياً بختم شمع. نمط Cinematic Video يشغّل ملف MP4 عند الضغط، ثم ينتقل للدعوة عند انتهاء الفيديو. ملف الفيديو النهائي يُضاف لاحقاً.</p></section>
+<section class="panel"><h2>تأثير البتلات المتساقطة</h2>
+<div class="grid">
+<div class="field"><label><input id="petalsEnabled" type="checkbox" checked style="width:auto;accent-color:#92713f"> تشغيل البتلات</label><p class="hint">يمكن إيقاف التأثير بالكامل من هنا.</p></div>
+<div class="field"><label>شفافية البتلات: <strong id="opacityValue">55%</strong></label><input id="petalOpacity" type="range" min="5" max="100" value="55" oninput="opacityValue.textContent=this.value+'%'"></div>
+<div class="field"><label>سرعة التساقط: <strong id="speedValue">1.0×</strong></label><input id="petalSpeed" type="range" min="3" max="25" value="10" oninput="speedValue.textContent=(this.value/10).toFixed(1)+'×'"></div>
+<div class="field"><label>كمية البتلات: <strong id="amountValue">45</strong></label><input id="petalAmount" type="range" min="10" max="90" value="45" oninput="amountValue.textContent=this.value"></div>
+</div><p class="hint">السرعة والشفافية والكمية تظهر فوراً في معاينة الدعوة بعد الحفظ. الإعدادات مستقلة لكل دعوة.</p></section>
+<section class="panel"><h2>حركة النافورة والإضاءة السينمائية</h2><div class="grid">
+<div class="field"><label><input id="waterEnabled" type="checkbox" checked style="width:auto;accent-color:#92713f"> تشغيل تموجات المياه</label></div>
+<div class="field"><label>قوة حركة المياه: <strong id="waterValue">متوسطة</strong></label><input id="waterStrength" type="range" min="0" max="100" value="45" oninput="waterValue.textContent=this.value<20?'هادئة':this.value<65?'متوسطة':'قوية'"></div>
+<div class="field"><label><input id="lightEnabled" type="checkbox" checked style="width:auto;accent-color:#92713f"> تشغيل وهج الضوء الذهبي</label></div>
+<div class="field"><label>شدة وهج الضوء: <strong id="glowValue">45%</strong></label><input id="glowStrength" type="range" min="0" max="100" value="45" oninput="glowValue.textContent=this.value+'%'"></div>
+</div><p class="hint">التأثيرات دي بتظهر فوق صورة النافورة، من غير ما تغيّر الصورة الأصلية.</p></section>
 <section class="panel"><h2>الموسيقى</h2><div class="grid">
 <div class="field"><label>رفع ملف موسيقى MP3 / M4A</label><input id="musicFile" type="file" accept="audio/*"></div>
 <div class="field"><label>أو رابط ملف صوتي</label><input id="musicUrl" placeholder="assets/wedding-music.mp3"></div>
@@ -43,12 +56,17 @@
 </main>
 <script>
 const KEY='nova_fountain_invitation_v1';
-const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','story','storyTitle','eventsTitle','accommodation','gifts','introMode','monogram','introVideo','introPoster','musicUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a'];
+const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','story','storyTitle','eventsTitle','accommodation','gifts','introMode','monogram','introVideo','introPoster','musicUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a','petalsEnabled','petalOpacity','petalSpeed','petalAmount','waterEnabled','waterStrength','lightEnabled','glowStrength'];
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 async function toData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-async function saveData(){let d=read();ids.forEach(id=>d[id]=document.getElementById(id).value);
+async function saveData(){let d=read();ids.forEach(id=>{let el=document.getElementById(id);d[id]=el.type==='checkbox'?el.checked:el.value});
 for(let [id,key] of [['heroFile','heroImage'],['storyFile','storyImage'],['stayFile','stayImage'],['closingFile','closingImage'],['musicFile','musicData']]){let f=document.getElementById(id).files[0];if(f)d[key]=await toData(f)}
 localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ بنجاح — افتح المعاينة من نفس المتصفح.'}
 function saveAndPreview(){saveData().then(()=>window.open('invitation-template-2.html','_blank'))}
-let old=read();ids.forEach(id=>{if(old[id]!==undefined)document.getElementById(id).value=old[id]});
+let old=read();ids.forEach(id=>{if(old[id]!==undefined){let el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+if(document.getElementById('petalOpacity'))opacityValue.textContent=document.getElementById('petalOpacity').value+'%';
+if(document.getElementById('petalSpeed'))speedValue.textContent=(document.getElementById('petalSpeed').value/10).toFixed(1)+'×';
+if(document.getElementById('petalAmount'))amountValue.textContent=document.getElementById('petalAmount').value;
+if(document.getElementById('waterStrength'))waterValue.textContent=Number(document.getElementById('waterStrength').value)<20?'هادئة':Number(document.getElementById('waterStrength').value)<65?'متوسطة':'قوية';
+if(document.getElementById('glowStrength'))glowValue.textContent=document.getElementById('glowStrength').value+'%';
 </script></body></html>

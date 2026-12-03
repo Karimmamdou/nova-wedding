@@ -4,14 +4,50 @@
 <style>
 :root{--paper:#f7f1e5;--ink:#5d4a35;--gold:#a9854e;--green:#343b2d;--pale:#e7dcc7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",serif}.serif{font-family:"Cormorant Garamond",serif}.script{font-family:"Great Vibes",cursive}.arabic{font-family:"Amiri",serif}.intro{position:fixed;inset:0;z-index:30;background:#eee6d7;display:grid;place-items:center;transition:opacity 1s,visibility 1s;overflow:hidden}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}.envelope{position:relative;width:min(88vw,470px);aspect-ratio:.76;background:#f8f3e9;box-shadow:0 28px 80px #392d1b38;overflow:hidden;cursor:pointer;border:1px solid #d8c9ac}.envelope:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff15 0 2px,transparent 2px 7px),radial-gradient(ellipse at 50% 45%,#fffdf8,#eee4d1)}.emboss{position:absolute;inset:7%;border:1px solid #d8c9a8;outline:1px solid #e5dac5;outline-offset:7px;opacity:.75}.emboss:before,.emboss:after{content:"❧";position:absolute;color:#b8a47d;font-size:42px}.emboss:before{top:2%;left:4%}.emboss:after{bottom:2%;right:4%;transform:rotate(180deg)}.flap{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf8,#e8ddc8);clip-path:polygon(0 0,100% 0,50% 58%);filter:drop-shadow(0 8px 7px #79613d33)}.seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#d9b76f,#a77835 58%,#785024);border:5px ridge #e4c98d;color:#fff1d0;font:28px "Cormorant Garamond";box-shadow:0 7px 18px #4b321d55;z-index:3}.introCopy{position:absolute;bottom:8%;text-align:center;color:#89724d;letter-spacing:.2em;font-size:12px}.openHint{display:block;margin-top:12px;letter-spacing:.08em;border:1px solid #b99c6a;padding:10px 22px;background:#f8f3e9;color:#725832;font:13px "El Messiri";cursor:pointer}.videoIntro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.hero{height:100svh;min-height:690px;position:relative;display:flex;align-items:flex-start;justify-content:center;text-align:center;color:#fff5e4;overflow:hidden;background:#35402f}.heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c241b40 0%,#1d211b10 42%,#181d1770 100%)}.heroContent{position:relative;z-index:1;padding:10vh 18px 35px;width:100%;text-shadow:0 2px 15px #25201665}.eyebrow{letter-spacing:.35em;font-size:12px;text-transform:uppercase}.couple{font:clamp(48px,12vw,86px) "Great Vibes";line-height:1.1;margin:12px 0;color:#f8e9c8}.heroDate{font-size:13px;letter-spacing:.3em;text-transform:uppercase}.heroBottom{position:absolute;z-index:2;bottom:5%;left:0;right:0;letter-spacing:.3em;font-size:11px}.sound{position:fixed;right:16px;bottom:18px;z-index:20;border:1px solid #b89c6b;background:#f8f1e4d9;color:#70552e;border-radius:50%;width:42px;height:42px;font-size:17px}
 .section{position:relative;padding:75px 20px;text-align:center;background:var(--paper);overflow:hidden}.section:nth-child(even){background:#f3ecdf}.smallcaps{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#a68a5a}.heading{font:clamp(34px,8vw,48px) "Great Vibes";color:#98794a;margin:8px 0 25px}.subheading{font:italic 18px "Cormorant Garamond";color:#89785e}.rule{width:90px;height:1px;background:#b89b68;margin:20px auto;position:relative}.rule:after{content:"✦";position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:inherit;color:#aa8b59;padding:0 10px;background:var(--paper)}.countGrid{max-width:560px;margin:30px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.count{border:1px solid #dfd1b7;padding:17px 5px;background:#fbf8f0}.count b{display:block;font:30px "Cormorant Garamond";color:#927346}.count span{font-size:10px;letter-spacing:.14em;text-transform:uppercase}.glimpse{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:650px;margin:30px auto}.glimpse img{width:100%;height:230px;object-fit:cover}.journey{max-width:700px;margin:auto;position:relative;padding:35px 20px 15px;background:linear-gradient(90deg,#f7f1e5,#fbf8f0,#f7f1e5);border:1px solid #e5d8c0}.journey:before,.journey:after{content:"";position:absolute;top:0;bottom:0;width:70px;background:repeating-linear-gradient(90deg,#c5a66e,#e7d5b0 6px,#b18d55 12px);opacity:.3}.journey:before{left:0}.journey:after{right:0}.journeyInner{position:relative;z-index:1}.journeyPhoto{width:min(75%,390px);height:220px;object-fit:cover;margin:10px auto 25px;display:block}.timeline{max-width:600px;margin:35px auto;text-align:left}.timeItem{display:grid;grid-template-columns:80px 1fr;gap:15px;padding:15px 0;border-bottom:1px solid #dfd1b7}.timeItem time{font-size:12px;letter-spacing:.12em;color:#a1814d}.timeItem h3{font:italic 24px "Cormorant Garamond";margin:0;color:#927346}.timeItem p{font:14px "El Messiri";margin:3px 0;color:#8d806c}.detailsCard{max-width:620px;margin:auto;background:#fbf8f0;border:1px solid #cdb98f;padding:35px 22px;position:relative;outline:1px solid #e0d2b6;outline-offset:6px}.detailsCard:before,.detailsCard:after{content:"❧";position:absolute;color:#b29560;font-size:38px}.detailsCard:before{top:4px;left:10px}.detailsCard:after{bottom:4px;right:10px;transform:rotate(180deg)}.detailsDate{font:italic 26px "Cormorant Garamond";margin:15px}.pill{display:inline-block;border:1px solid #d7c6a4;border-radius:30px;padding:9px 18px;margin:6px;color:#8a7046;text-decoration:none;font:12px "El Messiri"}.photoWide{width:min(100%,540px);height:250px;object-fit:cover;margin:22px auto 10px}.textBlock{max-width:520px;margin:auto;font:16px/1.8 "Cormorant Garamond";font-style:italic}.giftBox{max-width:560px;margin:auto;background:#fbf8f0;border-radius:50px 50px 8px 8px;padding:38px 28px;border:1px solid #e2d4bb}.faq{max-width:620px;margin:20px auto;text-align:left}.faq details{border-bottom:1px solid #dfd1b7;padding:14px}.faq summary{font:italic 21px "Cormorant Garamond";color:#8f7146;cursor:pointer}.faq p{font:14px/1.8 "El Messiri";color:#847760}.rsvp{max-width:550px;margin:auto;background:#fbf8f0;padding:25px;border:1px solid #e2d4bb;border-radius:4px}.rsvp input,.rsvp select,.rsvp textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #e1d4be;background:#fffdf8;font:14px "El Messiri";color:#594a37}.send{border:0;background:#8b6837;color:#fff7e9;padding:12px 28px;border-radius:3px;font:14px "El Messiri";margin-top:10px}.closing{background:#7c5b35;color:#fff3dd;padding:65px 20px;text-align:center}.closing img{width:170px;height:190px;object-fit:cover;border-radius:50%;filter:sepia(.12);border:5px solid #e5d4b2}.closing .couple{font-size:48px;margin:18px}.footnote{font:12px "El Messiri";opacity:.75;letter-spacing:.1em}
+
+
+/* Cinematic finish: layered light, fountain shimmer, and tactile envelope reveal */
+.hero{isolation:isolate}
+.heroImg{transform:scale(1.035);animation:heroBreath 22s ease-in-out infinite alternate;filter:saturate(.92) contrast(1.04)}
+@keyframes heroBreath{from{transform:scale(1.035) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(0,-1.2%,0)}}
+.heroGlow{position:absolute;z-index:1;inset:-15%;pointer-events:none;opacity:var(--glow-alpha,.45);background:radial-gradient(ellipse at 50% 20%,#ffe7b36b 0%,#f1d19a20 23%,transparent 55%);mix-blend-mode:screen;animation:glowDrift 12s ease-in-out infinite alternate}
+@keyframes glowDrift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,2%,0) scale(1.12)}}
+.heroVignette{position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#10170f42 100%),linear-gradient(180deg,#1a21172b,transparent 25%,transparent 65%,#17201675)}
+#waterCanvas{position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:43%;pointer-events:none;opacity:.75;mix-blend-mode:screen}
+.heroContent,.heroBottom{z-index:3}
+.intro{background:radial-gradient(ellipse at 50% 42%,#fffaf0 0%,#e9dfce 68%,#d7c8ad 100%)}
+.envelope{border-radius:3px;transform:perspective(1100px) rotateX(0);transition:transform 1.1s cubic-bezier(.2,.7,.15,1),filter 1s;box-shadow:0 32px 85px #392d1b40,0 3px 8px #fff inset}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff9 48%,transparent 63%);transform:translateX(-130%);animation:envelopeSheen 5s ease-in-out infinite;pointer-events:none}
+@keyframes envelopeSheen{0%,55%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+.flap{transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.2,.7,.15,1);backface-visibility:hidden}
+.seal{transition:transform .7s,opacity .6s;animation:sealPulse 3.5s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{filter:drop-shadow(0 0 0 #d9b76f00)}50%{filter:drop-shadow(0 0 12px #d9b76f88)}}
+.intro.opening .flap{transform:rotateX(180deg);z-index:2}
+.intro.opening .seal{transform:translate(-50%,-50%) scale(1.3);opacity:0}
+.intro.opening .envelope{transform:perspective(1100px) translateY(20px) scale(1.04);filter:brightness(1.06)}
+.intro.opening .introCopy{opacity:0;transition:opacity .3s}
+.section{isolation:isolate}
+.section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;background-image:radial-gradient(#b79a6840 .7px,transparent .7px);background-size:13px 13px}
+.section:nth-of-type(odd):after{content:"✧     ❦     ✧";position:absolute;top:22px;left:0;right:0;color:#b69a6c;opacity:.32;letter-spacing:1.1em;font-size:13px;pointer-events:none}
+.heading{text-shadow:0 1px 0 #fff9}
+.glimpse img,.journeyPhoto,.photoWide{box-shadow:0 14px 35px #4c3b241f;border:5px solid #fffaf0;outline:1px solid #dfd0b5}
+.glimpse img:first-child{transform:translateY(12px)}
+.glimpse img:last-child{transform:translateY(-5px)}
+.detailsCard{box-shadow:0 15px 35px #6c55301a}
+.count{box-shadow:0 5px 16px #66502a0a}
+@media(prefers-reduced-motion:reduce){.heroImg,.heroGlow,.envelope:after,.seal{animation:none!important}.flap,.seal,.envelope{transition:none!important}}
+
+#petalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 @media(max-width:600px){.hero{min-height:640px}.heroContent{padding-top:12vh}.glimpse{grid-template-columns:1fr 1fr}.glimpse img{height:175px}.journey:before,.journey:after{width:35px}.countGrid{gap:5px}.count{padding:13px 2px}.count b{font-size:25px}.section{padding:62px 17px}}
 </style></head><body>
+<canvas id="petalCanvas" aria-hidden="true"></canvas>
 <div class="intro" id="intro">
   <div class="envelope" id="envelope"><div class="emboss"></div><div class="flap"></div><div class="seal" id="seal">A · M</div></div>
   <video class="videoIntro" id="introVideo" playsinline></video>
   <div class="introCopy" id="introCopy">A SOCIETY NEWS · AN UNMISSABLE EVENT<br><button class="openHint" onclick="openInvite()">OPEN YOUR INVITATION</button></div>
 </div>
 <section class="hero">
+  <canvas id="waterCanvas" aria-hidden="true"></canvas><div class="heroGlow" aria-hidden="true"></div><div class="heroVignette" aria-hidden="true"></div>
   <img class="heroImg" id="heroImage" src="assets/royal-hero-garden.png" alt="">
   <div class="heroContent"><div class="eyebrow">WE'RE GETTING MARRIED</div><div class="couple" id="heroNames">Adam &amp; Maria</div><div class="heroDate" id="heroDate">22ND NOVEMBER 2026</div></div>
   <div class="heroBottom">CONFIRM ATTENDANCE</div>
@@ -41,8 +77,55 @@ const dateVal=d.dateISO?new Date(d.dateISO).getTime():new Date('2027-11-22T19:00
 const intro=document.getElementById('intro'),vid=document.getElementById('introVideo'),copy=document.getElementById('introCopy');document.getElementById('seal').textContent=val('monogram','A · M');
 if(val('introMode','envelope')==='video'&&d.introVideo){vid.src=d.introVideo;vid.style.display='block';if(d.introPoster)vid.poster=d.introPoster;document.getElementById('envelope').style.display='none'}else if(val('introMode','envelope')==='instant'){document.getElementById('envelope').style.display='none';copy.innerHTML='<button class="openHint" onclick="openInvite()">OPEN YOUR INVITATION</button>'}
 let music=document.getElementById('music');if(d.musicData)music.src=d.musicData;else if(d.musicUrl)music.src=d.musicUrl;let playing=false;
-function openInvite(){if(val('introMode','envelope')==='video'&&vid.src){vid.play().catch(()=>{});vid.onended=()=>{intro.classList.add('hidden');startMusic()};copy.style.display='none';return}intro.classList.add('hidden');startMusic()}
+function openInvite(){if(val('introMode','envelope')==='video'&&vid.src){vid.play().catch(()=>{});vid.onended=()=>{intro.classList.add('hidden');startMusic()};copy.style.display='none';return}
+intro.classList.add('opening');setTimeout(()=>{intro.classList.add('hidden');startMusic();document.querySelector('.hero').scrollIntoView({behavior:'smooth'})},1050)}
 document.getElementById('envelope').addEventListener('click',openInvite);function startMusic(){if(music.src){music.play().then(()=>{playing=true;document.getElementById('soundBtn').textContent='♫'}).catch(()=>{})}}
 document.getElementById('soundBtn').onclick=()=>{if(!music.src)return;if(playing){music.pause();playing=false;document.getElementById('soundBtn').textContent='♪'}else{music.play().then(()=>{playing=true;document.getElementById('soundBtn').textContent='♫'}).catch(()=>{})}};
+
+// Per-invitation falling petals: settings are saved by this invitation's editor.
+(function(){
+ const canvas=document.getElementById('petalCanvas'),ctx=canvas.getContext('2d');
+ const enabled=d.petalsEnabled===undefined?true:!!d.petalsEnabled;
+ const opacity=(Number(d.petalOpacity??55)/100);
+ const speed=Number(d.petalSpeed??10)/10;
+ const amount=Math.max(10,Math.min(90,Number(d.petalAmount??45)));
+ let w=0,h=0,items=[],last=0,raf=0;
+ function resize(){const ratio=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);makeItems()}
+ function makeItems(){items=Array.from({length:Math.round(amount*(w<600?.65:1))},()=>create(true))}
+ function create(random){return{x:Math.random()*w,y:random?Math.random()*h:-20-Math.random()*80,size:3+Math.random()*7,fall:(.55+Math.random()*1.15)*speed,drift:(Math.random()-.5)*.7,rot:Math.random()*6.28,spin:(Math.random()-.5)*.035,phase:Math.random()*6.28,type:Math.random()}}
+ function draw(t){if(!enabled)return;let dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);
+  for(const p of items){p.y+=p.fall*dt;p.x+=(p.drift+Math.sin(t*.0007+p.phase)*.45)*dt;p.rot+=p.spin*dt;
+   if(p.y>h+25||p.x<-35||p.x>w+35){Object.assign(p,create(false));p.x=Math.random()*w}
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=opacity*(.55+Math.sin(p.phase+t*.001)*.18);
+   const s=p.size;ctx.fillStyle=p.type>.28?'#d7b77d':'#f0d9b0';
+   ctx.beginPath();ctx.moveTo(0,-s);ctx.bezierCurveTo(s*1.35,-s*.6,s*1.3,s*.7,0,s);ctx.bezierCurveTo(-s*1.3,s*.7,-s*1.35,-s*.6,0,-s);ctx.fill();
+   ctx.strokeStyle='#fff4df';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(0,-s*.65);ctx.lineTo(0,s*.65);ctx.stroke();ctx.restore();
+  }raf=requestAnimationFrame(draw)
+ }
+ if(enabled){resize();addEventListener('resize',resize,{passive:true});raf=requestAnimationFrame(draw)}
+})();
+
+
+// Subtle fountain-water shimmer: animated elliptical caustics at the lower hero.
+(function(){
+ const canvas=document.getElementById('waterCanvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d');let w=0,h=0,raf=0;
+ const strength=Number(d.waterStrength??45)/100,enabled=d.waterEnabled===undefined?true:!!d.waterEnabled;
+ const lightOn=d.lightEnabled===undefined?true:!!d.lightEnabled,glow=Number(d.glowStrength??45)/100;
+ const glowEl=document.querySelector('.heroGlow');if(glowEl)glowEl.style.opacity=lightOn?glow:0;
+ function size(){let r=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*r;canvas.height=h*r;ctx.setTransform(r,0,0,r,0,0)}
+ function frame(t){ctx.clearRect(0,0,w,h);if(enabled&&strength>.01){
+  const rows=7,cols=7;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   let phase=t*.00045+x*1.7+y*2.1,px=(x+.5)*w/cols+Math.sin(phase)*12*strength,py=(y+.5)*h/rows+Math.cos(phase*1.2)*5*strength;
+   let rx=(10+Math.sin(phase*1.7)*4)*(.45+strength),ry=2+Math.cos(phase)*1.2;
+   ctx.save();ctx.translate(px,py);ctx.rotate(Math.sin(phase)*.25);ctx.strokeStyle='rgba(255,235,190,'+(0.08+strength*.16)+')';ctx.lineWidth=.7+strength*.6;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  }
+  // slow moving reflected streaks
+  for(let i=0;i<5;i++){let x=((t*.008*strength+i*w/5)%(w+100))-50;let y=h*(.18+i*.16);ctx.strokeStyle='rgba(255,241,211,'+(strength*.10)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+35,y-5,x+75,y+1);ctx.stroke()}
+ }raf=requestAnimationFrame(frame)}
+ if(enabled&&strength>.01){size();addEventListener('resize',size,{passive:true});raf=requestAnimationFrame(frame)}
+})();
+
 document.getElementById('calendarLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(couple)+'&dates='+encodeURIComponent((d.dateISO||'2027-11-22T19:00').replace(/[-:]/g,'').replace('T','T'))+'&details='+encodeURIComponent(val('venue','The Fountain Garden'));
 </script></body></html>

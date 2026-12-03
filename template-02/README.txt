@@ -31,3 +31,16 @@ IMPORTANT LIMITATIONS
 - Cinematic Video mode requires a real MP4 file. The included Royal Envelope is a CSS interactive prototype, not a rendered frame-by-frame video.
 - RSVP form is visual only; no guest database/backend is connected yet.
 - The supplied existing hero image is only a fallback. For a faithful fountain hero, upload the exact fountain artwork/photo from the reference workflow.
+
+FALLING PETALS (added in V1.1)
+- Editor controls: enable/disable, opacity, speed, and amount.
+- Settings are saved with the invitation data in the same browser/device.
+- Petals are lightweight canvas-drawn decorative elements and do not block taps.
+
+V1.2 CINEMATIC POLISH
+- Added layered hero lighting and slow cinematic background drift.
+- Added subtle animated fountain-water shimmer with editor controls (enable, intensity).
+- Added golden glow controls in the editor.
+- Improved envelope reveal: flap opening, wax seal pulse, envelope sheen, and staged reveal.
+- Added refined paper texture, photo frames, section ornaments, and softer card shadows.
+- Falling petals remain independently configurable (enable, opacity, speed, amount).
