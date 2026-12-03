@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nova Wedding | Bloom — Template 03 Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=El+Messiri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Rakkas&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--plum:#563347;--rose:#e8b8b6;--paper:#fff9f5;--ink:#604a4d;--sage:#9aa58b}
 *{box-sizing:border-box}body{margin:0;background:#f1e5e2;color:var(--ink);font-family:"El Messiri",sans-serif}
@@ -26,6 +26,15 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 .switch{accent-color:#a96f7c;width:19px;height:19px}
 .status{font-size:12px;color:#718064;margin-top:10px}.tag{display:inline-block;background:#f4e6e3;color:#946d72;border-radius:20px;padding:4px 10px;font-size:11px}
 @media(max-width:650px){.grid,.section-list{grid-template-columns:1fr}.brand{font-size:23px}}
+
+.font-settings{margin-top:16px;padding:16px;border:1px solid #edddda;border-radius:14px;background:#fff9f6}
+.font-settings h3{font:22px "Amiri";color:#936a70;margin:0 0 12px}
+.field input[type=range]{padding:0;accent-color:#a96f7c}
+.music-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.music-name{font-size:12px;color:#718064;word-break:break-word}
+.preview-sample{padding:12px;border-radius:12px;background:#f7ece8;margin-top:12px;color:#684c55;text-align:center}
+.preview-sample .arabic{font-size:28px}
+
 </style></head>
 <body>
 <header><div class="brand">NOVA WEDDING <small> / BLOOM · TEMPLATE 03</small></div><a href="../index.html" style="color:inherit;text-decoration:none">لوحة المشاريع</a></header>
@@ -49,6 +58,24 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 <div class="field"><label>رسالة الهدايا</label><textarea id="gifts" rows="2">Your presence is the greatest gift. Should you wish to give more, we have gathered a small registry.</textarea></div>
 </div></section>
 
+<section class="panel"><h2>اللغة والخطوط</h2>
+<div class="grid">
+ <div class="field"><label>لغة الدعوة واتجاه الكتابة</label><select id="contentLanguage"><option value="auto">تلقائي حسب النص (موصى به)</option><option value="ar">العربية · RTL</option><option value="en">English · LTR</option></select></div>
+ <div class="field"><label>خط أسماء العروسين</label><select id="namesFont">
+  <optgroup label="خطوط عربية"><option value="Aref Ruqaa">Aref Ruqaa – الرقعة</option><option value="Aref Ruqaa Ink">Aref Ruqaa Ink – رقعة بالحبر</option><option value="Amiri">Amiri – أميري</option><option value="Rakkas">Rakkas – رقعة زخرفي</option><option value="Lateef">Lateef – لطيف</option><option value="Marhey">Marhey – مرحى</option><option value="Reem Kufi">Reem Kufi – ريم كوفي</option></optgroup>
+  <optgroup label="English calligraphy"><option value="Great Vibes">Great Vibes</option><option value="Allura">Allura</option><option value="Alex Brush">Alex Brush</option><option value="Parisienne">Parisienne</option><option value="Pinyon Script">Pinyon Script</option></optgroup>
+  <optgroup label="Classic"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Playfair Display">Playfair Display</option></optgroup>
+ </select></div>
+ <div class="field"><label>خط العناوين</label><select id="headingFont"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Playfair Display">Playfair Display</option><option value="Amiri">Amiri</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Rakkas">Rakkas</option><option value="Marhey">Marhey</option><option value="Reem Kufi">Reem Kufi</option><option value="Great Vibes">Great Vibes</option></select></div>
+ <div class="field"><label>خط النصوص</label><select id="bodyFont"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Amiri">Amiri</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Lateef">Lateef</option><option value="El Messiri">El Messiri</option><option value="Reem Kufi">Reem Kufi</option><option value="Playfair Display">Playfair Display</option></select></div>
+ <div class="field"><label>حجم الأسماء: <strong id="namesSizeLabel">64</strong> px</label><input id="namesSize" type="range" min="32" max="110" value="64"></div>
+ <div class="field"><label>حجم العناوين: <strong id="headingSizeLabel">42</strong> px</label><input id="headingSize" type="range" min="22" max="64" value="42"></div>
+ <div class="field"><label>حجم النصوص: <strong id="bodySizeLabel">20</strong> px</label><input id="bodySize" type="range" min="14" max="32" value="20"></div>
+</div>
+<div class="preview-sample"><div id="fontSampleNames" class="arabic">رودي & كريم</div><div id="fontSampleBody">معًا نحتفل ببداية حكايتنا</div></div>
+<p class="hint">اختار الخط وشوف شكله في العينة. الخطوط العربية والإنجليزية تشتغل حسب اللغة، وتقدر تختار خط مختلف لكل جزء.</p>
+</section>
+
 <section class="panel"><h2>إدارة ظهور الأقسام</h2><p class="hint">أوقف أي قسم لا يرغب العميل في ظهوره. محتوى القسم يظل محفوظاً ويمكن إعادته في أي وقت.</p>
 <div class="section-list">
 <label class="section-toggle"><span>Welcome <small>رسالة الترحيب</small></span><input class="switch" type="checkbox" id="showWelcome" checked></label>
@@ -69,7 +96,9 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 <div class="field"><label>صورة معرض 2</label><input id="gallery2File" type="file" accept="image/*"></div>
 <div class="field"><label>صورة معرض 3</label><input id="gallery3File" type="file" accept="image/*"></div>
 <div class="field"><label>رابط صورة بديلة للقصة</label><input id="storyImageUrl" placeholder="assets/story-photo.jpg"></div>
-</div><p class="hint">الصور المرفوعة تحفظ في المتصفح للمعاينة على نفس الجهاز. للصور الكبيرة، ارفعها إلى assets واستخدم مسارها في حقول الصور.</p></section>
+<div class="field"><label>موسيقى الدعوة (MP3)</label><div class="music-row"><input id="musicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"><button type="button" class="btn alt" id="removeMusic">إزالة الموسيقى</button></div><div class="music-name" id="musicStatus">لم يتم اختيار موسيقى بعد.</div></div>
+
+</div><p class="hint">الصور والموسيقى المرفوعة تحفظ في نفس المتصفح للمعاينة. استخدم ملف MP3 مضغوطًا بحجم لا يتجاوز 4MB لتفادي امتلاء مساحة المتصفح. تبدأ الموسيقى بعد ضغط الضيف على زر فتح الدعوة.</p></section>
 
 <section class="panel"><h2>الجدول والأسئلة الشائعة</h2><div class="grid">
 <div class="field"><label>الحدث الأول</label><input id="event1" value="5:00 PM · Ceremony"></div>
@@ -87,21 +116,24 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 </main>
 <script>
 const KEY='nova_bloom_template03_v1';
-const textIds=['groom','bride','dateDisplay','dateISO','city','venue','address','mapUrl','welcome','story','storyTitle','timelineTitle','dressCode','gifts','storyImageUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a'];
+const textIds=['groom','bride','dateDisplay','dateISO','city','venue','address','mapUrl','welcome','story','storyTitle','timelineTitle','dressCode','gifts','storyImageUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a','contentLanguage','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'];
 const checkIds=['showWelcome','showCountdown','showStory','showGallery','showTimeline','showVenue','showDress','showGifts','showRsvp','showFaq'];
 function readData(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 function fileData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function updateFontPreview(){const nf=document.getElementById('namesFont').value,hf=document.getElementById('headingFont').value,bf=document.getElementById('bodyFont').value,ns=document.getElementById('namesSize').value,hs=document.getElementById('headingSize').value,bs=document.getElementById('bodySize').value;document.getElementById('fontSampleNames').style.cssText=`font-family:"${nf}";font-size:${Math.min(+ns,54)}px`;document.getElementById('fontSampleBody').style.cssText=`font-family:"${bf}";font-size:${Math.min(+bs,24)}px`;['namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id+'Label').textContent=document.getElementById(id).value)}
+['namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id).addEventListener('input',updateFontPreview));
+document.getElementById('contentLanguage').addEventListener('change',e=>{if(e.target.value==='ar'){if(document.getElementById('namesFont').value==='Great Vibes')document.getElementById('namesFont').value='Aref Ruqaa';if(document.getElementById('headingFont').value==='Cormorant Garamond')document.getElementById('headingFont').value='Amiri';if(document.getElementById('bodyFont').value==='Cormorant Garamond')document.getElementById('bodyFont').value='Amiri';}else if(e.target.value==='en'){if(document.getElementById('namesFont').value==='Aref Ruqaa')document.getElementById('namesFont').value='Great Vibes';if(document.getElementById('headingFont').value==='Amiri')document.getElementById('headingFont').value='Cormorant Garamond';if(document.getElementById('bodyFont').value==='Amiri')document.getElementById('bodyFont').value='Cormorant Garamond';}updateFontPreview()});
 async function saveData(){
- const d=readData();
- textIds.forEach(id=>d[id]=document.getElementById(id).value);
- checkIds.forEach(id=>d[id]=document.getElementById(id).checked);
- for(const [id,key] of [['storyImageFile','storyImage'],['gallery1File','gallery1'],['gallery2File','gallery2'],['gallery3File','gallery3']]){
-   const f=document.getElementById(id).files[0]; if(f)d[key]=await fileData(f);
- }
- try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ بنجاح. افتح المعاينة من نفس المتصفح.'}
- catch(e){document.getElementById('status').textContent='مساحة المتصفح غير كافية. ارفع الصور داخل assets واستخدم مساراتها.'}
+ const d=readData();textIds.forEach(id=>d[id]=document.getElementById(id).value);checkIds.forEach(id=>d[id]=document.getElementById(id).checked);
+ for(const [id,key] of [['storyImageFile','storyImage'],['gallery1File','gallery1'],['gallery2File','gallery2'],['gallery3File','gallery3']]){const f=document.getElementById(id).files[0];if(f)d[key]=await fileData(f)}
+ const musicFile=document.getElementById('musicFile').files[0];
+ if(musicFile){if(musicFile.size>3*1024*1024){document.getElementById('status').textContent='ملف الموسيقى أكبر من 3MB. اختار نسخة MP3 أصغر.';return false;}d.musicUrl=await fileData(musicFile);d.musicFileName=musicFile.name;}
+ try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ بنجاح. افتح المعاينة من نفس المتصفح.';return true}
+ catch(err){document.getElementById('status').textContent='مساحة المتصفح غير كافية. قلل حجم الصور أو ملف الموسيقى.';return false}
 }
-function saveAndPreview(){saveData().then(()=>window.open('invitation-template-3.html','_blank'))}
-const old=readData();
-[...textIds,...checkIds].forEach(id=>{if(old[id]!==undefined){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+async function saveAndPreview(){if(await saveData())window.open('invitation-template-3.html','_blank')}
+document.getElementById('removeMusic').addEventListener('click',()=>{const d=readData();delete d.musicUrl;delete d.musicFileName;localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('musicFile').value='';document.getElementById('musicStatus').textContent='تمت إزالة الموسيقى المحفوظة.'});
+document.getElementById('musicFile').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('musicStatus').textContent=f?`تم اختيار: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'لم يتم اختيار موسيقى بعد.'});
+const old=readData();[...textIds,...checkIds].forEach(id=>{if(old[id]!==undefined){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+if(old.musicFileName)document.getElementById('musicStatus').textContent='الموسيقى المحفوظة: '+old.musicFileName+' (اختار ملفًا آخر للاستبدال أو اضغط إزالة الموسيقى).';updateFontPreview();
 </script></body></html>
