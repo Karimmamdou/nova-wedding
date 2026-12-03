@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding — Template 02 Studio</title><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee3;color:#4e3d28;font-family:"El Messiri"}header{background:#1d241a;color:#ead8b3;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font:26px "Aref Ruqaa"}.wrap{max-width:1000px;margin:24px auto;padding:0 16px}.card{background:#fffaf1;border:1px solid #e3d4b8;border-radius:14px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:13px;color:#967b50}.field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid #dfd0b6;border-radius:8px;background:#fffdf8;font:14px "El Messiri";color:#4e3d28}.btn{border:0;border-radius:9px;padding:11px 16px;background:#9a7136;color:#fff;font:600 14px "El Messiri";cursor:pointer}.btn.alt{background:#eee3d0;color:#73572e}.hint{font-size:12px;color:#98866b;line-height:1.8}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{background:#f6eddf;border-radius:8px;padding:9px}.check label{display:flex;gap:8px;align-items:center}@media(max-width:650px){.grid,.checks{grid-template-columns:1fr}}</style></head><body><header><div class="brand">Nova Wedding · Template 02</div><a style="color:#ead8b3" href="index.html">لوحة التحكم</a></header><main class="wrap"><h1 style="font:34px 'Aref Ruqaa'">Royal Cinematic — محرر القالب</h1><p class="hint">هذه نسخة تجريبية مستقلة للقالب الثاني. تعديلاتك تحفظ على نفس المتصفح، والاسماء والنصوص منفصلة عن صورة الخلفية.</p>
+<section class="card"><h2>بيانات الدعوة</h2><div class="grid">
+<div class="field"><label>اسم العريس</label><input id="groom" value="Karim"></div><div class="field"><label>اسم العروس</label><input id="bride" value="Rody"></div>
+<div class="field"><label>تاريخ المناسبة</label><input id="date" type="date" value="2027-04-25"></div><div class="field"><label>الوقت</label><input id="time" value="7:00 PM"></div>
+<div class="field"><label>القاعة</label><input id="venue" value="قاعة النخيل"></div><div class="field"><label>المدينة</label><input id="city" value="الرياض"></div>
+<div class="field"><label>رابط الخريطة</label><input id="map" placeholder="https://maps.google.com/..."></div><div class="field"><label>رسالة الدعوة</label><input id="message" value="يسعدنا دعوتكم لمشاركتنا فرحتنا"></div>
+<div class="field"><label>عنوان قصة العروسين</label><input id="storyTitle" value="رحلتنا معاً"></div><div class="field"><label>نص القصة</label><textarea id="story" rows="3">بدأت حكايتنا بلقاء بسيط، وكبرت بمحبة وأحلام مشتركة. واليوم نبدأ فصلاً جديداً ونحب أن تكونوا جزءاً منه.</textarea></div>
+</div></section>
+<section class="card"><h2>الميديا والتصميم</h2><div class="grid">
+<div class="field"><label>صورة Hero الخلفية</label><input id="heroFile" type="file" accept="image/*"><p class="hint">الخلفية منفصلة تماماً عن الأسماء والنصوص.</p></div>
+<div class="field"><label>صورة قصة العروسين</label><input id="storyFile" type="file" accept="image/*"></div>
+<div class="field"><label>لون الذهبي</label><input id="gold" type="color" value="#c7a46b"></div><div class="field"><label>لون النص</label><input id="textColor" type="color" value="#fff7e9"></div>
+<div class="field"><label>خط الأسماء</label><select id="font"><option>Aref Ruqaa</option><option>El Messiri</option></select></div><div class="field"><label>موسيقى الخلفية (اختياري)</label><input id="musicFile" type="file" accept="audio/*"></div>
+</div></section>
+<section class="card"><h2>الأقسام القابلة للإظهار والإخفاء</h2><div class="checks">
+<div class="check"><label><input type="checkbox" id="countdown" checked> Countdown</label></div>
+<div class="check"><label><input type="checkbox" id="storyOn" checked> Our Story</label></div>
+<div class="check"><label><input type="checkbox" id="eventsOn" checked> Order of Events</label></div>
+<div class="check"><label><input type="checkbox" id="detailsOn" checked> Event Details</label></div>
+<div class="check"><label><input type="checkbox" id="stayOn" checked> Accommodation</label></div>
+<div class="check"><label><input type="checkbox" id="rsvpOn" checked> RSVP</label></div>
+</div><p class="hint">الصور الإضافية ومعرض الصور، فيديو الانترو النهائي، ورفع عدة مقاطع فيديو ستضاف في الخطوة التالية من Media Manager.</p></section>
+<section class="card"><button class="btn" onclick="save()">حفظ التعديلات</button> <button class="btn alt" onclick="preview()">حفظ ومعاينة</button> <p class="hint" id="status">بيانات القالب التجريبية محفوظة محلياً على هذا المتصفح.</p></section></main>
+<script>
+const KEY='nova_template2_data_v1';
+const fields=['groom','bride','date','time','venue','city','map','message','storyTitle','story','gold','textColor','font','countdown','storyOn','eventsOn','detailsOn','stayOn','rsvpOn'];
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+async function save(){let d=read();fields.forEach(k=>{let e=document.getElementById(k);d[k]=e.type==='checkbox'?e.checked:e.value});
+ for(const [id,key] of [['heroFile','heroImage'],['storyFile','storyImage'],['musicFile','music']]){let f=document.getElementById(id).files[0];if(f)d[key]=await fileData(f)}
+ localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ. افتح المعاينة لمشاهدة التغييرات.'}
+function fileData(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+function preview(){save().then(()=>window.open('invitation-template-2.html','_blank'))}
+let old=read();fields.forEach(k=>{if(old[k]!==undefined){let e=document.getElementById(k);if(e.type==='checkbox')e.checked=old[k];else e.value=old[k]}})
+</script></body></html>
