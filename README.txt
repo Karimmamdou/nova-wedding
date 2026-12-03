@@ -1,23 +1,18 @@
-NOVA WEDDING EDITOR V1
-======================
+# Nova Wedding — Template 02: Royal Cinematic
+This is a standalone second-template prototype.
 
-Files:
-- index.html: Admin dashboard (projects list)
-- editor.html: Admin editor form
-- preview.html: Separate invitation preview/rendering engine
+## Files
+- `template2-editor.html`: edit names, date, venue, message, story, palette, font, media uploads, and section visibility.
+- `invitation-template-2.html`: responsive long-scroll invitation.
+- `assets/royal-hero-garden.png`: original generated hero background image, separate from editable HTML text.
 
-How to test:
-1. Extract the ZIP.
-2. Open index.html in the same browser where you will test.
-3. Create a new invitation or edit the sample.
-4. Save changes, then open Preview.
-5. The preview reads the selected project's JSON data from browser Local Storage.
+## Test
+Open `template2-editor.html`, change the content, upload a hero/story image if desired, save and preview. Use the same browser and device.
 
-Important V1 limits:
-- This is a functional front-end prototype, not yet a hosted multi-user application.
-- Data is stored in this browser only (Local Storage); clearing browser data removes projects.
-- Preview must be opened in the same browser profile and origin as the dashboard/editor.
-- The RSVP form is still demo-only. Supabase database integration and server-side persistence are next.
-- Publishing currently changes a local status only; public per-couple URLs require hosting plus a database-backed project API.
-- Template choices in V1 are visual variants over the approved cinematic engine. Dedicated independent artwork/layouts for Floral and Classic are a later task.
-- The large preview HTML includes the current embedded sequence frames and background image.
+## Current prototype limits
+- Editor data and uploaded images are stored in browser localStorage (image data URLs); not cloud storage.
+- Intro is a CSS envelope interaction, not a rendered MP4 yet.
+- Countdown is a visual placeholder; RSVP form is a demo and not connected to a database.
+- Music upload is stored by the editor but playback control and cloud media library are not yet wired.
+- Hero artwork is a still image; the separate animated loop video is the next media-production task.
+- The included hero image is an original generated asset inspired by the uploaded reference's composition, not a copy of the reference video.
