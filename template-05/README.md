@@ -51,3 +51,11 @@ Do not modify `template-04`.
 ## V1.3.3 positioning adjustment
 - Lowered the complete hero text group to 54% of the hero height so the names sit closer to the center of the curtain's open area.
 - Preserved editor-controlled name sizing and all existing design, assets, intro, animation, and shared font paths.
+
+## V1.3.4 — Premium finishing
+- Added a subtle engraved/feather-pen ink treatment to hero names, kicker and date.
+- Added restrained animated pearl glints over the hero background.
+- Increased contrast and legibility for the Open Location link and countdown numbers/labels.
+- Fully separated heading typography from couple-name typography across section, timeline, menu, journey and stay headings. Changing the names font no longer changes headings.
+- Reworked falling petals: 20 small translucent petals, continuous gentle movement, visible even when reduced-motion is requested.
+- Preserved the shared root font library path, editor data schema, intro sequence, hero video and existing assets.
