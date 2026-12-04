@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding | Fulla Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#e9eee5;--sage2:#dce5d9;--deep:#52634f;--gold:#b39a70;--ink:#5a5a4d;--paper:#f8f7f0}
+*{box-sizing:border-box}body{margin:0;background:#e5e9e1;color:var(--ink);font-family:"El Messiri",sans-serif}
+header{background:#52634f;color:#f8f7f0;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:27px "Cormorant Garamond";letter-spacing:.05em}.brand small{font:12px "El Messiri";opacity:.8}
+.wrap{max-width:980px;margin:24px auto;padding:0 14px}.intro{background:var(--sage);padding:22px;border:1px solid #d4ddcf;border-radius:20px;margin-bottom:16px}
+h1{font:36px "Amiri";margin:0;color:#52634f}.intro p{margin:6px 0;color:#77836f}
+.panel{background:#fbfcf8;border:1px solid #dce4d8;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #52634f0b}
+.panel h2{font:26px "Amiri";margin:0 0 15px;color:#697b63}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;color:#77836f;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #d6dfd2;border-radius:10px;background:#fffefa;color:#52604e;font:14px "El Messiri"}
+.field input[type=file]{font-size:12px}.hint{font-size:12px;line-height:1.8;color:#8c9787}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:#64785f;color:white;font:600 14px "El Messiri";cursor:pointer}
+.btn.alt{background:#e5ebdf;color:#52634f}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.section-toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e0e7dc;border-radius:12px;background:#f8faf5}
+.section-toggle small{display:block;color:#8c9787;font-size:11px}.switch{accent-color:#64785f;width:19px;height:19px}
+.font-settings{margin-top:16px;padding:16px;border:1px solid #dce4d8;border-radius:14px;background:#f7faf4}
+.font-settings h3{font:22px "Amiri";color:#697b63;margin:0 0 12px}
+.field input[type=range]{padding:0;accent-color:#64785f}
+.status{font-size:12px;color:#64785f;margin-top:10px}
+@media(max-width:650px){.grid,.section-list{grid-template-columns:1fr}.brand{font-size:23px}}
+</style></head><body>
+<header><div class="brand">NOVA WEDDING <small> / FULLA · TEMPLATE 06 · V1</small></div><a href="invitation-fulla.html" target="_blank" style="color:inherit;text-decoration:none">معاينة الدعوة ↗</a></header>
+<main class="wrap">
+<div class="intro"><h1>محرر دعوة Fulla</h1><p>قالب Fulla بهوية ثابتة: أزهار عاجية ثلاثية الأبعاد، خلفية Sage Green فاتحة، وبرشمان مزخرف. عدّل بيانات المناسبة والوسائط فقط.</p></div>
+<section class="panel"><h2>بيانات العروسين والمناسبة</h2><div class="grid">
+<div class="field"><label>اسم العريس</label><input id="groom" value="Adam"></div><div class="field"><label>اسم العروس</label><input id="bride" value="Lily"></div>
+<div class="field"><label>التاريخ الظاهر</label><input id="dateDisplay" value="Friday · 18 December 2026"></div><div class="field"><label>تاريخ العد التنازلي</label><input id="dateISO" type="datetime-local" value="2026-12-18T19:00"></div>
+<div class="field"><label>وقت المناسبة</label><input id="time" value="7:00 PM"></div><div class="field"><label>اسم المكان</label><input id="venue" value="The Garden Hall"></div>
+<div class="field"><label>المدينة والعنوان</label><input id="address" value="Riyadh, Saudi Arabia"></div><div class="field"><label>رابط Google Maps</label><input id="mapUrl" placeholder="https://maps.google.com/..."></div>
+<div class="field"><label>رسالة الترحيب</label><textarea id="welcome" rows="3">يسعدنا أن تشاركونا أجمل لحظات حكايتنا وبداية عمر جديد معاً.</textarea></div>
+<div class="field"><label>رسالة البرشمان الملفوف</label><textarea id="scrollMessage" rows="3">بكل الحب ندعوكم لمشاركتنا فرحة زفافنا، حضوركم يزيد يومنا جمالاً.</textarea></div>
+</div></section>
+<section class="panel"><h2>اللغة والاتجاه</h2><div class="grid">
+<div class="field"><label>لغة الدعوة</label><select id="contentLanguage"><option value="ar">العربية</option><option value="en">English</option></select></div>
+<div class="field"><label>اتجاه الكتابة</label><select id="textDirection"><option value="rtl">من اليمين لليسار RTL</option><option value="ltr">من اليسار لليمين LTR</option></select></div>
+</div></section>
+<section class="panel"><h2>الخطوط والأحجام</h2><div class="grid">
+<div class="field"><label>خط الأسماء</label><select id="namesFont"><option>Great Vibes</option><option>Alex Brush</option><option>Allura</option><option>Parisienne</option><option>Pinyon Script</option><option>Amiri</option><option>Aref Ruqaa</option><option>Lateef</option></select></div>
+<div class="field"><label>خط العناوين</label><select id="headingFont"><option>Amiri</option><option>Cormorant Garamond</option><option>Playfair Display</option><option>El Messiri</option><option>Reem Kufi</option><option>Marhey</option></select></div>
+<div class="field"><label>خط النصوص</label><select id="bodyFont"><option>El Messiri</option><option>Amiri</option><option>Cormorant Garamond</option><option>Lateef</option><option>Reem Kufi</option></select></div>
+<div class="field"><label>حجم الأسماء: <b id="namesSizeLabel">64</b> px</label><input id="namesSize" type="range" min="32" max="110" value="64"></div>
+<div class="field"><label>حجم العناوين: <b id="headingSizeLabel">38</b> px</label><input id="headingSize" type="range" min="22" max="64" value="38"></div>
+<div class="field"><label>حجم النصوص: <b id="bodySizeLabel">18</b> px</label><input id="bodySize" type="range" min="14" max="32" value="18"></div>
+</div></section>
+<section class="panel"><h2>الوسائط</h2><div class="grid">
+<div class="field"><label>فيديو خلفية Hero (MP4)</label><input id="heroVideo" type="file" accept="video/mp4,video/*"><small class="hint">يتم حفظه في قاعدة بيانات المتصفح ويبدأ التحميل بالتزامن مع الانترو.</small></div>
+<div class="field"><label>موسيقى الدعوة (MP3)</label><input id="musicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"><small class="hint">تبدأ بعد تفاعل الزائر مع فتح الدعوة، وفق سياسة تشغيل المتصفح.</small></div>
+<div class="field"><label>صورة إضافية 1</label><input id="gallery1" type="file" accept="image/*"></div>
+<div class="field"><label>صورة إضافية 2</label><input id="gallery2" type="file" accept="image/*"></div>
+<div class="field"><label>صورة إضافية 3</label><input id="gallery3" type="file" accept="image/*"></div>
+</div></section>
+<section class="panel"><h2>إدارة ظهور الأقسام</h2><div class="section-list">
+<label class="section-toggle"><span>رسالة الترحيب<small>Welcome</small></span><input class="switch" type="checkbox" id="showWelcome" checked></label>
+<label class="section-toggle"><span>العد التنازلي<small>Countdown</small></span><input class="switch" type="checkbox" id="showCountdown" checked></label>
+<label class="section-toggle"><span>البرشمان الملفوف<small>Scroll Message</small></span><input class="switch" type="checkbox" id="showScroll" checked></label>
+<label class="section-toggle"><span>معرض الصور<small>Gallery</small></span><input class="switch" type="checkbox" id="showGallery" checked></label>
+<label class="section-toggle"><span>تفاصيل المناسبة<small>Event Details</small></span><input class="switch" type="checkbox" id="showDetails" checked></label>
+<label class="section-toggle"><span>تأكيد الحضور<small>RSVP</small></span><input class="switch" type="checkbox" id="showRsvp" checked></label>
+</div><p class="hint">الانترو والهيرو والهوية الزخرفية ثابتة في هذا القالب. يمكن إخفاء الأقسام الاختيارية دون حذف محتواها.</p></section>
+<section class="panel"><div class="actions"><button class="btn" id="save">حفظ التعديلات</button><button class="btn alt" id="preview">حفظ ومعاينة الدعوة</button><button class="btn alt" id="reset">إعادة الإعدادات الافتراضية</button></div><div class="status" id="status">لم يتم حفظ تغييرات جديدة بعد.</div></section>
+</main>
+<script>
+const KEY='nova_fulla_template06_v1', DB='nova_fulla_media_v1';
+const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','scrollMessage','contentLanguage','textDirection','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize','showWelcome','showCountdown','showScroll','showGallery','showDetails','showRsvp'];
+function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function putMedia(k,f){if(!f)return;const d=await db();return new Promise((res,rej)=>{const tx=d.transaction('media','readwrite');tx.objectStore('media').put(f,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function save(){const data={};ids.forEach(id=>{const e=document.getElementById(id);data[id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(data));
+for(const id of ['heroVideo','musicFile','gallery1','gallery2','gallery3']){const f=document.getElementById(id).files[0];if(f)await putMedia(id,f)}
+document.getElementById('status').textContent='تم حفظ البيانات والوسائط على هذا المتصفح. افتح المعاينة من نفس المتصفح.'}
+function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(id=>{if(d[id]!==undefined){const e=document.getElementById(id);if(e.type==='checkbox')e.checked=d[id];else e.value=d[id]}});['namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id+'Label').textContent=document.getElementById(id).value)}
+ids.filter(x=>x.endsWith('Size')).forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Label').textContent=e.target.value));
+document.getElementById('save').onclick=save;document.getElementById('preview').onclick=async()=>{await save();window.open('invitation-fulla.html','_blank')};
+document.getElementById('reset').onclick=()=>{localStorage.removeItem(KEY);location.reload()};load();
+</script></body></html>
