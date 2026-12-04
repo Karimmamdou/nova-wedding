@@ -1,0 +1,1766 @@
+[
+  {
+    "family": "Monument Extended Regular",
+    "alias": "NW_001",
+    "file": "MonumentExtended_Regular_62b95864.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MonumentExtended-Regular.otf"
+  },
+  {
+    "family": "MCF krechet",
+    "alias": "NW_002",
+    "file": "MCF_Krechet_846ee7a9.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MCF_Krechet.ttf"
+  },
+  {
+    "family": "Gosha Sans Bold",
+    "alias": "NW_003",
+    "file": "GoshaSans_Bold_57f21361.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "GoshaSans-Bold.otf"
+  },
+  {
+    "family": "Aquire Bold",
+    "alias": "NW_004",
+    "file": "Aquire_Bold_5195b869.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Aquire-Bold.otf"
+  },
+  {
+    "family": "Burbank Big Condensed Bold",
+    "alias": "NW_005",
+    "file": "Burbank_Big_Condensed_Bold_90c95723.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Burbank Big Condensed Bold.otf"
+  },
+  {
+    "family": "Evogria",
+    "alias": "NW_006",
+    "file": "Evogria_35a4b0ff.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Evogria.otf"
+  },
+  {
+    "family": "Geizer",
+    "alias": "NW_007",
+    "file": "Geizer_188b15b1.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Geizer.otf"
+  },
+  {
+    "family": "Carnivalee Freakshow",
+    "alias": "NW_008",
+    "file": "Carnevalee_Freakshow_13fd3ec1.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Carnevalee Freakshow.ttf"
+  },
+  {
+    "family": "Poppins SemiBold",
+    "alias": "NW_009",
+    "file": "Poppins_SemiBold_1d665d5b.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-SemiBold.ttf"
+  },
+  {
+    "family": "MADE Soulmaze Outline",
+    "alias": "NW_010",
+    "file": "MADE_Soulmaze_Outline_PERSONAL_USE_06d9a668.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE Soulmaze Outline PERSONAL USE.otf"
+  },
+  {
+    "family": "Nexa Bold",
+    "alias": "NW_011",
+    "file": "Nexa_Bold_560e2a7c.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Nexa Bold.ttf"
+  },
+  {
+    "family": "Nau Sea",
+    "alias": "NW_012",
+    "file": "Nau_Sea_77d0db89.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Nau Sea.otf"
+  },
+  {
+    "family": "Subspace",
+    "alias": "NW_013",
+    "file": "Subspace_4f9d8711.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Subspace.otf"
+  },
+  {
+    "family": "GRIFTER Bold",
+    "alias": "NW_014",
+    "file": "GRIFTER_Bold_c63d6182.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "GRIFTERΓäó+Bold.otf"
+  },
+  {
+    "family": "Hackney Personal Use Only",
+    "alias": "NW_015",
+    "file": "HackneyPersonalUseOnly_6782bbe2.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "HackneyPersonalUseOnly.ttf"
+  },
+  {
+    "family": "Damages Regular",
+    "alias": "NW_016",
+    "file": "Damages_3437720e.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Damages.ttf"
+  },
+  {
+    "family": "Poppins ExtraLight Italic",
+    "alias": "NW_017",
+    "file": "Poppins_ExtraLightItalic_e331f856.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-ExtraLightItalic.ttf"
+  },
+  {
+    "family": "Aquire Light",
+    "alias": "NW_018",
+    "file": "Aquire_Light_ed2830c7.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Aquire-Light.otf"
+  },
+  {
+    "family": "MADE TOMMY Light",
+    "alias": "NW_019",
+    "file": "MADE_TOMMY_Light_PERSONAL_USE_27f978e5.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Light_PERSONAL USE.otf"
+  },
+  {
+    "family": "Azonix",
+    "alias": "NW_020",
+    "file": "Azonix_51a65e5c.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Azonix.otf"
+  },
+  {
+    "family": "American Captain",
+    "alias": "NW_021",
+    "file": "American_Captain_04fe05ca.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "American Captain.otf"
+  },
+  {
+    "family": "Apex Mk2 Regular",
+    "alias": "NW_022",
+    "file": "ApexMk2_Regular_d7993810.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "ApexMk2-Regular.otf"
+  },
+  {
+    "family": "Apex Mk2 Bold Extended",
+    "alias": "NW_023",
+    "file": "ApexMk2_BoldExtended_586eb766.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "ApexMk2-BoldExtended.otf"
+  },
+  {
+    "family": "A25-SQUANOVA",
+    "alias": "NW_024",
+    "file": "A25_SQUANOVA_dd5333bc.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "A25-SQUANOVA.ttf"
+  },
+  {
+    "family": "Abeganshi",
+    "alias": "NW_025",
+    "file": "Abeganshi_8fd2e058.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Abeganshi.ttf"
+  },
+  {
+    "family": "Arial Nova",
+    "alias": "NW_026",
+    "file": "ArialNova_2d532cc6.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "ArialNova.ttf"
+  },
+  {
+    "family": "Agency",
+    "alias": "NW_027",
+    "file": "Agency_0_43dee628.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Agency_0.ttf"
+  },
+  {
+    "family": "Aero",
+    "alias": "NW_028",
+    "file": "Aero_0ebf14f8.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Aero.ttf"
+  },
+  {
+    "family": "Brilliantte Presonal Use Only",
+    "alias": "NW_029",
+    "file": "Brilliantte_Personal_Use_Only_8b0960d9.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Brilliantte Personal Use Only.otf"
+  },
+  {
+    "family": "BlowBrush",
+    "alias": "NW_030",
+    "file": "blowbrush_2ce20dc1.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "blowbrush.otf"
+  },
+  {
+    "family": "Demonized",
+    "alias": "NW_031",
+    "file": "Demonized_137d27e8.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Demonized.ttf"
+  },
+  {
+    "family": "Chosence Bold",
+    "alias": "NW_032",
+    "file": "Chosence_Bold_944fb688.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Chosence Bold.otf"
+  },
+  {
+    "family": "Bebas Neue",
+    "alias": "NW_033",
+    "file": "BebasNeue_9d9cff1d.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "BebasNeue.otf"
+  },
+  {
+    "family": "Bebas",
+    "alias": "NW_034",
+    "file": "BEBAS_9150a3da.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "BEBAS___.TTF"
+  },
+  {
+    "family": "Dry Brush",
+    "alias": "NW_035",
+    "file": "Dry_Brush_724f577f.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Dry Brush.ttf"
+  },
+  {
+    "family": "Lemon/Milk",
+    "alias": "NW_036",
+    "file": "LemonMilk_37b45ade.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "LemonMilk.otf"
+  },
+  {
+    "family": "Headliner No. 45",
+    "alias": "NW_037",
+    "file": "HeadlinerNo_45_DEMO_3b183ecf.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "HeadlinerNo.45 DEMO.ttf"
+  },
+  {
+    "family": "True Lies",
+    "alias": "NW_038",
+    "file": "True_Lies_922ae369.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "True Lies.ttf"
+  },
+  {
+    "family": "The Breakdown",
+    "alias": "NW_039",
+    "file": "the_breakdown_49f728d6.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "the breakdown.ttf"
+  },
+  {
+    "family": "Montserrat-Bold",
+    "alias": "NW_040",
+    "file": "Montserrat_Bold_9cb7dc18.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Montserrat-Bold.ttf"
+  },
+  {
+    "family": "Gobold Extra2 Italic",
+    "alias": "NW_041",
+    "file": "Gobold_Extra2_Italic_cd5bc569.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Extra2 Italic.otf"
+  },
+  {
+    "family": "Gobold Bold",
+    "alias": "NW_042",
+    "file": "Gobold_Bold_70a1676a.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Bold.otf"
+  },
+  {
+    "family": "Gilroy ExtraBold",
+    "alias": "NW_043",
+    "file": "Gilroy_ExtraBold_78c530ab.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gilroy-ExtraBold.otf"
+  },
+  {
+    "family": "Gobold Thin",
+    "alias": "NW_044",
+    "file": "Gobold_Thin_f7a71651.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Thin.otf"
+  },
+  {
+    "family": "Gobold Uplow Italic",
+    "alias": "NW_045",
+    "file": "Gobold_Uplow_Italic_32c6ec41.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Uplow Italic.otf"
+  },
+  {
+    "family": "Gobold Extra2",
+    "alias": "NW_046",
+    "file": "Gobold_Extra2_0d647f80.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Extra2.otf"
+  },
+  {
+    "family": "Gobold Bold Italic",
+    "alias": "NW_047",
+    "file": "Gobold_Bold_Italic_a5d9301d.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Bold Italic.otf"
+  },
+  {
+    "family": "Gobold Uplow",
+    "alias": "NW_048",
+    "file": "Gobold_Uplow_60f56d93.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Uplow.otf"
+  },
+  {
+    "family": "Gobold Thin Italic",
+    "alias": "NW_049",
+    "file": "Gobold_Thin_Italic_6dcc4b1a.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Thin Italic.otf"
+  },
+  {
+    "family": "Gobold",
+    "alias": "NW_050",
+    "file": "Gobold_Regular_f5416156.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Regular.otf"
+  },
+  {
+    "family": "Gobold Lowplus",
+    "alias": "NW_051",
+    "file": "Gobold_Lowplus_6e8c0929.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Lowplus.otf"
+  },
+  {
+    "family": "Gobold Extra1",
+    "alias": "NW_052",
+    "file": "Gobold_Extra1_cf9bfc2b.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Extra1.otf"
+  },
+  {
+    "family": "Gobold Thin Light",
+    "alias": "NW_053",
+    "file": "Gobold_Light_4e55c3ad.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Light.otf"
+  },
+  {
+    "family": "Gobold Thin Light Italic",
+    "alias": "NW_054",
+    "file": "Gobold_Light_Italic_dec91460.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Light Italic.otf"
+  },
+  {
+    "family": "Gobold Extra1 Italic",
+    "alias": "NW_055",
+    "file": "Gobold_Extra1_Italic_d2851f84.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Extra1 Italic.otf"
+  },
+  {
+    "family": "Gobold High Italic",
+    "alias": "NW_056",
+    "file": "Gobold_High_Italic_b01889b3.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold High Italic.otf"
+  },
+  {
+    "family": "Gobold Lowplus Italic",
+    "alias": "NW_057",
+    "file": "Gobold_Lowplus_Italic_16764b8f.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Lowplus Italic.otf"
+  },
+  {
+    "family": "Gobold High Thin",
+    "alias": "NW_058",
+    "file": "Gobold_High_Thin_62c6a4f6.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold High Thin.otf"
+  },
+  {
+    "family": "Gobold High",
+    "alias": "NW_059",
+    "file": "Gobold_High_2cf8c058.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold High.otf"
+  },
+  {
+    "family": "Gilroy Light",
+    "alias": "NW_060",
+    "file": "Gilroy_Light_de1f8bbf.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gilroy-Light.otf"
+  },
+  {
+    "family": "Gobold Italic",
+    "alias": "NW_061",
+    "file": "Gobold_Regular_Italic_b550ab7d.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gobold Regular Italic.otf"
+  },
+  {
+    "family": "Road Rage",
+    "alias": "NW_062",
+    "file": "Road_Rage_45d908c5.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Road_Rage.otf"
+  },
+  {
+    "family": "Geomanist Black",
+    "alias": "NW_063",
+    "file": "Geomanist_Black_b098e5fd.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Geomanist-Black.otf"
+  },
+  {
+    "family": "Geomanist Bold",
+    "alias": "NW_064",
+    "file": "Geomanist_Bold_c4efe0d7.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Geomanist-Bold.otf"
+  },
+  {
+    "family": "JUSTICE LEAGUE",
+    "alias": "NW_065",
+    "file": "JUSTICE_LEAGUE_f5ca6c10.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "JUSTICE LEAGUE.ttf"
+  },
+  {
+    "family": "Subspace Bold Italic",
+    "alias": "NW_066",
+    "file": "Subspace_Bold_Italic_5ba78095.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Subspace Bold Italic.otf"
+  },
+  {
+    "family": "Subspace Bold",
+    "alias": "NW_067",
+    "file": "Subspace_Bold_b458fca5.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Subspace Bold.otf"
+  },
+  {
+    "family": "Subspace Italic",
+    "alias": "NW_068",
+    "file": "Subspace_Italic_938530a7.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Subspace Italic.otf"
+  },
+  {
+    "family": "STRRETCH SANS FREE",
+    "alias": "NW_069",
+    "file": "STRRETCH_SANS_FREE_e2b20738.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "STRRETCH SANS FREE.otf"
+  },
+  {
+    "family": "Poppins Light Italic",
+    "alias": "NW_070",
+    "file": "Poppins_LightItalic_2d4fb2fa.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-LightItalic.ttf"
+  },
+  {
+    "family": "Poppins Medium Italic",
+    "alias": "NW_071",
+    "file": "Poppins_MediumItalic_231c5c16.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-MediumItalic.ttf"
+  },
+  {
+    "family": "Poppins ExtraBold",
+    "alias": "NW_072",
+    "file": "Poppins_ExtraBold_9599edf3.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-ExtraBold.ttf"
+  },
+  {
+    "family": "Poppins Bold",
+    "alias": "NW_073",
+    "file": "Poppins_Bold_210933fb.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Bold.ttf"
+  },
+  {
+    "family": "Poppins Bold Italic",
+    "alias": "NW_074",
+    "file": "Poppins_BoldItalic_478ff165.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-BoldItalic.ttf"
+  },
+  {
+    "family": "Poppins Black",
+    "alias": "NW_075",
+    "file": "Poppins_Black_2535406e.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Black.ttf"
+  },
+  {
+    "family": "Poppins ExtraBold Italic",
+    "alias": "NW_076",
+    "file": "Poppins_ExtraBoldItalic_230e076f.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-ExtraBoldItalic.ttf"
+  },
+  {
+    "family": "Poppins Thin Italic",
+    "alias": "NW_077",
+    "file": "Poppins_ThinItalic_4a2e8bca.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-ThinItalic.ttf"
+  },
+  {
+    "family": "Poppins Italic",
+    "alias": "NW_078",
+    "file": "Poppins_Italic_f058c785.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Italic.ttf"
+  },
+  {
+    "family": "Poppins Medium",
+    "alias": "NW_079",
+    "file": "Poppins_Medium_45870260.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Medium.ttf"
+  },
+  {
+    "family": "Poppins Thin",
+    "alias": "NW_080",
+    "file": "Poppins_Thin_609ae3f0.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Thin.ttf"
+  },
+  {
+    "family": "Poppins Light",
+    "alias": "NW_081",
+    "file": "Poppins_Light_7f15d9a4.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Light.ttf"
+  },
+  {
+    "family": "Poppins Regular",
+    "alias": "NW_082",
+    "file": "Poppins_Regular_2425ebbc.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-Regular.ttf"
+  },
+  {
+    "family": "Poppins ExtraLight",
+    "alias": "NW_083",
+    "file": "Poppins_ExtraLight_2a489fff.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-ExtraLight.ttf"
+  },
+  {
+    "family": "Poppins SemiBold Italic",
+    "alias": "NW_084",
+    "file": "Poppins_SemiBoldItalic_cb112397.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-SemiBoldItalic.ttf"
+  },
+  {
+    "family": "Poppins Black Italic",
+    "alias": "NW_085",
+    "file": "Poppins_BlackItalic_82eaa315.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Poppins-BlackItalic.ttf"
+  },
+  {
+    "family": "Peace Sans",
+    "alias": "NW_086",
+    "file": "Peace_Sans_80d6940f.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Peace Sans.otf"
+  },
+  {
+    "family": "Peace Sans",
+    "alias": "NW_087",
+    "file": "Peace_Sans_Webfont_0e0985c5.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Peace Sans Webfont.ttf"
+  },
+  {
+    "family": "Morganite ExtraBold",
+    "alias": "NW_088",
+    "file": "Morganite_ExtraBold_23285b8d.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-ExtraBold.ttf"
+  },
+  {
+    "family": "Morganite ExtraLight Italic",
+    "alias": "NW_089",
+    "file": "Morganite_ExtraLightItalic_17601e02.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-ExtraLightItalic.ttf"
+  },
+  {
+    "family": "Morganite Light Italic",
+    "alias": "NW_090",
+    "file": "Morganite_LightItalic_7319da84.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-LightItalic.ttf"
+  },
+  {
+    "family": "Morganite Thin Italic",
+    "alias": "NW_091",
+    "file": "Morganite_ThinItalic_860f4bf0.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-ThinItalic.ttf"
+  },
+  {
+    "family": "Morganite Bold Italic",
+    "alias": "NW_092",
+    "file": "Morganite_BoldItalic_09312b72.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-BoldItalic.ttf"
+  },
+  {
+    "family": "Morganite Black Italic",
+    "alias": "NW_093",
+    "file": "Morganite_BlackItalic_5112be68.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-BlackItalic.ttf"
+  },
+  {
+    "family": "Morganite Bold",
+    "alias": "NW_094",
+    "file": "Morganite_Bold_5c5b65e8.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Bold.ttf"
+  },
+  {
+    "family": "Morganite Medium Italic",
+    "alias": "NW_095",
+    "file": "Morganite_MediumItalic_bb1ecaec.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-MediumItalic.ttf"
+  },
+  {
+    "family": "Morganite Book",
+    "alias": "NW_096",
+    "file": "Morganite_Book_60d5a39f.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Book.ttf"
+  },
+  {
+    "family": "Morganite Thin",
+    "alias": "NW_097",
+    "file": "Morganite_Thin_a87644b6.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Thin.ttf"
+  },
+  {
+    "family": "Morganite ExtraBold Italic",
+    "alias": "NW_098",
+    "file": "Morganite_ExtraBoldItalic_7652fc83.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-ExtraBoldItalic.ttf"
+  },
+  {
+    "family": "Morganite Light",
+    "alias": "NW_099",
+    "file": "Morganite_Light_8d79f1fb.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Light.ttf"
+  },
+  {
+    "family": "Morganite SemiBold Italic",
+    "alias": "NW_100",
+    "file": "Morganite_SemiBoldItalic_ef846701.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-SemiBoldItalic.ttf"
+  },
+  {
+    "family": "Morganite ExtraLight",
+    "alias": "NW_101",
+    "file": "Morganite_ExtraLight_2947ce4f.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-ExtraLight.ttf"
+  },
+  {
+    "family": "Morganite Medium",
+    "alias": "NW_102",
+    "file": "Morganite_Medium_80816d58.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Medium.ttf"
+  },
+  {
+    "family": "Morganite Book Italic",
+    "alias": "NW_103",
+    "file": "Morganite_BookItalic_8fa7b784.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-BookItalic.ttf"
+  },
+  {
+    "family": "Morganite SemiBold",
+    "alias": "NW_104",
+    "file": "Morganite_SemiBold_228278a7.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-SemiBold.ttf"
+  },
+  {
+    "family": "Morganite Black",
+    "alias": "NW_105",
+    "file": "Morganite_Black_be602970.ttf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Morganite-Black.ttf"
+  },
+  {
+    "family": "Monument Extended Ultrabold",
+    "alias": "NW_106",
+    "file": "MonumentExtended_Ultrabold_0272074b.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MonumentExtended-Ultrabold.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline",
+    "alias": "NW_107",
+    "file": "MADE_TOMMY_Regular_Outline_PERSONAL_USE_ec3009db.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Regular Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline Thin",
+    "alias": "NW_108",
+    "file": "MADE_TOMMY_Thin_Outline_PERSONAL_USE_a9e6eb64.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Thin Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline Medium",
+    "alias": "NW_109",
+    "file": "MADE_TOMMY_Medium_Outline_PERSONAL_USE_1650efdb.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Medium Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline ExtraBold",
+    "alias": "NW_110",
+    "file": "MADE_TOMMY_ExtraBold_Outline_PERSONAL_US_699f0a23.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY ExtraBold Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline Bold",
+    "alias": "NW_111",
+    "file": "MADE_TOMMY_Bold_Outline_PERSONAL_USE_9dab600d.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Bold Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY",
+    "alias": "NW_112",
+    "file": "MADE_TOMMY_Regular_PERSONAL_USE_7e18d6f3.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Regular_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Bold",
+    "alias": "NW_113",
+    "file": "MADE_TOMMY_Bold_PERSONAL_USE_d806e825.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Bold_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Medium",
+    "alias": "NW_114",
+    "file": "MADE_TOMMY_Medium_PERSONAL_USE_50c53d60.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Medium_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Thin",
+    "alias": "NW_115",
+    "file": "MADE_TOMMY_Thin_PERSONAL_USE_f1b1c22b.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Thin_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline Black",
+    "alias": "NW_116",
+    "file": "MADE_TOMMY_Black_Outline_PERSONAL_USE_5d5f4b64.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Black Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Outline Light",
+    "alias": "NW_117",
+    "file": "MADE_TOMMY_Light_Outline_PERSONAL_USE_15932907.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Light Outline_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY ExtraBold",
+    "alias": "NW_118",
+    "file": "MADE_TOMMY_ExtraBold_PERSONAL_USE_0535c088.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY ExtraBold_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE TOMMY Black",
+    "alias": "NW_119",
+    "file": "MADE_TOMMY_Black_PERSONAL_USE_39ba7457.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE TOMMY Black_PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE Soulmaze Brush",
+    "alias": "NW_120",
+    "file": "MADE_Soulmaze_Brush_PERSONAL_USE_60aa4ec4.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE Soulmaze Brush PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE Soulmaze",
+    "alias": "NW_121",
+    "file": "MADE_Soulmaze_PERSONAL_USE_3f7d7893.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE Soulmaze PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE Soulmaze Outline Italic",
+    "alias": "NW_122",
+    "file": "MADE_Soulmaze_Outline_Italic_PERSONAL_US_bb8a3dcf.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE Soulmaze Outline Italic PERSONAL USE.otf"
+  },
+  {
+    "family": "MADE Soulmaze Italic",
+    "alias": "NW_123",
+    "file": "MADE_Soulmaze_Italic_PERSONAL_USE_45fd7144.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "MADE Soulmaze Italic PERSONAL USE.otf"
+  },
+  {
+    "family": "Gosha Sans Regular",
+    "alias": "NW_124",
+    "file": "GoshaSans_Regular_ad3fc923.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "GoshaSans-Regular.otf"
+  },
+  {
+    "family": "Aquire",
+    "alias": "NW_125",
+    "file": "Aquire_95087d23.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Aquire.otf"
+  },
+  {
+    "family": "Akira Expanded Super Bold",
+    "alias": "NW_126",
+    "file": "Akira_Expanded_Demo_2ef1e066.otf",
+    "category": "Best 50 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Akira Expanded Demo.otf"
+  },
+  {
+    "family": "Legend Жирный",
+    "alias": "NW_127",
+    "file": "Legend_Bold_a6901dc2.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Legend Bold.otf"
+  },
+  {
+    "family": "Tahu!",
+    "alias": "NW_128",
+    "file": "Tahu_d2ab4935.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Tahu!.ttf"
+  },
+  {
+    "family": "DELIRIUM NCV",
+    "alias": "NW_129",
+    "file": "DELIRIUM_NCV_0db666af.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "DELIRIUM NCV.ttf"
+  },
+  {
+    "family": "DELIRIUM NEON NCV",
+    "alias": "NW_130",
+    "file": "DELIRIUM_NEON_NCV_cbdbf7d2.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "DELIRIUM NEON NCV.ttf"
+  },
+  {
+    "family": "Evalter",
+    "alias": "NW_131",
+    "file": "Evalter_fefedaa7.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Evalter.otf"
+  },
+  {
+    "family": "Evalter",
+    "alias": "NW_132",
+    "file": "Evalter_c584a7ee.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Evalter.ttf"
+  },
+  {
+    "family": "Zonex",
+    "alias": "NW_133",
+    "file": "Zonex_2d063020.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Zonex.ttf"
+  },
+  {
+    "family": "Zonex",
+    "alias": "NW_134",
+    "file": "Zonex_e4529a84.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Zonex.otf"
+  },
+  {
+    "family": "Russo One",
+    "alias": "NW_135",
+    "file": "RussoOne_Regular_9b1bf720.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "RussoOne-Regular.ttf"
+  },
+  {
+    "family": "GRATIS",
+    "alias": "NW_136",
+    "file": "GRATIS_15fa52cd.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "GRATIS.ttf"
+  },
+  {
+    "family": "Gretaros Regular",
+    "alias": "NW_137",
+    "file": "Gretaros_Regular_7e8b56c1.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Gretaros-Regular.ttf"
+  },
+  {
+    "family": "Casanova Scotia",
+    "alias": "NW_138",
+    "file": "Casanova_Scotia_fedc9c04.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Casanova Scotia.otf"
+  },
+  {
+    "family": "Urae Nium",
+    "alias": "NW_139",
+    "file": "urae_nium_abff65a1.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "urae_nium.ttf"
+  },
+  {
+    "family": "Integral CF Bold",
+    "alias": "NW_140",
+    "file": "IntegralCF_Bold_c0555736.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-Bold.otf"
+  },
+  {
+    "family": "Integral CF Demi Bold",
+    "alias": "NW_141",
+    "file": "IntegralCF_DemiBold_c078669d.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-DemiBold.otf"
+  },
+  {
+    "family": "Integral CF Demi Bold Oblique",
+    "alias": "NW_142",
+    "file": "IntegralCF_DemiBoldOblique_424ebaf4.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-DemiBoldOblique.otf"
+  },
+  {
+    "family": "Integral CF Extra Bold",
+    "alias": "NW_143",
+    "file": "IntegralCF_ExtraBold_2a9d361c.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-ExtraBold.otf"
+  },
+  {
+    "family": "Integral CF Extra Bold Oblique",
+    "alias": "NW_144",
+    "file": "IntegralCF_ExtraBoldOblique_d68eac72.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-ExtraBoldOblique.otf"
+  },
+  {
+    "family": "Integral CF Heavy",
+    "alias": "NW_145",
+    "file": "IntegralCF_Heavy_dac42b53.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-Heavy.otf"
+  },
+  {
+    "family": "Integral CF Heavy Oblique",
+    "alias": "NW_146",
+    "file": "IntegralCF_HeavyOblique_1165ea02.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-HeavyOblique.otf"
+  },
+  {
+    "family": "Integral CF Medium",
+    "alias": "NW_147",
+    "file": "IntegralCF_Medium_d610b061.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-Medium.otf"
+  },
+  {
+    "family": "Integral CF Medium Oblique",
+    "alias": "NW_148",
+    "file": "IntegralCF_MediumOblique_a6aabf0f.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-MediumOblique.otf"
+  },
+  {
+    "family": "Integral CF Regular",
+    "alias": "NW_149",
+    "file": "IntegralCF_Regular_f4756a43.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-Regular.otf"
+  },
+  {
+    "family": "Integral CF Regular Oblique",
+    "alias": "NW_150",
+    "file": "IntegralCF_RegularOblique_cd65af0f.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "IntegralCF-RegularOblique.otf"
+  },
+  {
+    "family": "Thedus Condensed",
+    "alias": "NW_151",
+    "file": "Thedus_Condensed_3415902c.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-Condensed.otf"
+  },
+  {
+    "family": "Thedus Condensed Light",
+    "alias": "NW_152",
+    "file": "Thedus_CondensedLight_192483bb.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-CondensedLight.otf"
+  },
+  {
+    "family": "Thedus Stencil Condensed",
+    "alias": "NW_153",
+    "file": "Thedus_StencilCondensed_6e2268da.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-StencilCondensed.otf"
+  },
+  {
+    "family": "Thedus Stencil Wide",
+    "alias": "NW_154",
+    "file": "Thedus_StencilWide_3dae056c.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-StencilWide.otf"
+  },
+  {
+    "family": "Thedus Wide",
+    "alias": "NW_155",
+    "file": "Thedus_Wide_50821156.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-Wide.otf"
+  },
+  {
+    "family": "Thedus Wide Light",
+    "alias": "NW_156",
+    "file": "Thedus_WideLight_05198560.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Thedus-WideLight.otf"
+  },
+  {
+    "family": "Ammonite",
+    "alias": "NW_157",
+    "file": "ammonite_9ec1d538.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "ammonite.ttf"
+  },
+  {
+    "family": "Kungfont",
+    "alias": "NW_158",
+    "file": "Kungfont_Regular_22cc29eb.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Kungfont-Regular.otf"
+  },
+  {
+    "family": "Anton Regular",
+    "alias": "NW_159",
+    "file": "Anton_Regular_83be6776.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Anton-Regular.ttf"
+  },
+  {
+    "family": "Inter Black",
+    "alias": "NW_160",
+    "file": "Inter_Black_8ba11a9d.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Black.ttf"
+  },
+  {
+    "family": "Inter Bold",
+    "alias": "NW_161",
+    "file": "Inter_Bold_56419e84.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Bold.ttf"
+  },
+  {
+    "family": "Inter Bold Italic",
+    "alias": "NW_162",
+    "file": "Inter_BoldItalic_b26f482a.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-BoldItalic.ttf"
+  },
+  {
+    "family": "Inter Extra Bold",
+    "alias": "NW_163",
+    "file": "Inter_ExtraBold_7f558e3a.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-ExtraBold.ttf"
+  },
+  {
+    "family": "Inter Extra Bold Italic",
+    "alias": "NW_164",
+    "file": "Inter_ExtraBoldItalic_1ba6d452.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-ExtraBoldItalic.ttf"
+  },
+  {
+    "family": "Inter Extra Light BETA",
+    "alias": "NW_165",
+    "file": "Inter_ExtraLight_BETA_f12fab2c.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-ExtraLight-BETA.ttf"
+  },
+  {
+    "family": "Inter Extra Light Italic BETA",
+    "alias": "NW_166",
+    "file": "Inter_ExtraLightItalic_BETA_83fd4e2c.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-ExtraLightItalic-BETA.ttf"
+  },
+  {
+    "family": "Inter Italic",
+    "alias": "NW_167",
+    "file": "Inter_Italic_9efd0a73.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Italic.ttf"
+  },
+  {
+    "family": "Inter Light BETA",
+    "alias": "NW_168",
+    "file": "Inter_Light_BETA_79552487.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Light-BETA.ttf"
+  },
+  {
+    "family": "Inter Light Italic BETA",
+    "alias": "NW_169",
+    "file": "Inter_LightItalic_BETA_8e030f8f.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-LightItalic-BETA.ttf"
+  },
+  {
+    "family": "Inter Medium",
+    "alias": "NW_170",
+    "file": "Inter_Medium_8a3aa252.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Medium.ttf"
+  },
+  {
+    "family": "Inter Medium Italic",
+    "alias": "NW_171",
+    "file": "Inter_MediumItalic_0d5737a1.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-MediumItalic.ttf"
+  },
+  {
+    "family": "Inter Regular",
+    "alias": "NW_172",
+    "file": "Inter_Regular_a7e159f2.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Regular.ttf"
+  },
+  {
+    "family": "Inter Semi Bold",
+    "alias": "NW_173",
+    "file": "Inter_SemiBold_58f50988.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-SemiBold.ttf"
+  },
+  {
+    "family": "Inter Semi Bold Italic",
+    "alias": "NW_174",
+    "file": "Inter_SemiBoldItalic_eef6372e.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-SemiBoldItalic.ttf"
+  },
+  {
+    "family": "Inter Thin BETA",
+    "alias": "NW_175",
+    "file": "Inter_Thin_BETA_97ff9bb9.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-Thin-BETA.ttf"
+  },
+  {
+    "family": "Inter Thin Italic BETA",
+    "alias": "NW_176",
+    "file": "Inter_ThinItalic_BETA_e402895b.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-ThinItalic-BETA.ttf"
+  },
+  {
+    "family": "Inter UI Black Italic",
+    "alias": "NW_177",
+    "file": "Inter_UI_BlackItalic_8decf25b.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Inter-UI-BlackItalic.ttf"
+  },
+  {
+    "family": "CoolveticaCompressedRg-Regular",
+    "alias": "NW_178",
+    "file": "coolvetica_compressed_rg_d05137ba.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "coolvetica compressed rg.ttf"
+  },
+  {
+    "family": "CoolveticaCondensedRg-Regular",
+    "alias": "NW_179",
+    "file": "coolvetica_condensed_rg_5316544b.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "coolvetica condensed rg.ttf"
+  },
+  {
+    "family": "CoolveticaCrammedRg-Regular",
+    "alias": "NW_180",
+    "file": "coolvetica_crammed_rg_40448afa.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "coolvetica crammed rg.ttf"
+  },
+  {
+    "family": "CoolveticaRg-Italic",
+    "alias": "NW_181",
+    "file": "coolvetica_rg_it_4913c729.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "coolvetica rg it.ttf"
+  },
+  {
+    "family": "CoolveticaRg-Regular",
+    "alias": "NW_182",
+    "file": "coolvetica_rg_d15c4b7d.ttf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "coolvetica rg.ttf"
+  },
+  {
+    "family": "Redwing Light",
+    "alias": "NW_183",
+    "file": "Redwing_Light_1939e15c.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Redwing-Light.otf"
+  },
+  {
+    "family": "Redwing Medium",
+    "alias": "NW_184",
+    "file": "Redwing_Medium_f5ba7805.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Redwing-Medium.otf"
+  },
+  {
+    "family": "Norwester",
+    "alias": "NW_185",
+    "file": "norwester_76c945ff.otf",
+    "category": "Best 20 Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "norwester.otf"
+  },
+  {
+    "family": "Auralyess Free Trial",
+    "alias": "NW_186",
+    "file": "Auralyess_Free_Trial_8fac0f14.otf",
+    "category": "Unique Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Auralyess Free Trial.otf"
+  },
+  {
+    "family": "Khaviax",
+    "alias": "NW_187",
+    "file": "Khaviax_8d33c173.otf",
+    "category": "Unique Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Khaviax.otf"
+  },
+  {
+    "family": "Laura Lux",
+    "alias": "NW_188",
+    "file": "Laura_Lux_Regular_30a4f771.otf",
+    "category": "Unique Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Laura Lux Regular.otf"
+  },
+  {
+    "family": "Lostar",
+    "alias": "NW_189",
+    "file": "Lostar_27a65fa5.ttf",
+    "category": "Unique Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Lostar.ttf"
+  },
+  {
+    "family": "Dope Display Normal",
+    "alias": "NW_190",
+    "file": "DopeDisplay_Normal_cb1e99a2.otf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "DopeDisplay-Normal.otf"
+  },
+  {
+    "family": "Nexusbold",
+    "alias": "NW_191",
+    "file": "Nexusbold_d89ca5ac.ttf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Nexusbold.ttf"
+  },
+  {
+    "family": "Seraph Regular",
+    "alias": "NW_192",
+    "file": "Seraph_Regular_913702e8.otf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "Seraph Regular.otf"
+  },
+  {
+    "family": "The Youth Regular",
+    "alias": "NW_193",
+    "file": "the_youth_c201d3ae.otf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "the-youth.otf"
+  },
+  {
+    "family": "Calcio-Demo",
+    "alias": "NW_194",
+    "file": "calcio_demo_400_d3f2dd8f.ttf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "calcio-demo-400.ttf"
+  },
+  {
+    "family": "Dope Display Black",
+    "alias": "NW_195",
+    "file": "DopeDisplay_Black_e4574969.ttf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "DopeDisplay-Black.ttf"
+  },
+  {
+    "family": "Dope Display Italic",
+    "alias": "NW_196",
+    "file": "DopeDisplay_Italic_fec134ff.otf",
+    "category": "Poster Design Fonts",
+    "arabic": false,
+    "latin": true,
+    "source_filename": "DopeDisplay-Italic.otf"
+  }
+]
