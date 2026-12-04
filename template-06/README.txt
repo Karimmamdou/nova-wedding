@@ -1,27 +1,35 @@
-NOVA WEDDING — FULLA TEMPLATE 06 — ASSET-INTEGRATED BUILD
+NOVA WEDDING — FULLA TEMPLATE 06 — REBUILD V2
 
-This build uses the five newly supplied Fulla design reference sheets.
+Project files:
+- fulla-editor.html: editor for names, date/time, venue/address, map link, welcome copy, scroll message, language/direction, fonts/sizes, media uploads, and section visibility.
+- invitation-fulla.html: guest-facing invitation.
+- assets/fulla/intro/: 78 ordered JPG frames supplied in the latest intro ZIP.
+- assets/fulla/: extracted artwork from the five supplied Fulla design boards.
+- assets/fulla/reference-sheets/: original five reference boards retained unchanged.
 
-Integrated artwork:
-- fulla-family-illustration.jpg: family illustration in the hero lower area
-- fulla-top-bouquet.jpg: hero floral accent
-- fulla-floral-wreath.jpg: countdown section wreath
-- fulla-welcome-scroll.jpg: rolled invitation scroll composition
-- fulla-message-frame.jpg: welcome/message panel artwork
-- fulla-garden-venue.jpg: garden/venue illustration in event details
-- fulla-floral-top-corner.jpg and fulla-floral-bottom-corner.jpg: floral card decoration
+INTRO
+The supplied 78-frame sequence plays in order at approximately 72 ms per frame (about 5.6 seconds), then fades into the invitation cover. Frames are preloaded to reduce stutter.
 
-Original reference sheets are retained in:
-assets/reference-sheets/
+DESIGN STRUCTURE
+1. Cover / names
+2. Welcome parchment and event plaque
+3. Countdown
+4. Order of the evening timeline and garden illustration
+5. Dress code illustration and five-color palette
+6. Photo gallery (up to three uploaded images)
+7. Location and map link
+8. Gifts
+9. RSVP
+10. Signature footer
 
-Existing project files retained:
-- fulla-editor.html
-- invitation-fulla.html
-- original intro sequence assets/intro-01.jpg through intro-48.jpg
-- original rolled parchment asset
+EDITOR / STORAGE
+- Keep fulla-editor.html and invitation-fulla.html on the same site origin.
+- Editor values are stored in localStorage.
+- Hero MP4, MP3 music and up to three gallery images are stored in IndexedDB.
+- The invitation loads these media from the same browser and same site origin.
+- Music playback begins after the visitor's first interaction, as required by browser autoplay policies.
+- Hero video is optional and appears as a subtle background layer behind the cover typography.
+- RSVP is a front-end preview confirmation only; no server submission is configured.
 
-Upload the complete folder contents to GitHub. Keep the assets folder and its reference-sheets subfolder names unchanged.
-
-Editor and invitation must remain on the same website origin because media is stored in IndexedDB and invitation data in localStorage.
-The uploaded hero video and MP3 workflows remain unchanged.
-The RSVP control remains a local preview confirmation and does not submit to a server.
+DEPLOYMENT
+Upload the entire contents of this folder to the repository root, preserving lowercase folder names and all nested asset paths. Do not upload only the HTML files.
