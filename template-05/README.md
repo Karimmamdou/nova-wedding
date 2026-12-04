@@ -30,3 +30,24 @@ Do not modify `template-04`.
 - Replaced the page background tile with a fabric crop taken from the user's supplied vertical-fabric reference screenshot.
 - Reduced falling-petal density, size and opacity for a softer translucent effect.
 - Re-centered the Event Details text block vertically within the open area of the ornate frame.
+
+
+## V1.3.1 — final alignment pass
+- Hero copy follows the supplied reference order: "WE'RE GETTING MARRIED", bride name, ampersand, groom name, divider, date, then the scroll cue.
+- Bride and groom hero names are separate text targets and remain editable through the existing editor data.
+- Event Details frame now keeps the artwork's natural aspect ratio and places all detail text inside the inner arch opening with centered alignment.
+- Dialogue/story/paragraph cards share the clearer ivory panel style with rounded corners and a fine border.
+- Vertical fabric texture contrast softened slightly while retaining visible vertical weave.
+- Falling petals adjusted to a moderate count and subtle warm ivory/gold opacity, with pointer events disabled.
+- Shared font library remains in the repository root; Template 04 is unchanged.
+
+## V1.3.2 names-size control fix
+- Connected the full editor names-size range (32–110px) to the invitation hero names.
+- Removed mobile/desktop viewport-based font-size caps that overrode the editor value.
+- Updated the editor font sample to preview the full selected size range.
+- Kept responsive wrapping so long names can fit within the hero content width.
+
+
+## V1.3.3 positioning adjustment
+- Lowered the complete hero text group to 54% of the hero height so the names sit closer to the center of the curtain's open area.
+- Preserved editor-controlled name sizing and all existing design, assets, intro, animation, and shared font paths.
