@@ -13,15 +13,15 @@
 .hero{height:100svh;min-height:690px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#382a20;color:#fff5df}.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-video{display:block}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#170f0a38 0%,#1b13072b 48%,#1a100b65 100%);z-index:1}.hero-content{position:relative;z-index:2;width:100%;padding:10vh 22px 9vh;text-shadow:0 2px 18px #1a100b88;transition:opacity .12s linear,transform .12s linear}.hero-kicker{font:12px "Cormorant Garamond";letter-spacing:.22em;color:#f5e8c8;text-transform:uppercase}.hero-names{display:block;font:var(--names-size) var(--names-font),cursive;line-height:1.18;margin:15px auto 10px;color:#fff4d9;unicode-bidi:plaintext;overflow-wrap:anywhere}.hero-sub{font:italic 18px "Cormorant Garamond";letter-spacing:.04em;color:#fff0d5}.hero-date{font:12px "Cormorant Garamond";letter-spacing:.2em;margin-top:22px;color:#f7e8c8}.scroll-cue{position:absolute;z-index:3;bottom:23px;left:50%;transform:translateX(-50%);border:1px solid #e2c995;border-radius:3px;background:#f9f0e6ed;color:#634a37;padding:10px 20px;font:11px "El Messiri";white-space:nowrap;box-shadow:0 5px 20px #140d0b35}
 #petalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
 main{position:relative;z-index:2;padding-bottom:35px}
-.card{position:relative;isolation:isolate;overflow:hidden;margin:28px 14px;padding:58px 27px 62px;text-align:center;background:linear-gradient(145deg,#fffaf0,#f3e8d7 52%,#fffaf1);box-shadow:0 18px 48px #39271d24;border:1px solid #c8aa76;outline:1px solid #e0cda7;outline-offset:-7px;border-radius:3px;transform:translateY(24px);opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.25,1)}
+.card{position:relative;isolation:isolate;overflow:hidden;margin:28px 14px;padding:58px 27px 62px;text-align:center;background:transparent;box-shadow:none;border:0;outline:0;border-radius:0;transform:translateY(24px);opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.25,1)}
 .card.visible{opacity:1;transform:translateY(0)}
-.card:before,.card:after{content:"";position:absolute;z-index:-1;width:clamp(94px,27vw,175px);height:clamp(94px,27vw,175px);background:url("assets/ornament-corner.svg") left top/contain no-repeat;opacity:.85;pointer-events:none}
-.card:before{top:7px;left:7px}.card:after{right:7px;bottom:7px;transform:rotate(180deg)}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background: url("assets/paper-texture.jpg") center/420px 420px repeat,linear-gradient(145deg,#fffaf1,#f2e8d9 55%,#fffaf0);clip-path:polygon(1.1% .7%,4% .35%,7% .75%,11% .25%,16% .6%,22% .2%,28% .55%,34% .18%,40% .48%,47% .2%,54% .55%,61% .22%,68% .48%,75% .2%,82% .55%,89% .25%,95% .55%,98.9% .8%,99.4% 5%,99.1% 11%,99.55% 17%,99.2% 24%,99.55% 31%,99.15% 38%,99.5% 45%,99.12% 52%,99.55% 59%,99.18% 66%,99.5% 73%,99.12% 80%,99.5% 87%,99.2% 94%,98.9% 99.2%,94% 99.5%,88% 99.15%,82% 99.55%,75% 99.2%,68% 99.55%,61% 99.18%,54% 99.5%,47% 99.15%,40% 99.5%,33% 99.18%,26% 99.5%,19% 99.15%,12% 99.5%,6% 99.2%,1.1% 99%,.6% 94%,.9% 87%,.45% 80%,.8% 73%,.45% 66%,.85% 59%,.5% 52%,.88% 45%,.5% 38%,.85% 31%,.45% 24%,.8% 17%,.45% 10%,.8% 4%);filter:drop-shadow(0 13px 20px #4a30251c) drop-shadow(0 2px 3px #4a30251c);pointer-events:none}
+.card:after{content:"";position:absolute;inset:9px;z-index:-1;pointer-events:none;opacity:.42;background:linear-gradient(90deg,#9c80601c,transparent 3%,transparent 97%,#9c806014),linear-gradient(180deg,#9c806018,transparent 3%,transparent 97%,#9c806018);clip-path:polygon(1% 0,99% 0,100% 99%,0 100%)}
 .card-inner{max-width:680px;margin:auto;position:relative;z-index:2}
 .card-kicker{font:11px "Cormorant Garamond";letter-spacing:.25em;text-transform:uppercase;color:#92734a;margin-bottom:12px}
 .card-title{font:var(--heading-size) var(--heading-font),serif;line-height:1.25;color:#543e36;margin:8px 0 20px}
 .copy{font:var(--body-size)/1.9 var(--body-font),serif;color:#665246;max-width:570px;margin:0 auto;white-space:pre-line}
-.ornament-divider{display:block;width:min(270px,75%);height:auto;margin:25px auto 0}
+.ornament-divider{display:none}
 .welcome-card{margin-top:-26px;z-index:3;background:linear-gradient(135deg,#fffaf1,#efe2ce)}
 .welcome-card .copy{font-size:clamp(17px,4.7vw,22px);font-style:italic}
 .names-script{font:var(--names-size) var(--names-font),cursive;color:#6d4b62;line-height:1.2;margin:24px auto 4px;text-shadow:0 2px 0 #fff9}
@@ -30,22 +30,42 @@ main{position:relative;z-index:2;padding-bottom:35px}
 .count-box b{display:block;font:30px "Cormorant Garamond";color:#654b3a}.count-box span{font:9px "Cormorant Garamond";letter-spacing:.12em;color:#9a7a55}
 .action-link{display:inline-block;margin:22px 4px 0;padding:11px 22px;border:1px solid #b18a50;background:#6a4a62;color:#fff6e6;text-decoration:none;font:12px "El Messiri";letter-spacing:.04em}
 .photo{display:block;width:min(100%,490px);height:310px;object-fit:cover;margin:25px auto 0;padding:7px;background:#fffaf0;border:1px solid #b18a50;box-shadow:0 12px 30px #3b281d26}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px auto 0;max-width:560px}.gallery img{width:100%;height:210px;object-fit:cover;padding:5px;background:#fffaf0;border:1px solid #c4a56e;box-shadow:0 8px 22px #30201420}.gallery img:nth-child(3){grid-column:1/-1;width:76%;height:190px;justify-self:center}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px auto 0;max-width:560px}.gallery img{display:none;width:100%;height:210px;object-fit:cover;padding:5px;background:#fffaf0;border:1px solid #c4a56e;box-shadow:0 8px 22px #30201420}.gallery img:nth-child(3){grid-column:1/-1;width:76%;height:190px;justify-self:center}
 .timeline{max-width:550px;margin:24px auto 0;text-align:start}.event{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #d8c6a4}.event-mark{width:14px;height:14px;margin:5px auto;background:#77546e;border:3px solid #f5e8d1;outline:1px solid #b18a50;border-radius:50%}.event h3{font:600 21px var(--heading-font),serif;margin:0;color:#604639}.event p{font:italic 15px/1.6 var(--body-font),serif;margin:4px 0;color:#92785e}
 .venue-box{margin:25px 8px;padding:24px 15px;background:#f8f0e3;border:1px solid #b18a50;outline:1px solid #ddc99f;outline-offset:5px}.venue-name{font:600 30px var(--heading-font),serif;color:#60433d;margin:8px}.venue-address{font:14px "El Messiri";color:#8c755e}
 .dress-line{display:inline-block;margin-top:18px;padding:11px 25px;border:1px solid #b18a50;color:#6a4b60;background:#f9f1e4}
 .rsvp{max-width:480px;margin:22px auto 0;text-align:start}.rsvp input,.rsvp textarea,.rsvp select{width:100%;padding:13px;margin:6px 0;border:1px solid #c8ad7e;border-radius:2px;background:#fffaf2;color:#5d463b;font:14px "El Messiri"}.rsvp button{width:100%;border:0;padding:13px;background:#694b63;color:#fff6e6;font:600 14px "El Messiri";margin-top:8px}
 .faq{max-width:560px;margin:20px auto;text-align:start}.faq details{border-bottom:1px solid #d7c5a2;padding:14px 4px}.faq summary{font:600 20px var(--heading-font),serif;cursor:pointer;color:#684b60}.faq p{font:14px/1.8 "El Messiri";color:#87715e}
-.footer{position:relative;background:#49343e;color:#f7e9cf;text-align:center;padding:54px 20px 72px;margin-top:25px;overflow:hidden}.footer:before,.footer:after{content:"";position:absolute;width:160px;height:160px;background:url("assets/ornament-corner.svg") center/contain no-repeat;opacity:.45}.footer:before{top:0;left:0}.footer:after{bottom:0;right:0;transform:rotate(180deg)}.footer-names{font:var(--names-size) var(--names-font),cursive;color:#f7e8c9;margin:8px}.sound{position:fixed;z-index:45;right:16px;bottom:18px;width:43px;height:43px;border-radius:50%;border:1px solid #d7bd8a;background:#f9f0e8ed;color:#694b63;box-shadow:0 6px 18px #24160f30;display:none}
+.footer{position:relative;background:#49343e;color:#f7e9cf;text-align:center;padding:54px 20px 72px;margin-top:25px;overflow:hidden}.footer:before,.footer:after{content:none}.footer-names{font:var(--names-size) var(--names-font),cursive;color:#f7e8c9;margin:8px}.sound{position:fixed;z-index:45;right:16px;bottom:18px;width:43px;height:43px;border-radius:50%;border:1px solid #d7bd8a;background:#f9f0e8ed;color:#694b63;box-shadow:0 6px 18px #24160f30;display:none}
 .hidden-section{display:none!important}
 body.arabic-mode{direction:rtl;text-align:right}body.arabic-mode .hero-content,body.arabic-mode .card-inner,body.arabic-mode .footer{text-align:center}body.arabic-mode .timeline,body.arabic-mode .faq,body.arabic-mode .rsvp{text-align:right}
 @media(max-width:600px){.hero{min-height:650px}.hero-content{padding-top:10vh}.card{margin:22px 8px;padding:49px 19px 54px}.welcome-card{margin-top:-22px}.photo{height:270px}.gallery img{height:165px}.count-grid{gap:5px}.count-box{padding:12px 2px}.count-box b{font-size:25px}.topnav{top:8px}.topnav a{padding:7px 10px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none;transform:none;opacity:1}}
+
+/* Classic V2: tactile handmade paper, softly deckled edges, no clip-art ornaments */
+.card{overflow:visible;isolation:isolate}
+.card-inner{padding:0 2px}
+.paper-rule{width:min(150px,48%);height:1px;margin:28px auto 0;background:linear-gradient(90deg,transparent,#a98b69 22%,#a98b69 78%,transparent);position:relative}
+.paper-rule:after{content:"";position:absolute;width:5px;height:5px;border:1px solid #a98b69;background:#f7f0e4;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.count-box{background:rgba(255,252,245,.56);border:1px solid #d9cbb5;outline:0;box-shadow:0 3px 12px #6a4a2b0c}
+.venue-box{background:rgba(255,250,241,.48);border:1px solid #d2c0a4;outline:0}
+.photo{background:rgba(255,250,241,.7);border:1px solid #d2c0a4;box-shadow:0 8px 22px #3b281d18}
+.gallery img{background:rgba(255,250,241,.7);border:1px solid #d2c0a4;box-shadow:0 7px 18px #30201416}
+.hero-names,.names-script{display:block;clip-path:inset(0 100% 0 0);opacity:.12;filter:blur(1.4px)}
+.hero-names.write-on,.names-script.write-on{animation:inkWrite 2.15s cubic-bezier(.2,.72,.25,1) forwards}
+.hero-names.write-on.rtl-ink,.names-script.write-on.rtl-ink{animation-name:inkWriteRTL}
+@keyframes inkWrite{0%{clip-path:inset(0 100% 0 0);opacity:.12;filter:blur(1.4px)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0)}}
+@keyframes inkWriteRTL{0%{clip-path:inset(0 0 0 100%);opacity:.12;filter:blur(1.4px)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0)}}
+.hero-content{will-change:opacity,transform}
+.card.visible{animation:paperArrive .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes paperArrive{0%{transform:translateY(30px) rotate(.25deg);opacity:0}65%{transform:translateY(-3px) rotate(-.08deg);opacity:1}100%{transform:translateY(0) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-names,.names-script{clip-path:none;opacity:1;filter:none}.hero-names.write-on,.names-script.write-on{animation:none}.card.visible{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="intro" id="intro">
- <video id="introVideo" playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro-doors.mp4"></video>
+ <video id="introVideo" playsinline preload="auto" poster="assets/intro-poster.jpg"><source src="assets/intro-doors.mp4" type="video/mp4"></video>
  <button class="intro-cta" id="openInvite">اضغط هنا لفتح الدعوة</button>
 </div>
 <nav class="topnav"><a href="#countdown">العد التنازلي</a><a href="#story">قصتنا</a><a href="#rsvp">RSVP</a></nav>
@@ -61,19 +81,19 @@ body.arabic-mode{direction:rtl;text-align:right}body.arabic-mode .hero-content,b
 </section>
 <main>
 <section class="card welcome-card" id="welcomeSection"><div class="card-inner">
- <div class="card-kicker">THE INVITATION</div><h1 class="card-title">Together with our families</h1><p class="copy" id="welcomeText">We invite you to celebrate a beautiful beginning.</p><div class="names-script" id="welcomeNames">Lily & Thomas</div><img class="ornament-divider" src="assets/ornament-divider.svg" alt="">
+ <div class="card-kicker">THE INVITATION</div><h1 class="card-title">Together with our families</h1><p class="copy" id="welcomeText">We invite you to celebrate a beautiful beginning.</p><div class="names-script" id="welcomeNames">Lily & Thomas</div><div class="paper-rule" aria-hidden="true"></div>
 </div></section>
-<section class="card" id="countdown"><div class="card-inner"><div class="card-kicker">A DAY TO REMEMBER</div><h2 class="card-title">Counting Down</h2><div class="count-grid"><div class="count-box"><b id="days">00</b><span>DAYS</span></div><div class="count-box"><b id="hours">00</b><span>HOURS</span></div><div class="count-box"><b id="minutes">00</b><span>MINUTES</span></div><div class="count-box"><b id="seconds">00</b><span>SECONDS</span></div></div><a class="action-link" id="calendarLink" href="#">ADD TO CALENDAR</a><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
-<section class="card" id="story"><div class="card-inner"><div class="card-kicker">OUR STORY</div><h2 class="card-title" id="storyHeading">A beautiful beginning</h2><p class="copy" id="storyText">Every love story is beautiful, but ours is our favorite.</p><img class="photo" id="storyPhoto" src="assets/photo-frame.svg" alt="Our story"><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
-<section class="card" id="gallery"><div class="card-inner"><div class="card-kicker">MEMORIES</div><h2 class="card-title">Moments Together</h2><div class="gallery"><img id="galleryOne" src="assets/hero-poster.jpg" alt=""><img id="galleryTwo" src="assets/hero-poster.jpg" alt=""><img id="galleryThree" src="assets/hero-poster.jpg" alt=""></div></div></section>
-<section class="card" id="timeline"><div class="card-inner"><div class="card-kicker">CELEBRATION</div><h2 class="card-title" id="timelineHeading">Order of the Day</h2><div class="timeline" id="timelineEvents"></div><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
-<section class="card" id="venue"><div class="card-inner"><div class="card-kicker">THE VENUE</div><h2 class="card-title">Where we celebrate</h2><div class="venue-box"><div class="venue-name" id="venueName">Magnolia Estate</div><div class="venue-address" id="venueAddress">Charleston, South Carolina</div><a class="action-link" id="mapLink" target="_blank" rel="noopener">VIEW LOCATION</a></div><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
+<section class="card" id="countdown"><div class="card-inner"><div class="card-kicker">A DAY TO REMEMBER</div><h2 class="card-title">Counting Down</h2><div class="count-grid"><div class="count-box"><b id="days">00</b><span>DAYS</span></div><div class="count-box"><b id="hours">00</b><span>HOURS</span></div><div class="count-box"><b id="minutes">00</b><span>MINUTES</span></div><div class="count-box"><b id="seconds">00</b><span>SECONDS</span></div></div><a class="action-link" id="calendarLink" href="#">ADD TO CALENDAR</a><div class="paper-rule" aria-hidden="true"></div></div></section>
+<section class="card" id="story"><div class="card-inner"><div class="card-kicker">OUR STORY</div><h2 class="card-title" id="storyHeading">A beautiful beginning</h2><p class="copy" id="storyText">Every love story is beautiful, but ours is our favorite.</p><img class="photo" id="storyPhoto" alt="Our story"><div class="paper-rule" aria-hidden="true"></div></div></section>
+<section class="card" id="gallery"><div class="card-inner"><div class="card-kicker">MEMORIES</div><h2 class="card-title">Moments Together</h2><div class="gallery"><img id="galleryOne" alt=""><img id="galleryTwo" alt=""><img id="galleryThree" alt=""></div></div></section>
+<section class="card" id="timeline"><div class="card-inner"><div class="card-kicker">CELEBRATION</div><h2 class="card-title" id="timelineHeading">Order of the Day</h2><div class="timeline" id="timelineEvents"></div><div class="paper-rule" aria-hidden="true"></div></div></section>
+<section class="card" id="venue"><div class="card-inner"><div class="card-kicker">THE VENUE</div><h2 class="card-title">Where we celebrate</h2><div class="venue-box"><div class="venue-name" id="venueName">Magnolia Estate</div><div class="venue-address" id="venueAddress">Charleston, South Carolina</div><a class="action-link" id="mapLink" target="_blank" rel="noopener">VIEW LOCATION</a></div><div class="paper-rule" aria-hidden="true"></div></div></section>
 <section class="card" id="dress"><div class="card-inner"><div class="card-kicker">DRESS CODE</div><h2 class="card-title">A touch of elegance</h2><div class="dress-line" id="dressText">Formal attire</div></div></section>
 <section class="card" id="gifts"><div class="card-inner"><div class="card-kicker">WITH GRATITUDE</div><h2 class="card-title">Gifts</h2><p class="copy" id="giftsText">Your presence is our greatest gift.</p></div></section>
 <section class="card" id="rsvp"><div class="card-inner"><div class="card-kicker">KINDLY REPLY</div><h2 class="card-title">RSVP</h2><p class="copy">We would be delighted to celebrate with you.</p><form class="rsvp"><input placeholder="Your name" required><select><option>Joyfully accepts</option><option>Regretfully declines</option></select><textarea rows="3" placeholder="A note for the couple"></textarea><button type="button">SEND RESPONSE</button></form></div></section>
 <section class="card" id="faq"><div class="card-inner"><div class="card-kicker">GOOD TO KNOW</div><h2 class="card-title">Frequently Asked Questions</h2><div class="faq"><details><summary id="faqQ1">May I bring a guest?</summary><p id="faqA1">Please refer to your invitation.</p></details><details><summary id="faqQ2">Is there parking?</summary><p id="faqA2">Parking is available at the venue.</p></details></div></div></section>
 </main>
-<footer class="footer"><div class="card-kicker">WITH LOVE</div><div class="footer-names" id="footerNames">Lily & Thomas</div><p id="footerDate">December 28, 2026</p><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></footer>
+<footer class="footer"><div class="card-kicker">WITH LOVE</div><div class="footer-names" id="footerNames">Lily & Thomas</div><p id="footerDate">December 28, 2026</p><div class="paper-rule" aria-hidden="true"></div></footer>
 <button class="sound" id="soundBtn" aria-label="Music">♫</button>
 <audio id="inviteMusic" loop></audio>
 <canvas id="petalCanvas" aria-hidden="true"></canvas>
@@ -115,8 +135,8 @@ function applyData(d){
  const ev=[d.event1||'5:00 PM · Ceremony',d.event2||'6:00 PM · Garden reception',d.event3||'7:00 PM · Dinner',d.event4||'9:00 PM · Dancing'];
  $('timelineEvents').innerHTML=ev.map((v,i)=>`<div class="event"><span class="event-mark"></span><div><h3>${escapeHtml(v.split('·')[0]||v)}</h3><p>${escapeHtml(v.includes('·')?v.split('·').slice(1).join('·').trim():'')}</p></div></div>`).join('');
  if(d.mapUrl){$('mapLink').href=d.mapUrl;$('mapLink').style.display='inline-block'}else $('mapLink').style.display='none';
- if(d.storyImage)$('storyPhoto').src=d.storyImage;else if(d.storyImageUrl)$('storyPhoto').src=d.storyImageUrl;else $('storyPhoto').style.display='none';
- [['gallery1','galleryOne'],['gallery2','galleryTwo'],['gallery3','galleryThree']].forEach(([k,id])=>{if(d[k])$(id).src=d[k];else $(id).style.opacity='.55'});
+ if(d.storyImage){$('storyPhoto').src=d.storyImage;$('storyPhoto').style.display='block'}else if(d.storyImageUrl){$('storyPhoto').src=d.storyImageUrl;$('storyPhoto').style.display='block'}else $('storyPhoto').style.display='none';
+ [['gallery1','galleryOne'],['gallery2','galleryTwo'],['gallery3','galleryThree']].forEach(([k,id])=>{if(d[k]){$(id).src=d[k];$(id).style.display='block'}else $(id).style.display='none'});
  applyFonts(d);applySections(d);
  if(d.musicUrl){$('inviteMusic').src=d.musicUrl;$('soundBtn').style.display='grid'}
 }
@@ -126,8 +146,10 @@ function countdown(){
  const tick=()=>{let diff=Math.max(0,target-Date.now());setText('days',Math.floor(diff/86400000));setText('hours',Math.floor(diff/3600000)%24);setText('minutes',Math.floor(diff/60000)%60);setText('seconds',Math.floor(diff/1000)%60)};
  tick();setInterval(tick,1000);
 }
+function runInk(el){if(!el)return;el.classList.remove('write-on');el.classList.toggle('rtl-ink',document.documentElement.dir==='rtl');void el.offsetWidth;el.classList.add('write-on')}
+function startHeroInk(){runInk($('heroNames'))}
 function initReveal(){
- const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const n=e.target.querySelector('.names-script');if(n)runInk(n);io.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('.card').forEach(el=>io.observe(el));
 }
 function initHeroFade(){
@@ -137,11 +159,14 @@ function initHeroFade(){
 }
 function startMusic(){if(data.musicUrl){$('inviteMusic').play().then(()=>{$('soundBtn').textContent='♫'}).catch(()=>{});}}
 $('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused){a.play();$('soundBtn').textContent='♫'}else{a.pause();$('soundBtn').textContent='♪'}});
+function finishIntro(){ $('intro').classList.add('hidden');startMusic();startHeroInk(); }
 $('openInvite').addEventListener('click',async()=>{
  const v=$('introVideo');$('openInvite').style.display='none';
- try{v.currentTime=0;await v.play();}catch(e){$('intro').classList.add('hidden');startMusic();return}
- v.onended=()=>{$('intro').classList.add('hidden');startMusic()};
+ v.onended=finishIntro;v.onerror=finishIntro;
+ try{v.currentTime=0;await v.play();}catch(e){finishIntro();}
 });
+$('heroVideo').addEventListener('error',()=>{$('heroVideo').style.display='none';$('hero').style.background='linear-gradient(135deg,#4a303b,#241b1b)'});
+$('heroVideo').play().catch(()=>{});
 $('calendarLink').addEventListener('click',e=>{e.preventDefault();const start=(data.dateISO||'2026-12-28T17:00').replace(/[-:]/g,'').replace('T','T')+'00';const end='';const title=encodeURIComponent(`${data.bride||'Bride'} & ${data.groom||'Groom'} Wedding`);const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${start}`;window.open(url,'_blank')});
 
 function initBlossoms(){
