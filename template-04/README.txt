@@ -1,21 +1,25 @@
-NOVA WEDDING — CLASSIC TEMPLATE 04 — V6 + SHARED FONT LIBRARY
+NOVA WEDDING — CLASSIC TEMPLATE 04 — V6
+CENTRAL SHARED FONT LIBRARY
 
-Project files:
-- invitation-template-4.html
-- template4-editor.html
-- assets/ (existing visual assets)
-- assets/fonts/ (196 unique font files + fonts-manifest.json)
+Project structure:
+- /assets/fonts/                 Shared font library for every template
+- /assets/fonts/fonts-manifest.json  Font metadata/index
+- /template-04/assets/           Template-specific visual assets only
+- /template-04/template4-editor.html
+- /template-04/invitation-template-4.html
 
-Font library integration:
-- Added 196 unique font files from the four uploaded collections.
-- Duplicate binary font files were removed by SHA-256.
-- Font choices are available in all three editor selectors: names, headings, and body.
-- The invitation page includes matching @font-face declarations, so selected fonts render in the published invitation.
-- Existing Google Fonts options and template defaults remain unchanged.
-- All uploaded fonts tested here have no Arabic glyph coverage. Keep the existing Arabic Google Fonts for Arabic invitation content.
-- Check each font's license before commercial embedding/distribution. The archive names include demo/personal-use fonts.
+Font library:
+- 196 fonts from the four supplied font collections
+- Esmeralda Regular, Ever Grace, Grinch Bold, Honey
+- Grinch Bold is included in both OTF and TTF formats
+- Total selectable font families in the Template 04 editor: 200
+- The editor's font selectors read the embedded font catalogue; fonts are loaded from /assets/fonts/.
+- The invitation page also defines the font faces so selected fonts render for invitees.
 
-Deployment:
-Upload the complete template-04 folder, including assets/fonts, to the same hosting location.
-Do not upload only the HTML files. Keep all font files and the manifest in the lowercase assets/fonts folder.
-For GitHub Pages, commit the full folder structure and preserve filenames/case.
+For future templates:
+- Keep /assets/fonts/ at the repository root.
+- Reference shared fonts from a template folder with ../assets/fonts/<filename>.
+- Do not copy the shared font folder into each template.
+- Add new fonts to fonts-manifest.json and to the shared font catalogue / @font-face definitions used by the relevant editor and invitation.
+
+Template-specific assets remain in /template-04/assets/.
