@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding | Classic — Template 04 Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Rakkas&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#563347;--rose:#e8b8b6;--paper:#fff9f5;--ink:#604a4d;--sage:#9aa58b}
+*{box-sizing:border-box}body{margin:0;background:#f1e5e2;color:var(--ink);font-family:"El Messiri",sans-serif}
+header{background:var(--plum);color:#fff7f2;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:28px "Cormorant Garamond";letter-spacing:.04em}.brand small{font:12px "El Messiri";opacity:.75}
+.wrap{max-width:980px;margin:24px auto;padding:0 14px}.intro{background:#fff9f5;padding:23px;border:1px solid #ead8d5;border-radius:22px;margin-bottom:16px}
+h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987d7e}
+.panel{background:#fffdfb;border:1px solid #ead8d5;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #5534450b}
+.panel h2{font:27px "Amiri";margin:0 0 15px;color:#936a70}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;color:#92777a;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #e2d0ce;border-radius:10px;background:#fffefa;color:#59464a;font:14px "El Messiri"}
+.field input[type=file]{font-size:12px}.hint{font-size:12px;line-height:1.8;color:#9a8584}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:#b9828d;color:white;font:600 14px "El Messiri";cursor:pointer}
+.btn.alt{background:#eee0dd;color:#674e52}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.section-toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #edddda;border-radius:12px;background:#fffaf8}
+.section-toggle small{display:block;color:#a18b8a;font-size:11px}
+.switch{accent-color:#a96f7c;width:19px;height:19px}
+.status{font-size:12px;color:#718064;margin-top:10px}.tag{display:inline-block;background:#f4e6e3;color:#946d72;border-radius:20px;padding:4px 10px;font-size:11px}
+@media(max-width:650px){.grid,.section-list{grid-template-columns:1fr}.brand{font-size:23px}}
+
+.font-settings{margin-top:16px;padding:16px;border:1px solid #edddda;border-radius:14px;background:#fff9f6}
+.font-settings h3{font:22px "Amiri";color:#936a70;margin:0 0 12px}
+.field input[type=range]{padding:0;accent-color:#a96f7c}
+.music-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.music-name{font-size:12px;color:#718064;word-break:break-word}
+.preview-sample{padding:12px;border-radius:12px;background:#f7ece8;margin-top:12px;color:#684c55;text-align:center}
+.preview-sample .arabic{font-size:28px}
+
+</style></head>
+<body>
+<header><div class="brand">NOVA WEDDING <small> / CLASSIC · TEMPLATE 04</small></div><a href="../index.html" style="color:inherit;text-decoration:none">لوحة المشاريع</a></header>
+<main class="wrap">
+<div class="intro"><h1>محرر دعوة Classic</h1><p>تحكم في بيانات المناسبة والأقسام الظاهرة. التصميم والهوية البصرية ثابتان للحفاظ على شكل القالب.</p><span class="tag">Royal Ornamental Classic · Template 04</span></div>
+
+<section class="panel"><h2>بيانات العروسين والمناسبة</h2><div class="grid">
+<div class="field"><label>اسم العريس</label><input id="groom" value="Thomas"></div>
+<div class="field"><label>اسم العروس</label><input id="bride" value="Lily"></div>
+<div class="field"><label>التاريخ الظاهر</label><input id="dateDisplay" value="December 28, 2026"></div>
+<div class="field"><label>تاريخ العد التنازلي</label><input id="dateISO" type="datetime-local" value="2026-12-28T17:00"></div>
+<div class="field"><label>المدينة</label><input id="city" value="Charleston, South Carolina"></div>
+<div class="field"><label>اسم المكان</label><input id="venue" value="Magnolia Bend Estate"></div>
+<div class="field"><label>عنوان المكان</label><input id="address" value="48 Legare Street, Charleston"></div>
+<div class="field"><label>رابط Google Maps</label><input id="mapUrl" placeholder="https://maps.google.com/..."></div>
+<div class="field"><label>رسالة الترحيب</label><textarea id="welcome" rows="3">Together with our families, we invite you to an evening under the live oaks, with peonies, porch light and a Lowcountry table, as our slow-blooming story finally flowers.</textarea></div>
+<div class="field"><label>قصة العروسين</label><textarea id="story" rows="3">For three springs, someone left a single peony on Lily's stoop on Meeting Street every first of May. The fourth spring she waited at the window. Thomas stood there holding the whole bush in a pot, roots and all.</textarea></div>
+<div class="field"><label>عنوان القصة</label><input id="storyTitle" value="It Classiced Slowly"></div>
+<div class="field"><label>عنوان الجدول</label><input id="timelineTitle" value="Monday, December 28"></div>
+<div class="field"><label>Dress Code</label><input id="dressCode" value="Cocktail attire"></div>
+<div class="field"><label>رسالة الهدايا</label><textarea id="gifts" rows="2">Your presence is the greatest gift. Should you wish to give more, we have gathered a small registry.</textarea></div>
+</div></section>
+
+<section class="panel"><h2>اللغة والخطوط</h2>
+<div class="grid">
+ <div class="field"><label>لغة الدعوة واتجاه الكتابة</label><select id="contentLanguage"><option value="auto">تلقائي حسب النص (موصى به)</option><option value="ar">العربية · RTL</option><option value="en">English · LTR</option></select></div>
+ <div class="field"><label>خط أسماء العروسين</label><select id="namesFont">
+  <optgroup label="خطوط عربية"><option value="Aref Ruqaa">Aref Ruqaa – الرقعة</option><option value="Aref Ruqaa Ink">Aref Ruqaa Ink – رقعة بالحبر</option><option value="Amiri">Amiri – أميري</option><option value="Rakkas">Rakkas – رقعة زخرفي</option><option value="Lateef">Lateef – لطيف</option><option value="Marhey">Marhey – مرحى</option><option value="Reem Kufi">Reem Kufi – ريم كوفي</option></optgroup>
+  <optgroup label="English calligraphy"><option value="Great Vibes">Great Vibes</option><option value="Allura">Allura</option><option value="Alex Brush">Alex Brush</option><option value="Parisienne">Parisienne</option><option value="Pinyon Script">Pinyon Script</option></optgroup>
+  <optgroup label="Classic"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Playfair Display">Playfair Display</option></optgroup>
+ </select></div>
+ <div class="field"><label>خط العناوين</label><select id="headingFont"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Playfair Display">Playfair Display</option><option value="Amiri">Amiri</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Rakkas">Rakkas</option><option value="Marhey">Marhey</option><option value="Reem Kufi">Reem Kufi</option><option value="Great Vibes">Great Vibes</option></select></div>
+ <div class="field"><label>خط النصوص</label><select id="bodyFont"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Amiri">Amiri</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Lateef">Lateef</option><option value="El Messiri">El Messiri</option><option value="Reem Kufi">Reem Kufi</option><option value="Playfair Display">Playfair Display</option></select></div>
+ <div class="field"><label>حجم الأسماء: <strong id="namesSizeLabel">64</strong> px</label><input id="namesSize" type="range" min="32" max="110" value="64"></div>
+ <div class="field"><label>حجم العناوين: <strong id="headingSizeLabel">42</strong> px</label><input id="headingSize" type="range" min="22" max="64" value="42"></div>
+ <div class="field"><label>حجم النصوص: <strong id="bodySizeLabel">20</strong> px</label><input id="bodySize" type="range" min="14" max="32" value="20"></div>
+</div>
+<div class="preview-sample"><div id="fontSampleNames" class="arabic">رودي & كريم</div><div id="fontSampleBody">معًا نحتفل ببداية حكايتنا</div></div>
+<p class="hint">اختار الخط وشوف شكله في العينة. الخطوط العربية والإنجليزية تشتغل حسب اللغة، وتقدر تختار خط مختلف لكل جزء.</p>
+</section>
+
+<section class="panel"><h2>إدارة ظهور الأقسام</h2><p class="hint">أوقف أي قسم لا يرغب العميل في ظهوره. محتوى القسم يظل محفوظاً ويمكن إعادته في أي وقت.</p>
+<div class="section-list">
+<label class="section-toggle"><span>Welcome <small>رسالة الترحيب</small></span><input class="switch" type="checkbox" id="showWelcome" checked></label>
+<label class="section-toggle"><span>Countdown <small>العد التنازلي</small></span><input class="switch" type="checkbox" id="showCountdown" checked></label>
+<label class="section-toggle"><span>Our Story <small>قصة العروسين</small></span><input class="switch" type="checkbox" id="showStory" checked></label>
+<label class="section-toggle"><span>Photo Gallery <small>معرض الصور</small></span><input class="switch" type="checkbox" id="showGallery" checked></label>
+<label class="section-toggle"><span>Order of the Day <small>جدول المناسبة</small></span><input class="switch" type="checkbox" id="showTimeline" checked></label>
+<label class="section-toggle"><span>The Venue <small>موقع الحفل</small></span><input class="switch" type="checkbox" id="showVenue" checked></label>
+<label class="section-toggle"><span>Dress Code <small>الملابس</small></span><input class="switch" type="checkbox" id="showDress" checked></label>
+<label class="section-toggle"><span>Gifts <small>الهدايا</small></span><input class="switch" type="checkbox" id="showGifts" checked></label>
+<label class="section-toggle"><span>RSVP <small>تأكيد الحضور</small></span><input class="switch" type="checkbox" id="showRsvp" checked></label>
+<label class="section-toggle"><span>FAQ <small>الأسئلة الشائعة</small></span><input class="switch" type="checkbox" id="showFaq" checked></label>
+</div><p class="hint">الـ Intro والـ Hero ثابتان في هذا الإصدار ولا يمكن إخفاؤهما.</p></section>
+
+<section class="panel"><h2>الصور والوسائط</h2><div class="grid">
+<div class="field"><label>صورة القصة</label><input id="storyImageFile" type="file" accept="image/*"></div>
+<div class="field"><label>صورة معرض 1</label><input id="gallery1File" type="file" accept="image/*"></div>
+<div class="field"><label>صورة معرض 2</label><input id="gallery2File" type="file" accept="image/*"></div>
+<div class="field"><label>صورة معرض 3</label><input id="gallery3File" type="file" accept="image/*"></div>
+<div class="field"><label>رابط صورة بديلة للقصة</label><input id="storyImageUrl" placeholder="assets/story-photo.jpg"></div>
+<div class="field"><label>موسيقى الدعوة (MP3)</label><div class="music-row"><input id="musicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"><button type="button" class="btn alt" id="removeMusic">إزالة الموسيقى</button></div><div class="music-name" id="musicStatus">لم يتم اختيار موسيقى بعد.</div></div>
+
+</div><p class="hint">الصور والموسيقى المرفوعة تحفظ في نفس المتصفح للمعاينة. استخدم ملف MP3 مضغوطًا بحجم لا يتجاوز 4MB لتفادي امتلاء مساحة المتصفح. تبدأ الموسيقى بعد ضغط الضيف على زر فتح الدعوة.</p></section>
+
+<section class="panel"><h2>الجدول والأسئلة الشائعة</h2><div class="grid">
+<div class="field"><label>الحدث الأول</label><input id="event1" value="5:00 PM · Ceremony"></div>
+<div class="field"><label>الحدث الثاني</label><input id="event2" value="6:00 PM · Garden cocktails"></div>
+<div class="field"><label>الحدث الثالث</label><input id="event3" value="7:30 PM · Dinner"></div>
+<div class="field"><label>الحدث الرابع</label><input id="event4" value="10:00 PM · Dancing"></div>
+<div class="field"><label>السؤال الأول</label><input id="faq1q" value="Can you bring the kids?"></div>
+<div class="field"><label>الإجابة الأولى</label><input id="faq1a" value="We adore them, but this evening is adults only."></div>
+<div class="field"><label>السؤال الثاني</label><input id="faq2q" value="What should I wear?"></div>
+<div class="field"><label>الإجابة الثانية</label><input id="faq2a" value="Cocktail attire in garden colors and light fabrics."></div>
+</div></section>
+
+<section class="panel"><div class="hint">البيانات تُحفظ في نفس المتصفح والجهاز عبر LocalStorage. ارفع الملفات الثابتة داخل assets، ثم استخدم مساراتها في الحقول عند الحاجة.</div><br>
+<div class="actions"><button class="btn" onclick="saveData()">حفظ التعديلات</button><button class="btn alt" onclick="saveAndPreview()">حفظ ومعاينة الدعوة</button></div><div class="status" id="status">لم يتم حفظ تغييرات جديدة بعد.</div></section>
+</main>
+<script>
+const KEY='nova_classic_template04_v1';
+const textIds=['groom','bride','dateDisplay','dateISO','city','venue','address','mapUrl','welcome','story','storyTitle','timelineTitle','dressCode','gifts','storyImageUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a','contentLanguage','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'];
+const checkIds=['showWelcome','showCountdown','showStory','showGallery','showTimeline','showVenue','showDress','showGifts','showRsvp','showFaq'];
+function readData(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function fileData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function updateFontPreview(){const nf=document.getElementById('namesFont').value,hf=document.getElementById('headingFont').value,bf=document.getElementById('bodyFont').value,ns=document.getElementById('namesSize').value,hs=document.getElementById('headingSize').value,bs=document.getElementById('bodySize').value;document.getElementById('fontSampleNames').style.cssText=`font-family:"${nf}";font-size:${Math.min(+ns,54)}px`;document.getElementById('fontSampleBody').style.cssText=`font-family:"${bf}";font-size:${Math.min(+bs,24)}px`;['namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id+'Label').textContent=document.getElementById(id).value)}
+['namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id).addEventListener('input',updateFontPreview));
+document.getElementById('contentLanguage').addEventListener('change',e=>{if(e.target.value==='ar'){if(document.getElementById('namesFont').value==='Great Vibes')document.getElementById('namesFont').value='Aref Ruqaa';if(document.getElementById('headingFont').value==='Cormorant Garamond')document.getElementById('headingFont').value='Amiri';if(document.getElementById('bodyFont').value==='Cormorant Garamond')document.getElementById('bodyFont').value='Amiri';}else if(e.target.value==='en'){if(document.getElementById('namesFont').value==='Aref Ruqaa')document.getElementById('namesFont').value='Great Vibes';if(document.getElementById('headingFont').value==='Amiri')document.getElementById('headingFont').value='Cormorant Garamond';if(document.getElementById('bodyFont').value==='Amiri')document.getElementById('bodyFont').value='Cormorant Garamond';}updateFontPreview()});
+async function saveData(){
+ const d=readData();textIds.forEach(id=>d[id]=document.getElementById(id).value);checkIds.forEach(id=>d[id]=document.getElementById(id).checked);
+ for(const [id,key] of [['storyImageFile','storyImage'],['gallery1File','gallery1'],['gallery2File','gallery2'],['gallery3File','gallery3']]){const f=document.getElementById(id).files[0];if(f)d[key]=await fileData(f)}
+ const musicFile=document.getElementById('musicFile').files[0];
+ if(musicFile){if(musicFile.size>3*1024*1024){document.getElementById('status').textContent='ملف الموسيقى أكبر من 3MB. اختار نسخة MP3 أصغر.';return false;}d.musicUrl=await fileData(musicFile);d.musicFileName=musicFile.name;}
+ try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ بنجاح. افتح المعاينة من نفس المتصفح.';return true}
+ catch(err){document.getElementById('status').textContent='مساحة المتصفح غير كافية. قلل حجم الصور أو ملف الموسيقى.';return false}
+}
+async function saveAndPreview(){if(await saveData())window.open('invitation-template-4.html','_blank')}
+document.getElementById('removeMusic').addEventListener('click',()=>{const d=readData();delete d.musicUrl;delete d.musicFileName;localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('musicFile').value='';document.getElementById('musicStatus').textContent='تمت إزالة الموسيقى المحفوظة.'});
+document.getElementById('musicFile').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('musicStatus').textContent=f?`تم اختيار: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'لم يتم اختيار موسيقى بعد.'});
+const old=readData();[...textIds,...checkIds].forEach(id=>{if(old[id]!==undefined){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+if(old.musicFileName)document.getElementById('musicStatus').textContent='الموسيقى المحفوظة: '+old.musicFileName+' (اختار ملفًا آخر للاستبدال أو اضغط إزالة الموسيقى).';updateFontPreview();
+</script></body></html>

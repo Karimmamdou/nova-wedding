@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova Wedding | Classic — Template 04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Rakkas&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f0e4;--paper2:#fffaf0;--ink:#4b382d;--gold:#b18a50;--gold2:#d8c18f;--plum:#65445f;--plum2:#84627b;--shadow:#291b1830;--names-font:"Great Vibes";--heading-font:"Cormorant Garamond";--body-font:"Cormorant Garamond";--names-size:clamp(52px,14vw,94px);--heading-size:clamp(34px,8vw,52px);--body-size:19px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#2c211d}body{margin:0;background:#efe5d6;color:var(--ink);font-family:var(--body-font),serif;overflow-x:hidden}button,a{font:inherit}
+.intro{position:fixed;inset:0;z-index:100;background:#211a16;display:grid;place-items:center;overflow:hidden;transition:opacity 1s ease,visibility 1s ease}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#140f0b18,#160e0b40);pointer-events:none}.intro-cta{position:absolute;z-index:2;bottom:max(8%,env(safe-area-inset-bottom));border:1px solid #e5d2a7;border-radius:3px;padding:14px 32px;background:#f9f0dfed;color:#5c4334;box-shadow:0 12px 35px #100b083d;font:600 16px "El Messiri";cursor:pointer;letter-spacing:.04em}
+.topnav{position:fixed;z-index:40;top:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;pointer-events:none}.topnav a{pointer-events:auto;text-decoration:none;background:#f9f2e8e8;border:1px solid #cdb88e;border-radius:3px;padding:8px 13px;color:#624b3b;font:11px "El Messiri";box-shadow:0 4px 18px #24170e20;backdrop-filter:blur(8px)}
+.hero{height:100svh;min-height:690px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#382a20;color:#fff5df}.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-video{display:block}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#170f0a38 0%,#1b13072b 48%,#1a100b65 100%);z-index:1}.hero-content{position:relative;z-index:2;width:100%;padding:10vh 22px 9vh;text-shadow:0 2px 18px #1a100b88;transition:opacity .12s linear,transform .12s linear}.hero-kicker{font:12px "Cormorant Garamond";letter-spacing:.22em;color:#f5e8c8;text-transform:uppercase}.hero-names{display:block;font:var(--names-size) var(--names-font),cursive;line-height:1.18;margin:15px auto 10px;color:#fff4d9;unicode-bidi:plaintext;overflow-wrap:anywhere}.hero-sub{font:italic 18px "Cormorant Garamond";letter-spacing:.04em;color:#fff0d5}.hero-date{font:12px "Cormorant Garamond";letter-spacing:.2em;margin-top:22px;color:#f7e8c8}.scroll-cue{position:absolute;z-index:3;bottom:23px;left:50%;transform:translateX(-50%);border:1px solid #e2c995;border-radius:3px;background:#f9f0e6ed;color:#634a37;padding:10px 20px;font:11px "El Messiri";white-space:nowrap;box-shadow:0 5px 20px #140d0b35}
+#petalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
+main{position:relative;z-index:2;padding-bottom:35px}
+.card{position:relative;isolation:isolate;overflow:hidden;margin:28px 14px;padding:58px 27px 62px;text-align:center;background:linear-gradient(145deg,#fffaf0,#f3e8d7 52%,#fffaf1);box-shadow:0 18px 48px #39271d24;border:1px solid #c8aa76;outline:1px solid #e0cda7;outline-offset:-7px;border-radius:3px;transform:translateY(24px);opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.25,1)}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:before,.card:after{content:"";position:absolute;z-index:-1;width:clamp(94px,27vw,175px);height:clamp(94px,27vw,175px);background:url("assets/ornament-corner.svg") left top/contain no-repeat;opacity:.85;pointer-events:none}
+.card:before{top:7px;left:7px}.card:after{right:7px;bottom:7px;transform:rotate(180deg)}
+.card-inner{max-width:680px;margin:auto;position:relative;z-index:2}
+.card-kicker{font:11px "Cormorant Garamond";letter-spacing:.25em;text-transform:uppercase;color:#92734a;margin-bottom:12px}
+.card-title{font:var(--heading-size) var(--heading-font),serif;line-height:1.25;color:#543e36;margin:8px 0 20px}
+.copy{font:var(--body-size)/1.9 var(--body-font),serif;color:#665246;max-width:570px;margin:0 auto;white-space:pre-line}
+.ornament-divider{display:block;width:min(270px,75%);height:auto;margin:25px auto 0}
+.welcome-card{margin-top:-26px;z-index:3;background:linear-gradient(135deg,#fffaf1,#efe2ce)}
+.welcome-card .copy{font-size:clamp(17px,4.7vw,22px);font-style:italic}
+.names-script{font:var(--names-size) var(--names-font),cursive;color:#6d4b62;line-height:1.2;margin:24px auto 4px;text-shadow:0 2px 0 #fff9}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px auto 0;max-width:540px}
+.count-box{background:#fffaf2;border:1px solid #d8c39b;outline:1px solid #eee1c7;outline-offset:-5px;padding:15px 3px;box-shadow:0 8px 20px #674a2b12}
+.count-box b{display:block;font:30px "Cormorant Garamond";color:#654b3a}.count-box span{font:9px "Cormorant Garamond";letter-spacing:.12em;color:#9a7a55}
+.action-link{display:inline-block;margin:22px 4px 0;padding:11px 22px;border:1px solid #b18a50;background:#6a4a62;color:#fff6e6;text-decoration:none;font:12px "El Messiri";letter-spacing:.04em}
+.photo{display:block;width:min(100%,490px);height:310px;object-fit:cover;margin:25px auto 0;padding:7px;background:#fffaf0;border:1px solid #b18a50;box-shadow:0 12px 30px #3b281d26}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px auto 0;max-width:560px}.gallery img{width:100%;height:210px;object-fit:cover;padding:5px;background:#fffaf0;border:1px solid #c4a56e;box-shadow:0 8px 22px #30201420}.gallery img:nth-child(3){grid-column:1/-1;width:76%;height:190px;justify-self:center}
+.timeline{max-width:550px;margin:24px auto 0;text-align:start}.event{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #d8c6a4}.event-mark{width:14px;height:14px;margin:5px auto;background:#77546e;border:3px solid #f5e8d1;outline:1px solid #b18a50;border-radius:50%}.event h3{font:600 21px var(--heading-font),serif;margin:0;color:#604639}.event p{font:italic 15px/1.6 var(--body-font),serif;margin:4px 0;color:#92785e}
+.venue-box{margin:25px 8px;padding:24px 15px;background:#f8f0e3;border:1px solid #b18a50;outline:1px solid #ddc99f;outline-offset:5px}.venue-name{font:600 30px var(--heading-font),serif;color:#60433d;margin:8px}.venue-address{font:14px "El Messiri";color:#8c755e}
+.dress-line{display:inline-block;margin-top:18px;padding:11px 25px;border:1px solid #b18a50;color:#6a4b60;background:#f9f1e4}
+.rsvp{max-width:480px;margin:22px auto 0;text-align:start}.rsvp input,.rsvp textarea,.rsvp select{width:100%;padding:13px;margin:6px 0;border:1px solid #c8ad7e;border-radius:2px;background:#fffaf2;color:#5d463b;font:14px "El Messiri"}.rsvp button{width:100%;border:0;padding:13px;background:#694b63;color:#fff6e6;font:600 14px "El Messiri";margin-top:8px}
+.faq{max-width:560px;margin:20px auto;text-align:start}.faq details{border-bottom:1px solid #d7c5a2;padding:14px 4px}.faq summary{font:600 20px var(--heading-font),serif;cursor:pointer;color:#684b60}.faq p{font:14px/1.8 "El Messiri";color:#87715e}
+.footer{position:relative;background:#49343e;color:#f7e9cf;text-align:center;padding:54px 20px 72px;margin-top:25px;overflow:hidden}.footer:before,.footer:after{content:"";position:absolute;width:160px;height:160px;background:url("assets/ornament-corner.svg") center/contain no-repeat;opacity:.45}.footer:before{top:0;left:0}.footer:after{bottom:0;right:0;transform:rotate(180deg)}.footer-names{font:var(--names-size) var(--names-font),cursive;color:#f7e8c9;margin:8px}.sound{position:fixed;z-index:45;right:16px;bottom:18px;width:43px;height:43px;border-radius:50%;border:1px solid #d7bd8a;background:#f9f0e8ed;color:#694b63;box-shadow:0 6px 18px #24160f30;display:none}
+.hidden-section{display:none!important}
+body.arabic-mode{direction:rtl;text-align:right}body.arabic-mode .hero-content,body.arabic-mode .card-inner,body.arabic-mode .footer{text-align:center}body.arabic-mode .timeline,body.arabic-mode .faq,body.arabic-mode .rsvp{text-align:right}
+@media(max-width:600px){.hero{min-height:650px}.hero-content{padding-top:10vh}.card{margin:22px 8px;padding:49px 19px 54px}.welcome-card{margin-top:-22px}.photo{height:270px}.gallery img{height:165px}.count-grid{gap:5px}.count-box{padding:12px 2px}.count-box b{font-size:25px}.topnav{top:8px}.topnav a{padding:7px 10px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none;transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro">
+ <video id="introVideo" playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro-doors.mp4"></video>
+ <button class="intro-cta" id="openInvite">اضغط هنا لفتح الدعوة</button>
+</div>
+<nav class="topnav"><a href="#countdown">العد التنازلي</a><a href="#story">قصتنا</a><a href="#rsvp">RSVP</a></nav>
+<section class="hero" id="hero">
+ <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero-classic.mp4" type="video/mp4"></video>
+ <div class="hero-content" id="heroContent">
+  <div class="hero-kicker" id="heroKicker">Together with our families</div>
+  <div class="hero-names" id="heroNames">Lily & Thomas</div>
+  <div class="hero-sub" id="heroSub">Invite you to celebrate their wedding</div>
+  <div class="hero-date" id="heroDate">DECEMBER 28, 2026</div>
+ </div>
+ <div class="scroll-cue">↓ &nbsp; SCROLL FOR MORE</div>
+</section>
+<main>
+<section class="card welcome-card" id="welcomeSection"><div class="card-inner">
+ <div class="card-kicker">THE INVITATION</div><h1 class="card-title">Together with our families</h1><p class="copy" id="welcomeText">We invite you to celebrate a beautiful beginning.</p><div class="names-script" id="welcomeNames">Lily & Thomas</div><img class="ornament-divider" src="assets/ornament-divider.svg" alt="">
+</div></section>
+<section class="card" id="countdown"><div class="card-inner"><div class="card-kicker">A DAY TO REMEMBER</div><h2 class="card-title">Counting Down</h2><div class="count-grid"><div class="count-box"><b id="days">00</b><span>DAYS</span></div><div class="count-box"><b id="hours">00</b><span>HOURS</span></div><div class="count-box"><b id="minutes">00</b><span>MINUTES</span></div><div class="count-box"><b id="seconds">00</b><span>SECONDS</span></div></div><a class="action-link" id="calendarLink" href="#">ADD TO CALENDAR</a><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
+<section class="card" id="story"><div class="card-inner"><div class="card-kicker">OUR STORY</div><h2 class="card-title" id="storyHeading">A beautiful beginning</h2><p class="copy" id="storyText">Every love story is beautiful, but ours is our favorite.</p><img class="photo" id="storyPhoto" src="assets/photo-frame.svg" alt="Our story"><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
+<section class="card" id="gallery"><div class="card-inner"><div class="card-kicker">MEMORIES</div><h2 class="card-title">Moments Together</h2><div class="gallery"><img id="galleryOne" src="assets/hero-poster.jpg" alt=""><img id="galleryTwo" src="assets/hero-poster.jpg" alt=""><img id="galleryThree" src="assets/hero-poster.jpg" alt=""></div></div></section>
+<section class="card" id="timeline"><div class="card-inner"><div class="card-kicker">CELEBRATION</div><h2 class="card-title" id="timelineHeading">Order of the Day</h2><div class="timeline" id="timelineEvents"></div><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
+<section class="card" id="venue"><div class="card-inner"><div class="card-kicker">THE VENUE</div><h2 class="card-title">Where we celebrate</h2><div class="venue-box"><div class="venue-name" id="venueName">Magnolia Estate</div><div class="venue-address" id="venueAddress">Charleston, South Carolina</div><a class="action-link" id="mapLink" target="_blank" rel="noopener">VIEW LOCATION</a></div><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></div></section>
+<section class="card" id="dress"><div class="card-inner"><div class="card-kicker">DRESS CODE</div><h2 class="card-title">A touch of elegance</h2><div class="dress-line" id="dressText">Formal attire</div></div></section>
+<section class="card" id="gifts"><div class="card-inner"><div class="card-kicker">WITH GRATITUDE</div><h2 class="card-title">Gifts</h2><p class="copy" id="giftsText">Your presence is our greatest gift.</p></div></section>
+<section class="card" id="rsvp"><div class="card-inner"><div class="card-kicker">KINDLY REPLY</div><h2 class="card-title">RSVP</h2><p class="copy">We would be delighted to celebrate with you.</p><form class="rsvp"><input placeholder="Your name" required><select><option>Joyfully accepts</option><option>Regretfully declines</option></select><textarea rows="3" placeholder="A note for the couple"></textarea><button type="button">SEND RESPONSE</button></form></div></section>
+<section class="card" id="faq"><div class="card-inner"><div class="card-kicker">GOOD TO KNOW</div><h2 class="card-title">Frequently Asked Questions</h2><div class="faq"><details><summary id="faqQ1">May I bring a guest?</summary><p id="faqA1">Please refer to your invitation.</p></details><details><summary id="faqQ2">Is there parking?</summary><p id="faqA2">Parking is available at the venue.</p></details></div></div></section>
+</main>
+<footer class="footer"><div class="card-kicker">WITH LOVE</div><div class="footer-names" id="footerNames">Lily & Thomas</div><p id="footerDate">December 28, 2026</p><img class="ornament-divider" src="assets/ornament-divider.svg" alt=""></footer>
+<button class="sound" id="soundBtn" aria-label="Music">♫</button>
+<audio id="inviteMusic" loop></audio>
+<canvas id="petalCanvas" aria-hidden="true"></canvas>
+<script>
+const KEY='nova_classic_template04_v1';
+const $=id=>document.getElementById(id);
+let data={};
+function readData(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function setText(id,v){if($(id)&&v!==undefined&&v!==null)$(id).textContent=v}
+function applyFonts(d){
+ const nf=d.namesFont||'Great Vibes',hf=d.headingFont||'Cormorant Garamond',bf=d.bodyFont||'Cormorant Garamond';
+ document.documentElement.style.setProperty('--names-font','"'+nf+'"');
+ document.documentElement.style.setProperty('--heading-font','"'+hf+'"');
+ document.documentElement.style.setProperty('--body-font','"'+bf+'"');
+ document.documentElement.style.setProperty('--names-size',(d.namesSize||64)+'px');
+ document.documentElement.style.setProperty('--heading-size',(d.headingSize||42)+'px');
+ document.documentElement.style.setProperty('--body-size',(d.bodySize||20)+'px');
+ let lang=d.contentLanguage||'auto';
+ if(lang==='auto'){const sample=[d.groom,d.bride,d.welcome,d.story].join(' ');lang=/[\u0600-\u06FF]/.test(sample)?'ar':'en'}
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('arabic-mode',lang==='ar');
+}
+function applySections(d){
+ const map={showWelcome:'welcomeSection',showCountdown:'countdown',showStory:'story',showGallery:'gallery',showTimeline:'timeline',showVenue:'venue',showDress:'dress',showGifts:'gifts',showRsvp:'rsvp',showFaq:'faq'};
+ Object.entries(map).forEach(([k,id])=>{if(d[k]===false)$(id).classList.add('hidden-section')});
+}
+function applyData(d){
+ setText('heroNames',`${d.bride||'Lily'} & ${d.groom||'Thomas'}`);
+ setText('welcomeNames',`${d.bride||'Lily'} & ${d.groom||'Thomas'}`);
+ setText('footerNames',`${d.bride||'Lily'} & ${d.groom||'Thomas'}`);
+ setText('heroDate',d.dateDisplay||'DECEMBER 28, 2026');
+ setText('footerDate',d.dateDisplay||'December 28, 2026');
+ setText('heroKicker',d.city?`Together with our families · ${d.city}`:'Together with our families');
+ setText('heroSub',d.welcome||'Invite you to celebrate their wedding');
+ setText('welcomeText',d.welcome||'We invite you to celebrate a beautiful beginning.');
+ setText('storyHeading',d.storyTitle||'A beautiful beginning');setText('storyText',d.story||'Every love story is beautiful, but ours is our favorite.');
+ setText('timelineHeading',d.timelineTitle||'Order of the Day');setText('dressText',d.dressCode||'Formal attire');setText('giftsText',d.gifts||'Your presence is our greatest gift.');
+ setText('venueName',d.venue||'Magnolia Estate');setText('venueAddress',[d.address,d.city].filter(Boolean).join(' · '));
+ setText('faqQ1',d.faq1q||'May I bring a guest?');setText('faqA1',d.faq1a||'Please refer to your invitation.');setText('faqQ2',d.faq2q||'Is there parking?');setText('faqA2',d.faq2a||'Parking is available at the venue.');
+ const ev=[d.event1||'5:00 PM · Ceremony',d.event2||'6:00 PM · Garden reception',d.event3||'7:00 PM · Dinner',d.event4||'9:00 PM · Dancing'];
+ $('timelineEvents').innerHTML=ev.map((v,i)=>`<div class="event"><span class="event-mark"></span><div><h3>${escapeHtml(v.split('·')[0]||v)}</h3><p>${escapeHtml(v.includes('·')?v.split('·').slice(1).join('·').trim():'')}</p></div></div>`).join('');
+ if(d.mapUrl){$('mapLink').href=d.mapUrl;$('mapLink').style.display='inline-block'}else $('mapLink').style.display='none';
+ if(d.storyImage)$('storyPhoto').src=d.storyImage;else if(d.storyImageUrl)$('storyPhoto').src=d.storyImageUrl;else $('storyPhoto').style.display='none';
+ [['gallery1','galleryOne'],['gallery2','galleryTwo'],['gallery3','galleryThree']].forEach(([k,id])=>{if(d[k])$(id).src=d[k];else $(id).style.opacity='.55'});
+ applyFonts(d);applySections(d);
+ if(d.musicUrl){$('inviteMusic').src=d.musicUrl;$('soundBtn').style.display='grid'}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function countdown(){
+ const target=new Date(data.dateISO||'2026-12-28T17:00').getTime();
+ const tick=()=>{let diff=Math.max(0,target-Date.now());setText('days',Math.floor(diff/86400000));setText('hours',Math.floor(diff/3600000)%24);setText('minutes',Math.floor(diff/60000)%60);setText('seconds',Math.floor(diff/1000)%60)};
+ tick();setInterval(tick,1000);
+}
+function initReveal(){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+ document.querySelectorAll('.card').forEach(el=>io.observe(el));
+}
+function initHeroFade(){
+ const hero=$('hero'),content=$('heroContent');
+ const update=()=>{const h=hero.getBoundingClientRect(),progress=Math.min(1,Math.max(0,-h.top/(h.height*.62)));content.style.opacity=String(1-progress);content.style.transform=`translateY(${-progress*34}px)`;content.style.visibility=progress>.96?'hidden':'visible'};
+ window.addEventListener('scroll',update,{passive:true});update();
+}
+function startMusic(){if(data.musicUrl){$('inviteMusic').play().then(()=>{$('soundBtn').textContent='♫'}).catch(()=>{});}}
+$('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused){a.play();$('soundBtn').textContent='♫'}else{a.pause();$('soundBtn').textContent='♪'}});
+$('openInvite').addEventListener('click',async()=>{
+ const v=$('introVideo');$('openInvite').style.display='none';
+ try{v.currentTime=0;await v.play();}catch(e){$('intro').classList.add('hidden');startMusic();return}
+ v.onended=()=>{$('intro').classList.add('hidden');startMusic()};
+});
+$('calendarLink').addEventListener('click',e=>{e.preventDefault();const start=(data.dateISO||'2026-12-28T17:00').replace(/[-:]/g,'').replace('T','T')+'00';const end='';const title=encodeURIComponent(`${data.bride||'Bride'} & ${data.groom||'Groom'} Wedding`);const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${start}`;window.open(url,'_blank')});
+
+function initBlossoms(){
+ const canvas=$('petalCanvas'),ctx=canvas.getContext('2d');let w=0,h=0,items=[];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){w=canvas.width=window.innerWidth*devicePixelRatio;h=canvas.height=window.innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);items=Array.from({length:reduced?0:11},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:3+Math.random()*4,v:.25+Math.random()*.45,dr:(Math.random()-.5)*.45,a:.15+Math.random()*.24,rot:Math.random()*6.28}))}
+ function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);items.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y*.012)*.28+p.dr;p.rot+=.003;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle='#98709a';for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-p.r,p.r*.58,p.r,0,0,Math.PI*2);ctx.fill()}ctx.restore();if(p.y>innerHeight+20){p.y=-20;p.x=Math.random()*innerWidth}});if(!reduced)requestAnimationFrame(draw)}
+ resize();window.addEventListener('resize',resize,{passive:true});if(!reduced)requestAnimationFrame(draw);
+}
+data=readData();applyData(data);countdown();initReveal();initHeroFade();initBlossoms();
+
+</script>
+</body></html>
