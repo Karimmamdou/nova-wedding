@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova Wedding | Valantino — Template 05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Rakkas&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#65564d;--muted:#98897d;--gold:#b49a70;--line:#d8c8b3;--paper:#f4efe6;--names-font:"Great Vibes";--heading-font:"Cormorant Garamond";--body-font:"Cormorant Garamond";--names-size:74px;--heading-size:43px;--body-size:19px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f2ede4 url("assets/linen-vertical-texture.jpg") repeat;font-family:var(--body-font),serif;font-size:var(--body-size);line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent 20%,transparent 80%,rgba(255,255,255,.18));opacity:.65}
+img{max-width:100%;display:block}button,input,textarea,select{font:inherit}
+.hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:#e8dfd2;isolation:isolate}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,35,26,.08),transparent 38%,rgba(53,39,28,.12));z-index:-1}
+.hero-content{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(78%,520px);text-align:center;color:#796b5f;text-shadow:0 1px 8px rgba(255,255,255,.55);transition:opacity .16s linear;z-index:2}
+.hero-kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#988a7c;margin-bottom:12px}
+.hero-names{font-family:var(--names-font);font-size:clamp(52px,var(--names-size),92px);line-height:1.05;color:#77685c;white-space:normal}
+.hero-date{font-family:var(--heading-font);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:24px;color:#85776b}
+.hero-sub{font-size:13px;letter-spacing:.09em;margin-top:10px}
+.scroll-cue{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.35em;color:#75695d;text-align:center;z-index:2;white-space:nowrap}
+.scroll-cue span{display:block;font-size:17px;line-height:1.4;animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+main,footer{position:relative;z-index:1}.section{position:relative;max-width:760px;margin:0 auto;padding:92px 22px;text-align:center;isolation:isolate}
+.section:before{content:"";position:absolute;inset:22px 12px;background:rgba(255,252,246,.42);border:1px solid rgba(189,168,139,.23);border-radius:2px;z-index:-1;box-shadow:0 8px 35px rgba(95,75,53,.035)}
+.section-kicker{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:#a18e79;margin:0 0 12px}
+.section-title{font-family:var(--names-font);font-size:clamp(40px,var(--heading-size),62px);font-weight:400;line-height:1.15;color:#78695c;margin:0 0 10px}
+.copy{max-width:500px;margin:12px auto;color:#7e7166;font-size:var(--body-size);line-height:1.7}
+.small-rule{width:76px;height:1px;background:var(--gold);margin:26px auto;position:relative}
+.small-rule:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:#f5f0e7;padding:0 9px;color:#b49a70;font-size:10px}
+.letter-section{padding-top:86px;padding-bottom:86px}
+.envelope-art{width:150px;margin:0 auto 22px;filter:drop-shadow(0 9px 10px rgba(95,76,52,.12));animation:floatSoft 7s ease-in-out infinite}
+.letter-caption{font-size:9px;letter-spacing:.28em;color:#a18f7d;text-transform:uppercase;margin-top:22px}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.countdown-section{padding-top:84px;padding-bottom:70px}
+.countdown-wrap{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;max-width:620px;margin:26px auto 18px}
+.side-column{width:76px;max-height:190px;object-fit:contain;opacity:.88;filter:drop-shadow(0 4px 5px rgba(91,73,48,.1))}
+.count-grid{display:grid;grid-template-columns:repeat(3,minmax(64px,1fr));gap:0;flex:1;max-width:370px}
+.count-box{padding:8px 7px;border-right:1px solid rgba(176,153,122,.35)}
+.count-box:last-child{border:0}
+.count-box b{display:block;font-family:var(--heading-font);font-size:clamp(32px,8vw,52px);font-weight:400;line-height:1;color:#74675c}
+.count-box span{font-size:8px;letter-spacing:.24em;color:#a18e7b}
+.journey-section{padding-top:78px;padding-bottom:100px}
+.story-photo{width:min(100%,420px);max-height:300px;object-fit:cover;margin:24px auto;border:7px solid rgba(255,252,246,.8);box-shadow:0 7px 20px rgba(82,66,43,.10)}
+.story-photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:520px;margin:18px auto}.story-photo-grid img{width:100%;height:125px;object-fit:cover;border:4px solid rgba(255,252,246,.85);box-shadow:0 5px 14px rgba(82,66,43,.08)}
+.journey-cards{display:grid;grid-template-columns:1fr;gap:14px;max-width:520px;margin:36px auto 0;text-align:left}
+.journey-card{position:relative;padding:25px 26px 28px;background:rgba(250,247,240,.73);border:1px solid rgba(190,170,143,.38);border-radius:18px 18px 4px 18px;box-shadow:0 10px 24px rgba(94,72,50,.045);overflow:hidden}
+.journey-card small{font-size:9px;letter-spacing:.25em;color:#ad9a82}
+.journey-card h3{font:italic 32px var(--names-font);font-weight:400;color:#78685c;margin:3px 0 8px}
+.journey-card p{font-size:15px;line-height:1.6;margin:0;color:#7e7166;max-width:410px}
+.journey-flower{position:absolute;width:88px;right:-8px;bottom:-14px;opacity:.75;pointer-events:none}
+.staircase{width:min(100%,660px);margin:44px auto -6px;filter:drop-shadow(0 7px 12px rgba(98,77,50,.12));animation:floatSoft 10s ease-in-out infinite}
+.timeline-section{padding-top:86px}
+.timeline-list{max-width:500px;margin:32px auto 0;text-align:left;position:relative}
+.timeline-list:before{content:"";position:absolute;left:18px;top:8px;bottom:8px;width:1px;background:rgba(178,153,119,.55)}
+.timeline-item{position:relative;padding:0 0 25px 54px}
+.timeline-item:before{content:"";position:absolute;left:12px;top:7px;width:13px;height:13px;border:1px solid #b69d7b;background:#f5f0e7;border-radius:50%;box-shadow:inset 0 0 0 3px #f5f0e7}
+.timeline-item b{font:italic 28px var(--names-font);font-weight:400;color:#78685c;display:block}
+.timeline-item span{font-size:12px;letter-spacing:.08em;color:#8c7d70}
+.details-section{padding-top:75px;padding-bottom:100px}
+.details-frame{position:relative;width:min(100%,530px);margin:24px auto 0;min-height:590px;display:grid;place-items:center;padding:90px 17% 78px}
+.details-frame>img.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;filter:drop-shadow(0 7px 10px rgba(75,60,40,.12))}
+.details-content{width:100%;text-align:center;color:#77685c}
+.details-content .section-title{font-size:clamp(38px,8vw,55px)}
+.detail-line{font-size:12px;letter-spacing:.08em;margin:10px 0;color:#837568}
+.detail-address{font-size:11px;line-height:1.7;color:#978778}
+.pill-link{display:inline-block;border:1px solid #bba687;border-radius:30px;padding:8px 17px;margin:9px 0 0;color:#806e5c;text-decoration:none;font-size:9px;letter-spacing:.18em}
+.venue-section{padding-top:72px}
+.venue-visual{width:min(100%,580px);margin:28px auto 0}
+.venue-visual img{width:100%;max-height:250px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(82,66,43,.1))}
+.dress-section{padding-top:72px;padding-bottom:80px}
+.dress-art{width:110px;margin:24px auto 0;opacity:.88}
+.menu-section{padding-top:85px}
+.menu-art{width:125px;margin:18px auto 10px;opacity:.9}
+.menu-box{max-width:450px;margin:25px auto 0;padding:24px 22px;border:1px solid rgba(186,165,135,.42);background:rgba(252,249,242,.7)}
+.menu-box h3{font:italic 28px var(--names-font);font-weight:400;margin:0 0 5px;color:#7b6c60}
+.menu-box p{font-size:14px;margin:0;color:#8c7d70}
+.rsvp-form{max-width:420px;margin:24px auto 0;display:grid;gap:11px;text-align:left}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;padding:12px 14px;border:1px solid #d9cbb7;background:rgba(255,253,248,.8);color:#65564d;border-radius:3px;outline:none;font-size:14px}
+.rsvp-form button{background:#74675e;color:#fff;border:0;padding:13px 18px;letter-spacing:.14em;font-size:10px;border-radius:3px}
+.stay-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px;margin:28px auto 0}
+.stay-card{padding:20px 15px;background:rgba(250,247,240,.75);border:1px solid rgba(190,170,143,.35)}
+.stay-card h3{font:italic 27px var(--names-font);font-weight:400;margin:0 0 6px}
+.stay-card p{font-size:13px;margin:0;color:#89796d}
+.footer{text-align:center;padding:65px 20px 85px;background:rgba(231,222,207,.42);border-top:1px solid rgba(184,163,132,.3)}
+.footer-names{font:clamp(45px,11vw,72px) var(--names-font);color:#796a5d;line-height:1.15}
+.footer-date{font-size:10px;letter-spacing:.25em;text-transform:uppercase;margin-top:10px;color:#968675}
+.sound{position:fixed;right:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(172,150,119,.6);background:rgba(249,246,239,.9);color:#806f5c;z-index:30;display:none;place-items:center;box-shadow:0 5px 16px rgba(69,54,38,.12)}
+.hidden-section{display:none!important}
+.reveal-item{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.visible .reveal-item{opacity:1;transform:translateY(0)}
+.write-on{animation:inkIn 1.6s ease both}@keyframes inkIn{from{opacity:0;filter:blur(5px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+#petalCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;opacity:.48}
+@media(max-width:600px){
+ .hero{min-height:610px}.hero-content{width:76%;top:47%}.hero-names{font-size:clamp(47px,13vw,76px)}
+ .section{padding:74px 16px}.section:before{inset:14px 7px}
+ .side-column{width:50px;max-height:150px}.countdown-wrap{gap:3px}
+ .count-grid{grid-template-columns:repeat(3,minmax(55px,1fr))}
+ .count-box{padding:7px 3px}.count-box span{font-size:7px;letter-spacing:.14em}
+ .details-frame{min-height:530px;padding:82px 16% 70px}
+ .stay-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Nova Wedding shared font library — 196 unique font files */
+@font-face{font-family:"NW_001";src:url("../assets/fonts/MonumentExtended_Regular_62b95864.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_002";src:url("../assets/fonts/MCF_Krechet_846ee7a9.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_003";src:url("../assets/fonts/GoshaSans_Bold_57f21361.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_004";src:url("../assets/fonts/Aquire_Bold_5195b869.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_005";src:url("../assets/fonts/Burbank_Big_Condensed_Bold_90c95723.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_006";src:url("../assets/fonts/Evogria_35a4b0ff.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_007";src:url("../assets/fonts/Geizer_188b15b1.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_008";src:url("../assets/fonts/Carnevalee_Freakshow_13fd3ec1.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_009";src:url("../assets/fonts/Poppins_SemiBold_1d665d5b.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_010";src:url("../assets/fonts/MADE_Soulmaze_Outline_PERSONAL_USE_06d9a668.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_011";src:url("../assets/fonts/Nexa_Bold_560e2a7c.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_012";src:url("../assets/fonts/Nau_Sea_77d0db89.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_013";src:url("../assets/fonts/Subspace_4f9d8711.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_014";src:url("../assets/fonts/GRIFTER_Bold_c63d6182.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_015";src:url("../assets/fonts/HackneyPersonalUseOnly_6782bbe2.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_016";src:url("../assets/fonts/Damages_3437720e.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_017";src:url("../assets/fonts/Poppins_ExtraLightItalic_e331f856.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_018";src:url("../assets/fonts/Aquire_Light_ed2830c7.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_019";src:url("../assets/fonts/MADE_TOMMY_Light_PERSONAL_USE_27f978e5.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_020";src:url("../assets/fonts/Azonix_51a65e5c.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_021";src:url("../assets/fonts/American_Captain_04fe05ca.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_022";src:url("../assets/fonts/ApexMk2_Regular_d7993810.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_023";src:url("../assets/fonts/ApexMk2_BoldExtended_586eb766.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_024";src:url("../assets/fonts/A25_SQUANOVA_dd5333bc.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_025";src:url("../assets/fonts/Abeganshi_8fd2e058.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_026";src:url("../assets/fonts/ArialNova_2d532cc6.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_027";src:url("../assets/fonts/Agency_0_43dee628.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_028";src:url("../assets/fonts/Aero_0ebf14f8.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_029";src:url("../assets/fonts/Brilliantte_Personal_Use_Only_8b0960d9.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_030";src:url("../assets/fonts/blowbrush_2ce20dc1.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_031";src:url("../assets/fonts/Demonized_137d27e8.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_032";src:url("../assets/fonts/Chosence_Bold_944fb688.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_033";src:url("../assets/fonts/BebasNeue_9d9cff1d.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_034";src:url("../assets/fonts/BEBAS_9150a3da.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_035";src:url("../assets/fonts/Dry_Brush_724f577f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_036";src:url("../assets/fonts/LemonMilk_37b45ade.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_037";src:url("../assets/fonts/HeadlinerNo_45_DEMO_3b183ecf.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_038";src:url("../assets/fonts/True_Lies_922ae369.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_039";src:url("../assets/fonts/the_breakdown_49f728d6.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_040";src:url("../assets/fonts/Montserrat_Bold_9cb7dc18.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_041";src:url("../assets/fonts/Gobold_Extra2_Italic_cd5bc569.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_042";src:url("../assets/fonts/Gobold_Bold_70a1676a.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_043";src:url("../assets/fonts/Gilroy_ExtraBold_78c530ab.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_044";src:url("../assets/fonts/Gobold_Thin_f7a71651.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_045";src:url("../assets/fonts/Gobold_Uplow_Italic_32c6ec41.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_046";src:url("../assets/fonts/Gobold_Extra2_0d647f80.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_047";src:url("../assets/fonts/Gobold_Bold_Italic_a5d9301d.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_048";src:url("../assets/fonts/Gobold_Uplow_60f56d93.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_049";src:url("../assets/fonts/Gobold_Thin_Italic_6dcc4b1a.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_050";src:url("../assets/fonts/Gobold_Regular_f5416156.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_051";src:url("../assets/fonts/Gobold_Lowplus_6e8c0929.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_052";src:url("../assets/fonts/Gobold_Extra1_cf9bfc2b.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_053";src:url("../assets/fonts/Gobold_Light_4e55c3ad.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_054";src:url("../assets/fonts/Gobold_Light_Italic_dec91460.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_055";src:url("../assets/fonts/Gobold_Extra1_Italic_d2851f84.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_056";src:url("../assets/fonts/Gobold_High_Italic_b01889b3.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_057";src:url("../assets/fonts/Gobold_Lowplus_Italic_16764b8f.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_058";src:url("../assets/fonts/Gobold_High_Thin_62c6a4f6.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_059";src:url("../assets/fonts/Gobold_High_2cf8c058.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_060";src:url("../assets/fonts/Gilroy_Light_de1f8bbf.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_061";src:url("../assets/fonts/Gobold_Regular_Italic_b550ab7d.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_062";src:url("../assets/fonts/Road_Rage_45d908c5.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_063";src:url("../assets/fonts/Geomanist_Black_b098e5fd.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_064";src:url("../assets/fonts/Geomanist_Bold_c4efe0d7.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_065";src:url("../assets/fonts/JUSTICE_LEAGUE_f5ca6c10.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_066";src:url("../assets/fonts/Subspace_Bold_Italic_5ba78095.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_067";src:url("../assets/fonts/Subspace_Bold_b458fca5.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_068";src:url("../assets/fonts/Subspace_Italic_938530a7.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_069";src:url("../assets/fonts/STRRETCH_SANS_FREE_e2b20738.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_070";src:url("../assets/fonts/Poppins_LightItalic_2d4fb2fa.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_071";src:url("../assets/fonts/Poppins_MediumItalic_231c5c16.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_072";src:url("../assets/fonts/Poppins_ExtraBold_9599edf3.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_073";src:url("../assets/fonts/Poppins_Bold_210933fb.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_074";src:url("../assets/fonts/Poppins_BoldItalic_478ff165.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_075";src:url("../assets/fonts/Poppins_Black_2535406e.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_076";src:url("../assets/fonts/Poppins_ExtraBoldItalic_230e076f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_077";src:url("../assets/fonts/Poppins_ThinItalic_4a2e8bca.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_078";src:url("../assets/fonts/Poppins_Italic_f058c785.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_079";src:url("../assets/fonts/Poppins_Medium_45870260.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_080";src:url("../assets/fonts/Poppins_Thin_609ae3f0.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_081";src:url("../assets/fonts/Poppins_Light_7f15d9a4.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_082";src:url("../assets/fonts/Poppins_Regular_2425ebbc.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_083";src:url("../assets/fonts/Poppins_ExtraLight_2a489fff.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_084";src:url("../assets/fonts/Poppins_SemiBoldItalic_cb112397.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_085";src:url("../assets/fonts/Poppins_BlackItalic_82eaa315.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_086";src:url("../assets/fonts/Peace_Sans_80d6940f.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_087";src:url("../assets/fonts/Peace_Sans_Webfont_0e0985c5.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_088";src:url("../assets/fonts/Morganite_ExtraBold_23285b8d.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_089";src:url("../assets/fonts/Morganite_ExtraLightItalic_17601e02.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_090";src:url("../assets/fonts/Morganite_LightItalic_7319da84.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_091";src:url("../assets/fonts/Morganite_ThinItalic_860f4bf0.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_092";src:url("../assets/fonts/Morganite_BoldItalic_09312b72.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_093";src:url("../assets/fonts/Morganite_BlackItalic_5112be68.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_094";src:url("../assets/fonts/Morganite_Bold_5c5b65e8.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_095";src:url("../assets/fonts/Morganite_MediumItalic_bb1ecaec.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_096";src:url("../assets/fonts/Morganite_Book_60d5a39f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_097";src:url("../assets/fonts/Morganite_Thin_a87644b6.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_098";src:url("../assets/fonts/Morganite_ExtraBoldItalic_7652fc83.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_099";src:url("../assets/fonts/Morganite_Light_8d79f1fb.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_100";src:url("../assets/fonts/Morganite_SemiBoldItalic_ef846701.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_101";src:url("../assets/fonts/Morganite_ExtraLight_2947ce4f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_102";src:url("../assets/fonts/Morganite_Medium_80816d58.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_103";src:url("../assets/fonts/Morganite_BookItalic_8fa7b784.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_104";src:url("../assets/fonts/Morganite_SemiBold_228278a7.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_105";src:url("../assets/fonts/Morganite_Black_be602970.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_106";src:url("../assets/fonts/MonumentExtended_Ultrabold_0272074b.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_107";src:url("../assets/fonts/MADE_TOMMY_Regular_Outline_PERSONAL_USE_ec3009db.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_108";src:url("../assets/fonts/MADE_TOMMY_Thin_Outline_PERSONAL_USE_a9e6eb64.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_109";src:url("../assets/fonts/MADE_TOMMY_Medium_Outline_PERSONAL_USE_1650efdb.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_110";src:url("../assets/fonts/MADE_TOMMY_ExtraBold_Outline_PERSONAL_US_699f0a23.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_111";src:url("../assets/fonts/MADE_TOMMY_Bold_Outline_PERSONAL_USE_9dab600d.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_112";src:url("../assets/fonts/MADE_TOMMY_Regular_PERSONAL_USE_7e18d6f3.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_113";src:url("../assets/fonts/MADE_TOMMY_Bold_PERSONAL_USE_d806e825.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_114";src:url("../assets/fonts/MADE_TOMMY_Medium_PERSONAL_USE_50c53d60.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_115";src:url("../assets/fonts/MADE_TOMMY_Thin_PERSONAL_USE_f1b1c22b.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_116";src:url("../assets/fonts/MADE_TOMMY_Black_Outline_PERSONAL_USE_5d5f4b64.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_117";src:url("../assets/fonts/MADE_TOMMY_Light_Outline_PERSONAL_USE_15932907.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_118";src:url("../assets/fonts/MADE_TOMMY_ExtraBold_PERSONAL_USE_0535c088.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_119";src:url("../assets/fonts/MADE_TOMMY_Black_PERSONAL_USE_39ba7457.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_120";src:url("../assets/fonts/MADE_Soulmaze_Brush_PERSONAL_USE_60aa4ec4.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_121";src:url("../assets/fonts/MADE_Soulmaze_PERSONAL_USE_3f7d7893.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_122";src:url("../assets/fonts/MADE_Soulmaze_Outline_Italic_PERSONAL_US_bb8a3dcf.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_123";src:url("../assets/fonts/MADE_Soulmaze_Italic_PERSONAL_USE_45fd7144.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_124";src:url("../assets/fonts/GoshaSans_Regular_ad3fc923.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_125";src:url("../assets/fonts/Aquire_95087d23.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_126";src:url("../assets/fonts/Akira_Expanded_Demo_2ef1e066.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_127";src:url("../assets/fonts/Legend_Bold_a6901dc2.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_128";src:url("../assets/fonts/Tahu_d2ab4935.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_129";src:url("../assets/fonts/DELIRIUM_NCV_0db666af.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_130";src:url("../assets/fonts/DELIRIUM_NEON_NCV_cbdbf7d2.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_131";src:url("../assets/fonts/Evalter_fefedaa7.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_132";src:url("../assets/fonts/Evalter_c584a7ee.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_133";src:url("../assets/fonts/Zonex_2d063020.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_134";src:url("../assets/fonts/Zonex_e4529a84.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_135";src:url("../assets/fonts/RussoOne_Regular_9b1bf720.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_136";src:url("../assets/fonts/GRATIS_15fa52cd.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_137";src:url("../assets/fonts/Gretaros_Regular_7e8b56c1.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_138";src:url("../assets/fonts/Casanova_Scotia_fedc9c04.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_139";src:url("../assets/fonts/urae_nium_abff65a1.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_140";src:url("../assets/fonts/IntegralCF_Bold_c0555736.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_141";src:url("../assets/fonts/IntegralCF_DemiBold_c078669d.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_142";src:url("../assets/fonts/IntegralCF_DemiBoldOblique_424ebaf4.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_143";src:url("../assets/fonts/IntegralCF_ExtraBold_2a9d361c.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_144";src:url("../assets/fonts/IntegralCF_ExtraBoldOblique_d68eac72.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_145";src:url("../assets/fonts/IntegralCF_Heavy_dac42b53.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_146";src:url("../assets/fonts/IntegralCF_HeavyOblique_1165ea02.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_147";src:url("../assets/fonts/IntegralCF_Medium_d610b061.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_148";src:url("../assets/fonts/IntegralCF_MediumOblique_a6aabf0f.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_149";src:url("../assets/fonts/IntegralCF_Regular_f4756a43.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_150";src:url("../assets/fonts/IntegralCF_RegularOblique_cd65af0f.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_151";src:url("../assets/fonts/Thedus_Condensed_3415902c.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_152";src:url("../assets/fonts/Thedus_CondensedLight_192483bb.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_153";src:url("../assets/fonts/Thedus_StencilCondensed_6e2268da.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_154";src:url("../assets/fonts/Thedus_StencilWide_3dae056c.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_155";src:url("../assets/fonts/Thedus_Wide_50821156.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_156";src:url("../assets/fonts/Thedus_WideLight_05198560.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_157";src:url("../assets/fonts/ammonite_9ec1d538.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_158";src:url("../assets/fonts/Kungfont_Regular_22cc29eb.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_159";src:url("../assets/fonts/Anton_Regular_83be6776.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_160";src:url("../assets/fonts/Inter_Black_8ba11a9d.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_161";src:url("../assets/fonts/Inter_Bold_56419e84.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_162";src:url("../assets/fonts/Inter_BoldItalic_b26f482a.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_163";src:url("../assets/fonts/Inter_ExtraBold_7f558e3a.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_164";src:url("../assets/fonts/Inter_ExtraBoldItalic_1ba6d452.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_165";src:url("../assets/fonts/Inter_ExtraLight_BETA_f12fab2c.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_166";src:url("../assets/fonts/Inter_ExtraLightItalic_BETA_83fd4e2c.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_167";src:url("../assets/fonts/Inter_Italic_9efd0a73.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_168";src:url("../assets/fonts/Inter_Light_BETA_79552487.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_169";src:url("../assets/fonts/Inter_LightItalic_BETA_8e030f8f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_170";src:url("../assets/fonts/Inter_Medium_8a3aa252.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_171";src:url("../assets/fonts/Inter_MediumItalic_0d5737a1.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_172";src:url("../assets/fonts/Inter_Regular_a7e159f2.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_173";src:url("../assets/fonts/Inter_SemiBold_58f50988.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_174";src:url("../assets/fonts/Inter_SemiBoldItalic_eef6372e.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_175";src:url("../assets/fonts/Inter_Thin_BETA_97ff9bb9.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_176";src:url("../assets/fonts/Inter_ThinItalic_BETA_e402895b.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_177";src:url("../assets/fonts/Inter_UI_BlackItalic_8decf25b.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_178";src:url("../assets/fonts/coolvetica_compressed_rg_d05137ba.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_179";src:url("../assets/fonts/coolvetica_condensed_rg_5316544b.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_180";src:url("../assets/fonts/coolvetica_crammed_rg_40448afa.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_181";src:url("../assets/fonts/coolvetica_rg_it_4913c729.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_182";src:url("../assets/fonts/coolvetica_rg_d15c4b7d.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_183";src:url("../assets/fonts/Redwing_Light_1939e15c.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_184";src:url("../assets/fonts/Redwing_Medium_f5ba7805.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_185";src:url("../assets/fonts/norwester_76c945ff.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_186";src:url("../assets/fonts/Auralyess_Free_Trial_8fac0f14.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_187";src:url("../assets/fonts/Khaviax_8d33c173.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_188";src:url("../assets/fonts/Laura_Lux_Regular_30a4f771.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_189";src:url("../assets/fonts/Lostar_27a65fa5.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_190";src:url("../assets/fonts/DopeDisplay_Normal_cb1e99a2.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_191";src:url("../assets/fonts/Nexusbold_d89ca5ac.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_192";src:url("../assets/fonts/Seraph_Regular_913702e8.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_193";src:url("../assets/fonts/the_youth_c201d3ae.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_194";src:url("../assets/fonts/calcio_demo_400_d3f2dd8f.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_195";src:url("../assets/fonts/DopeDisplay_Black_e4574969.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_196";src:url("../assets/fonts/DopeDisplay_Italic_fec134ff.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+
+/* Nova Wedding shared root font library — user uploaded fonts */
+@font-face{font-family:"NW_197";src:url("../assets/fonts/Esmeralda_Regular.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_198";src:url("../assets/fonts/Ever_Grace.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"NW_199";src:url("../assets/fonts/Grinch_Bold.otf") format("opentype"),url("../assets/fonts/Grinch_Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"NW_200";src:url("../assets/fonts/Honey.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+
+
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+ <video class="hero-video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero-valantino-curtain.mp4" type="video/mp4"></video>
+ <div class="hero-content" id="heroContent">
+  <div class="hero-kicker" id="heroKicker">TOGETHER WITH OUR FAMILIES</div>
+  <div class="hero-names" id="heroNames">Valentina & Mateo</div>
+  <div class="hero-sub" id="heroSub">Invite you to celebrate their wedding</div>
+  <div class="hero-date" id="heroDate">12 JUNE 2027</div>
+ </div>
+ <div class="scroll-cue">SCROLL DOWN<span>⌄</span></div>
+</section>
+<main>
+<section class="section letter-section card" id="welcomeSection">
+ <img class="envelope-art" src="assets/envelope.png" alt="">
+ <div class="section-kicker">THERE IS A MESSAGE FOR YOU</div>
+ <h2 class="section-title">A Note for You</h2>
+ <p class="copy" id="welcomeText">Together with our families, we invite you to celebrate our wedding in a place filled with beauty, warmth and timeless romance.</p>
+ <div class="small-rule"></div><div class="footer-names" id="welcomeNames">Valentina & Mateo</div>
+ <div class="letter-caption">WITH LOVE · VALENTINA & MATEO</div>
+</section>
+<section class="section countdown-section card" id="countdown">
+ <div class="section-kicker">THE BIG DAY IS GETTING CLOSER</div><h2 class="section-title">Countdown</h2>
+ <div class="countdown-wrap">
+  <img class="side-column" src="assets/column-left.png" alt="">
+  <div class="count-grid">
+   <div class="count-box"><b id="days">189</b><span>DAYS</span></div>
+   <div class="count-box"><b id="hours">22</b><span>HOURS</span></div>
+   <div class="count-box"><b id="minutes">1</b><span>MINUTES</span></div>
+  </div>
+  <img class="side-column" src="assets/column-right.png" alt="">
+ </div>
+ <p class="copy">Let's celebrate the beginning of the loveliest chapter of our story.</p>
+ <div class="small-rule"></div>
+</section>
+<section class="section journey-section card" id="story">
+ <div class="section-kicker">A LOVE STORY IN A FEW SHORT CHAPTERS</div><h2 class="section-title" id="storyHeading">Our Journey</h2>
+ <p class="copy" id="storyText">Our story began with a quiet moment, grew through countless memories, and led us to this beautiful day we cannot wait to share with you.</p>
+ <img class="story-photo" id="storyPhoto" alt="Our story" style="display:none">
+ <div class="story-photo-grid"><img id="galleryOne" alt="" style="display:none"><img id="galleryTwo" alt="" style="display:none"><img id="galleryThree" alt="" style="display:none"></div>
+ <div class="journey-cards">
+  <article class="journey-card"><small>CHAPTER 01</small><h3>The Meeting</h3><p>One unexpected moment became the beginning of everything.</p><img class="journey-flower" src="assets/bouquet-branch.png" alt=""></article>
+  <article class="journey-card"><small>CHAPTER 02</small><h3>The Question</h3><p>On a quiet evening, one question changed the shape of our future.</p><img class="journey-flower" src="assets/rose-tassel.png" alt=""></article>
+  <article class="journey-card"><small>CHAPTER 03</small><h3>The Wedding</h3><p>And now, surrounded by everyone we love, we begin the next chapter.</p><img class="journey-flower" src="assets/cypress-cluster.png" alt=""></article>
+ </div>
+ <img class="staircase" src="assets/staircase-floral.png" alt="">
+</section>
+<section class="section timeline-section card" id="timeline">
+ <div class="section-kicker">SAVE THE DATE · <span id="timelineDate">12 JUNE 2027</span></div><h2 class="section-title" id="timelineHeading">Our Wedding Day</h2>
+ <p class="copy">A day filled with love, beauty and unforgettable moments.</p>
+ <div class="timeline-list" id="timelineEvents">
+  <div class="timeline-item"><b>16:00</b><span>The Ceremony</span></div>
+  <div class="timeline-item"><b>18:00</b><span>Garden Reception</span></div>
+  <div class="timeline-item"><b>19:30</b><span>Dinner under the stars</span></div>
+  <div class="timeline-item"><b>22:00</b><span>Music & Dancing</span></div>
+ </div>
+ <div class="small-rule"></div>
+</section>
+<section class="section details-section card" id="gallery">
+ <div class="section-kicker">JOIN US TO CELEBRATE</div>
+ <div class="details-frame">
+  <img class="frame" src="assets/ornate-frame.png" alt="">
+  <div class="details-content">
+   <h2 class="section-title">Event Details</h2>
+   <div class="detail-line" id="detailDate">12 June 2027</div>
+   <div class="detail-line" id="detailTime">THE CEREMONY AT 16:00H</div>
+   <div class="detail-line" id="venueName">Hacienda La Rosaleda</div>
+   <div class="detail-address" id="venueAddress">Ronda, Málaga, Spain</div>
+   <a class="pill-link" id="mapLink" href="#" target="_blank" rel="noopener">⌖ OPEN IN GOOGLE MAPS</a>
+   <div class="small-rule"></div>
+   <div class="detail-line">BANQUETE · 18:00</div>
+   <div class="detail-line" id="addressLine">A night to remember</div>
+  </div>
+ </div>
+ <a class="pill-link" id="calendarLink" href="#">ADD TO CALENDAR</a>
+</section>
+<section class="section venue-section card" id="venue">
+ <div class="section-kicker">WHERE WE CELEBRATE</div><h2 class="section-title">The Venue</h2>
+ <p class="copy" id="venueCopy">A beautiful setting for the beginning of forever.</p>
+ <div class="venue-visual"><img src="assets/staircase-floral.png" alt=""></div>
+ <div class="detail-line" id="venueName2">Hacienda La Rosaleda</div><div class="detail-address" id="venueAddress2">Ronda, Málaga, Spain</div>
+ <a class="pill-link" id="mapLink2" href="#" target="_blank" rel="noopener">OPEN LOCATION</a>
+</section>
+<section class="section dress-section card" id="dress">
+ <div class="section-kicker">THE DRESS CODE</div><h2 class="section-title">A Touch of Elegance</h2>
+ <p class="copy" id="dressText">Formal · Garden Elegance</p><img class="dress-art" src="assets/bridal-heels.png" alt="">
+</section>
+<section class="section menu-section card" id="gifts">
+ <div class="section-kicker">A TABLE SET WITH LOVE</div><h2 class="section-title">The Menu</h2>
+ <img class="menu-art" src="assets/gramophone.png" alt="">
+ <div class="menu-box"><h3>To Begin</h3><p id="menuText">A selection of seasonal flavours, lovingly prepared for our guests.</p></div>
+ <div class="menu-box"><h3>Main</h3><p>Local favourites and a little something special.</p></div>
+ <div class="menu-box"><h3>Sweet</h3><p>Wedding cake, coffee and sweet memories.</p></div>
+</section>
+<section class="section card" id="rsvp">
+ <div class="section-kicker">KINDLY REPLY</div><h2 class="section-title">RSVP</h2><p class="copy">We would be delighted to celebrate with you.</p>
+ <form class="rsvp-form" onsubmit="return false"><input placeholder="Your name" required><select><option>Yes, I'll be there</option><option>Sadly, I can't attend</option></select><textarea rows="3" placeholder="A message for the couple"></textarea><button type="button">SEND CONFIRMATION</button></form>
+</section>
+<section class="section card" id="faq">
+ <div class="section-kicker">WHILE YOU ARE HERE</div><h2 class="section-title">Stay & Explore</h2>
+ <div class="stay-grid">
+  <article class="stay-card"><h3 id="faqQ1">Accommodation</h3><p id="faqA1">Ronda is best enjoyed slowly. We recommend staying close to the old town.</p></article>
+  <article class="stay-card"><h3 id="faqQ2">Things To Do</h3><p id="faqA2">Discover the old bridge, beautiful gardens and the charm of Andalusia.</p></article>
+ </div>
+ <img class="menu-art" src="assets/rose-bouquet.png" alt="">
+</section>
+</main>
+<footer class="footer">
+ <div class="section-kicker">WITH LOVE</div><div class="footer-names" id="footerNames">Valentina & Mateo</div><div class="footer-date" id="footerDate">12 June 2027</div>
+</footer>
+<button class="sound" id="soundBtn" aria-label="Music">♫</button><audio id="inviteMusic" loop></audio><canvas id="petalCanvas" aria-hidden="true"></canvas>
+<script>
+const KEY='nova_valantino_template05_v1';
+const $=id=>document.getElementById(id);let data={};
+function readData(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function setText(id,v){if($(id)&&v!==undefined&&v!==null)$(id).textContent=v}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyFonts(d){
+ const nf=d.namesFont||'Great Vibes',hf=d.headingFont||'Cormorant Garamond',bf=d.bodyFont||'Cormorant Garamond';
+ document.documentElement.style.setProperty('--names-font','"'+nf+'"');document.documentElement.style.setProperty('--heading-font','"'+hf+'"');document.documentElement.style.setProperty('--body-font','"'+bf+'"');
+ document.documentElement.style.setProperty('--names-size',(d.namesSize||74)+'px');document.documentElement.style.setProperty('--heading-size',(d.headingSize||43)+'px');document.documentElement.style.setProperty('--body-size',(d.bodySize||19)+'px');
+ let lang=d.contentLanguage||'auto';if(lang==='auto'){const sample=[d.groom,d.bride,d.welcome,d.story].join(' ');lang=/[\u0600-\u06FF]/.test(sample)?'ar':'en'}
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('arabic-mode',lang==='ar');
+}
+function applySections(d){const map={showWelcome:'welcomeSection',showCountdown:'countdown',showStory:'story',showGallery:'gallery',showTimeline:'timeline',showVenue:'venue',showDress:'dress',showGifts:'gifts',showRsvp:'rsvp',showFaq:'faq'};Object.entries(map).forEach(([k,id])=>{if(d[k]===false&&$(id))$(id).classList.add('hidden-section')})}
+function applyData(d){
+ const names=(d.bride||'Valentina')+' & '+(d.groom||'Mateo');['heroNames','welcomeNames','footerNames'].forEach(id=>setText(id,names));
+ setText('heroDate',d.dateDisplay||'12 JUNE 2027');setText('footerDate',d.dateDisplay||'12 June 2027');setText('timelineDate',d.dateDisplay||'12 JUNE 2027');setText('detailDate',d.dateDisplay||'12 June 2027');
+ setText('heroKicker',d.city?'TOGETHER WITH OUR FAMILIES · '+d.city.toUpperCase():'TOGETHER WITH OUR FAMILIES');
+ setText('heroSub','Invite you to celebrate their wedding');setText('welcomeText',d.welcome||'Together with our families, we invite you to celebrate our wedding.');
+ setText('storyHeading',d.storyTitle||'Our Journey');setText('storyText',d.story||'Our story began with a quiet moment, grew through countless memories, and led us to this beautiful day.');
+ if(d.storyImage||d.storyImageUrl){$('storyPhoto').src=d.storyImage||d.storyImageUrl;$('storyPhoto').style.display='block'}
+ [['gallery1','galleryOne'],['gallery2','galleryTwo'],['gallery3','galleryThree']].forEach(([k,id])=>{if(d[k]){$(id).src=d[k];$(id).style.display='block'}});
+ setText('timelineHeading',d.timelineTitle||'Our Wedding Day');
+ setText('dressText',d.dressCode||'Formal · Garden Elegance');setText('menuText',d.gifts||'A selection of seasonal flavours, lovingly prepared for our guests.');
+ setText('venueName',d.venue||'Hacienda La Rosaleda');setText('venueName2',d.venue||'Hacienda La Rosaleda');
+ setText('venueAddress',[d.address,d.city].filter(Boolean).join(' · ')||'Ronda, Málaga, Spain');setText('venueAddress2',[d.address,d.city].filter(Boolean).join(' · ')||'Ronda, Málaga, Spain');
+ setText('addressLine',d.address||'A night to remember');setText('detailTime',(d.event1||'16:00 · The Ceremony').toUpperCase());
+ setText('faqQ1',d.faq1q||'Accommodation');setText('faqQ2',d.faq2q||'Things To Do');setText('faqA1',d.faq1a||'Ronda is best enjoyed slowly. We recommend staying close to the old town.');setText('faqA2',d.faq2a||'Discover the old bridge, beautiful gardens and the charm of Andalusia.');
+ const ev=[d.event1||'16:00 · The Ceremony',d.event2||'18:00 · Garden Reception',d.event3||'19:30 · Dinner under the stars',d.event4||'22:00 · Music & Dancing'];
+ $('timelineEvents').innerHTML=ev.map(v=>{const p=v.split('·');return '<div class="timeline-item"><b>'+escapeHtml((p[0]||v).trim())+'</b><span>'+escapeHtml(p.slice(1).join('·').trim())+'</span></div>'}).join('');
+ if(d.mapUrl){$('mapLink').href=d.mapUrl;$('mapLink2').href=d.mapUrl}else{$('mapLink').style.display='none';$('mapLink2').style.display='none'}
+ applyFonts(d);applySections(d);
+ if(d.musicUrl){$('inviteMusic').src=d.musicUrl;$('soundBtn').style.display='grid'}
+}
+function countdown(){const target=new Date(data.dateISO||'2027-06-12T16:00').getTime();const tick=()=>{let diff=Math.max(0,target-Date.now());setText('days',Math.floor(diff/86400000));setText('hours',Math.floor(diff/3600000)%24);setText('minutes',Math.floor(diff/60000)%60)};tick();setInterval(tick,1000)}
+function runInk(el){if(!el)return;el.classList.remove('write-on');void el.offsetWidth;el.classList.add('write-on')}
+function initReveal(){const selector='.section-kicker,.section-title,.copy,.countdown-wrap,.count-box,.journey-card,.staircase,.timeline-list,.timeline-item,.details-frame,.venue-visual,.dress-art,.menu-art,.menu-box,.rsvp-form,.stay-card,.envelope-art';document.querySelectorAll('.card').forEach(card=>{[...card.querySelectorAll(selector)].forEach((el,i)=>{el.classList.add('reveal-item');el.style.setProperty('--reveal-delay',Math.min(i*100,700)+'ms')})});const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const n=e.target.querySelector('.section-title');if(n)runInk(n);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.card').forEach(el=>io.observe(el))}
+function initHeroFade(){const hero=$('hero'),content=$('heroContent');const update=()=>{const h=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-h.top/(h.height*.58)));content.style.opacity=String(1-p);content.style.transform=`translate(-50%,calc(-50% + ${-p*28}px))`;content.style.visibility=p>.97?'hidden':'visible'};window.addEventListener('scroll',update,{passive:true});update()}
+function initCurtainVideo(){const v=$('heroVideo');v.addEventListener('ended',()=>{v.pause();runInk($('heroNames'))});v.addEventListener('error',()=>{v.style.display='none';$('hero').style.background='url(assets/hero-poster.jpg) center/cover no-repeat'});v.play().catch(()=>{runInk($('heroNames'))})}
+function startMusic(){if(data.musicUrl)$('inviteMusic').play().catch(()=>{})}
+$('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused){a.play();$('soundBtn').textContent='♫'}else{a.pause();$('soundBtn').textContent='♪'}});
+$('calendarLink').addEventListener('click',e=>{e.preventDefault();const dt=(data.dateISO||'2027-06-12T16:00').replace(/[-:]/g,'').replace('T','T')+'00';const title=encodeURIComponent(`${data.bride||'Valentina'} & ${data.groom||'Mateo'} Wedding`);window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dt}/${dt}`,'_blank')});
+function initBlossoms(){const c=$('petalCanvas'),ctx=c.getContext('2d');let w,h,items=[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);items=Array.from({length:reduced?0:7},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*2.4,v:.12+Math.random()*.25,dr:(Math.random()-.5)*.2,a:.12+Math.random()*.16,rot:Math.random()*6.28}))}function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);items.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y*.01)*.15+p.dr;p.rot+=.002;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle='#bda77f';for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-p.r,p.r*.5,p.r,0,0,Math.PI*2);ctx.fill()}ctx.restore();if(p.y>innerHeight+12){p.y=-12;p.x=Math.random()*innerWidth}});if(!reduced)requestAnimationFrame(draw)}resize();addEventListener('resize',resize,{passive:true});if(!reduced)requestAnimationFrame(draw)}
+data=readData();applyData(data);countdown();initReveal();initHeroFade();initCurtainVideo();initBlossoms();
+</script>
+</body></html>
