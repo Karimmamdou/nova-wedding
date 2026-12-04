@@ -1,4 +1,4 @@
-# NOVA WEDDING — VALANTINO TEMPLATE 05 — V1.2
+# NOVA WEDDING — VALANTINO TEMPLATE 05 — V1.2.1
 
 ## Upload
 Replace the existing `template-05` folder in the `main` branch with this complete folder.
@@ -12,7 +12,8 @@ Do not modify `template-04`.
 - `assets/intro/frame-001.jpg` through `frame-060.jpg` — 60-frame intro sequence extracted from the supplied ZIP.
 
 ## V1.2 changes
-- More visible vertical linen texture with a lighter overlay.
+- More visible vertical linen texture with stronger original fiber contrast and a lighter panel overlay.
+- Moved the Event Details heading above the ornate frame; event details now begin lower inside the frame opening.
 - Removed the unnecessary floral garland above the opening welcome section.
 - Constrained hero names to the central opening of the hero frame.
 - Moved the decorative columns out of the countdown and placed them on both sides of the venue staircase; transparent margins were cropped to reveal their full height.
@@ -22,3 +23,10 @@ Do not modify `template-04`.
 - Hero video starts on the intro tap and is revealed at the end of the opening sequence.
 - Kept the existing scroll reveal and hero fade behavior.
 - Shared fonts remain loaded from the repository-root `../assets/fonts/` path.
+
+## V1.3 — Reference-matched hero, fabric and alignment
+- Rebuilt the hero text order to match the supplied reference: WE'RE GETTING MARRIED, bride name, ampersand, groom name, decorative divider, wedding date, then the scroll cue.
+- Hero names are populated from the editor's bride/groom fields and remain editable.
+- Replaced the page background tile with a fabric crop taken from the user's supplied vertical-fabric reference screenshot.
+- Reduced falling-petal density, size and opacity for a softer translucent effect.
+- Re-centered the Event Details text block vertically within the open area of the ornate frame.
