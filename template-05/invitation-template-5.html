@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Lateef:wght@400;700&family=Marhey:wght@400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&family=Rakkas&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#65564d;--muted:#98897d;--gold:#b49a70;--line:#d8c8b3;--paper:#f4efe6;--names-font:"Great Vibes";--heading-font:"Cormorant Garamond";--body-font:"Cormorant Garamond";--names-size:74px;--heading-size:43px;--body-size:19px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f2ede4 url("assets/linen-vertical-texture.jpg") repeat;font-family:var(--body-font),serif;font-size:var(--body-size);line-height:1.65;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f2ede4 url("./assets/linen-vertical-texture.jpg") repeat;font-family:var(--body-font),serif;font-size:var(--body-size);line-height:1.65;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent 20%,transparent 80%,rgba(255,255,255,.18));opacity:.65}
 img{max-width:100%;display:block}button,input,textarea,select{font:inherit}
 .hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:#e8dfd2;isolation:isolate}
@@ -306,11 +306,62 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
 @font-face{font-family:"NW_200";src:url("../assets/fonts/Honey.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
 
 
+
+/* VALANTINO V1.1 — decorative asset composition */
+.floral-garland{display:block;max-width:min(92%,620px);height:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(91,72,48,.10))}
+.welcome-garland{width:min(86%,520px);margin:-26px auto 4px;opacity:.9}
+.story-garland{width:min(82%,480px);margin:-18px auto 24px;opacity:.82}
+.countdown-section,.journey-section,.timeline-section,.venue-section,.dress-section,.menu-section{overflow:hidden}
+.countdown-leaf{position:absolute;width:110px;opacity:.58;pointer-events:none;animation:leafDrift 11s ease-in-out infinite}
+.leaf-left{left:-16px;top:35%;transform:rotate(-18deg)}
+.leaf-right{right:-16px;top:18%;transform:scaleX(-1) rotate(-18deg);animation-delay:-5s}
+@keyframes leafDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:2deg}}
+.timeline-rings{display:block;width:clamp(105px,24vw,155px);height:auto;object-fit:contain;margin:0 auto 18px;filter:drop-shadow(0 5px 8px rgba(91,72,48,.12));animation:floatSoft 8s ease-in-out infinite}
+.timeline-tassel{position:absolute;right:7%;bottom:9%;width:66px;opacity:.55;pointer-events:none;animation:floatSoft 9s ease-in-out infinite}
+.details-frame{isolation:isolate}
+.details-frame>img.frame{z-index:0;pointer-events:none}
+.details-content{position:relative;z-index:1}
+.details-frame{padding-left:19%;padding-right:19%}
+.venue-visual{position:relative;min-height:210px;display:flex;align-items:center;justify-content:center}
+.venue-visual .venue-staircase{position:relative;z-index:1;width:100%;max-height:270px;object-fit:contain}
+.venue-urn{position:absolute;z-index:2;width:clamp(90px,22%,140px);right:1%;bottom:-3px;filter:drop-shadow(0 5px 8px rgba(91,72,48,.12));animation:floatSoft 9s ease-in-out infinite}
+.dress-art-row{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px auto 0}
+.dress-art-row .dress-art{width:clamp(90px,23vw,125px);margin:0;object-fit:contain}
+.dress-ribbon{width:clamp(95px,22vw,135px);height:auto;object-fit:contain;opacity:.78;animation:floatSoft 10s ease-in-out infinite}
+.menu-hero-art{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto 12px}
+.menu-hero-art .menu-art{width:clamp(105px,25vw,145px);margin:0}
+.menu-coupe{width:clamp(78px,18vw,110px);height:auto;object-fit:contain;opacity:.9;filter:drop-shadow(0 5px 8px rgba(91,72,48,.10));animation:floatSoft 8s ease-in-out infinite}
+.faq-art-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0}
+.faq-bouquet{width:clamp(130px,34vw,210px);height:auto;object-fit:contain}
+.faq-tassel{width:clamp(58px,14vw,82px);height:auto;object-fit:contain;opacity:.7;animation:floatSoft 9s ease-in-out infinite}
+.journey-card{position:relative;overflow:hidden}
+.journey-card .journey-flower{width:76px;right:0;bottom:-6px;opacity:.68}
+.hero-video{background:#e8dfd1}
+img{max-width:100%}
+@media(max-width:600px){
+ .welcome-garland{width:100%;margin:-10px auto 8px}
+ .story-garland{width:100%;margin:0 auto 18px}
+ .countdown-leaf{width:74px;opacity:.42}
+ .timeline-tassel{width:48px;right:3%;bottom:4%}
+ .details-frame{padding:72px 17% 65px;min-height:510px}
+ .venue-visual{min-height:165px}
+ .venue-urn{width:84px;right:-3px}
+ .menu-hero-art{gap:7px}
+ .faq-art-row{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .countdown-leaf,.timeline-rings,.timeline-tassel,.venue-urn,.dress-ribbon,.menu-coupe,.faq-tassel{animation:none!important}
+}
+
+
+.sweet-menu-box{position:relative;padding-bottom:14px}
+.wedding-cake-art{display:block;width:clamp(120px,32vw,190px);max-height:180px;object-fit:contain;margin:16px auto 0;filter:drop-shadow(0 6px 9px rgba(91,72,48,.10));animation:floatSoft 10s ease-in-out infinite}
+
 </style>
 </head>
 <body>
 <section class="hero" id="hero">
- <video class="hero-video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero-valantino-curtain.mp4" type="video/mp4"></video>
+ <video class="hero-video" id="heroVideo" autoplay muted playsinline preload="auto" poster="./assets/hero-poster.jpg"><source src="./assets/hero-valantino-curtain.mp4" type="video/mp4"></video>
  <div class="hero-content" id="heroContent">
   <div class="hero-kicker" id="heroKicker">TOGETHER WITH OUR FAMILIES</div>
   <div class="hero-names" id="heroNames">Valentina & Mateo</div>
@@ -321,7 +372,8 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
 </section>
 <main>
 <section class="section letter-section card" id="welcomeSection">
- <img class="envelope-art" src="assets/envelope.png" alt="">
+ <img class="floral-garland welcome-garland" src="./assets/floral-garland.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ <img class="envelope-art" src="./assets/envelope.png" alt="Decorative ivory wedding envelope" loading="lazy" decoding="async">
  <div class="section-kicker">THERE IS A MESSAGE FOR YOU</div>
  <h2 class="section-title">A Note for You</h2>
  <p class="copy" id="welcomeText">Together with our families, we invite you to celebrate our wedding in a place filled with beauty, warmth and timeless romance.</p>
@@ -329,32 +381,37 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
  <div class="letter-caption">WITH LOVE · VALENTINA & MATEO</div>
 </section>
 <section class="section countdown-section card" id="countdown">
+ <img class="countdown-leaf leaf-left" src="./assets/leaf-sprig.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ <img class="countdown-leaf leaf-right" src="./assets/leaf-sprig.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
  <div class="section-kicker">THE BIG DAY IS GETTING CLOSER</div><h2 class="section-title">Countdown</h2>
  <div class="countdown-wrap">
-  <img class="side-column" src="assets/column-left.png" alt="">
+  <img class="side-column" src="./assets/column-left.png" alt="" loading="lazy" decoding="async">
   <div class="count-grid">
    <div class="count-box"><b id="days">189</b><span>DAYS</span></div>
    <div class="count-box"><b id="hours">22</b><span>HOURS</span></div>
    <div class="count-box"><b id="minutes">1</b><span>MINUTES</span></div>
   </div>
-  <img class="side-column" src="assets/column-right.png" alt="">
+  <img class="side-column" src="./assets/column-right.png" alt="" loading="lazy" decoding="async">
  </div>
  <p class="copy">Let's celebrate the beginning of the loveliest chapter of our story.</p>
  <div class="small-rule"></div>
 </section>
 <section class="section journey-section card" id="story">
+ <img class="story-garland" src="./assets/floral-garland.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
  <div class="section-kicker">A LOVE STORY IN A FEW SHORT CHAPTERS</div><h2 class="section-title" id="storyHeading">Our Journey</h2>
  <p class="copy" id="storyText">Our story began with a quiet moment, grew through countless memories, and led us to this beautiful day we cannot wait to share with you.</p>
  <img class="story-photo" id="storyPhoto" alt="Our story" style="display:none">
  <div class="story-photo-grid"><img id="galleryOne" alt="" style="display:none"><img id="galleryTwo" alt="" style="display:none"><img id="galleryThree" alt="" style="display:none"></div>
  <div class="journey-cards">
-  <article class="journey-card"><small>CHAPTER 01</small><h3>The Meeting</h3><p>One unexpected moment became the beginning of everything.</p><img class="journey-flower" src="assets/bouquet-branch.png" alt=""></article>
-  <article class="journey-card"><small>CHAPTER 02</small><h3>The Question</h3><p>On a quiet evening, one question changed the shape of our future.</p><img class="journey-flower" src="assets/rose-tassel.png" alt=""></article>
-  <article class="journey-card"><small>CHAPTER 03</small><h3>The Wedding</h3><p>And now, surrounded by everyone we love, we begin the next chapter.</p><img class="journey-flower" src="assets/cypress-cluster.png" alt=""></article>
+  <article class="journey-card"><small>CHAPTER 01</small><h3>The Meeting</h3><p>One unexpected moment became the beginning of everything.</p><img class="journey-flower" src="./assets/bouquet-branch.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></article>
+  <article class="journey-card"><small>CHAPTER 02</small><h3>The Question</h3><p>On a quiet evening, one question changed the shape of our future.</p><img class="journey-flower" src="./assets/rose-tassel.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></article>
+  <article class="journey-card"><small>CHAPTER 03</small><h3>The Wedding</h3><p>And now, surrounded by everyone we love, we begin the next chapter.</p><img class="journey-flower" src="./assets/cypress-cluster.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></article>
  </div>
- <img class="staircase" src="assets/staircase-floral.png" alt="">
+ <img class="staircase" src="./assets/staircase-floral.png" alt="Ivory floral staircase" loading="lazy" decoding="async">
 </section>
 <section class="section timeline-section card" id="timeline">
+ <img class="timeline-rings" src="./assets/wedding-rings.png" alt="Wedding rings" loading="lazy" decoding="async">
+ <img class="timeline-tassel" src="./assets/flower-tassel.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
  <div class="section-kicker">SAVE THE DATE · <span id="timelineDate">12 JUNE 2027</span></div><h2 class="section-title" id="timelineHeading">Our Wedding Day</h2>
  <p class="copy">A day filled with love, beauty and unforgettable moments.</p>
  <div class="timeline-list" id="timelineEvents">
@@ -368,7 +425,7 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
 <section class="section details-section card" id="gallery">
  <div class="section-kicker">JOIN US TO CELEBRATE</div>
  <div class="details-frame">
-  <img class="frame" src="assets/ornate-frame.png" alt="">
+  <img class="frame" src="./assets/ornate-frame.png" alt="Ornate ivory and pearl floral frame" loading="lazy" decoding="async">
   <div class="details-content">
    <h2 class="section-title">Event Details</h2>
    <div class="detail-line" id="detailDate">12 June 2027</div>
@@ -386,20 +443,32 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
 <section class="section venue-section card" id="venue">
  <div class="section-kicker">WHERE WE CELEBRATE</div><h2 class="section-title">The Venue</h2>
  <p class="copy" id="venueCopy">A beautiful setting for the beginning of forever.</p>
- <div class="venue-visual"><img src="assets/staircase-floral.png" alt=""></div>
+ <div class="venue-visual">
+  <img class="venue-staircase" src="./assets/staircase-floral.png" alt="Ivory floral staircase" loading="lazy" decoding="async">
+  <img class="venue-urn" src="./assets/flower-urn.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ </div>
  <div class="detail-line" id="venueName2">Hacienda La Rosaleda</div><div class="detail-address" id="venueAddress2">Ronda, Málaga, Spain</div>
  <a class="pill-link" id="mapLink2" href="#" target="_blank" rel="noopener">OPEN LOCATION</a>
 </section>
 <section class="section dress-section card" id="dress">
  <div class="section-kicker">THE DRESS CODE</div><h2 class="section-title">A Touch of Elegance</h2>
- <p class="copy" id="dressText">Formal · Garden Elegance</p><img class="dress-art" src="assets/bridal-heels.png" alt="">
+ <p class="copy" id="dressText">Formal · Garden Elegance</p>
+ <div class="dress-art-row">
+  <img class="dress-art" src="./assets/bridal-heels.png" alt="Ivory bridal heels" loading="lazy" decoding="async">
+  <img class="dress-ribbon" src="./assets/rose-bouquet.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ </div>
 </section>
 <section class="section menu-section card" id="gifts">
  <div class="section-kicker">A TABLE SET WITH LOVE</div><h2 class="section-title">The Menu</h2>
- <img class="menu-art" src="assets/gramophone.png" alt="">
+ <div class="menu-hero-art">
+  <img class="menu-art gramophone-art" src="./assets/gramophone.png" alt="Vintage wedding gramophone" loading="lazy" decoding="async">
+  <img class="menu-coupe" src="./assets/champagne-coupe.png" alt="Decorative champagne coupe" loading="lazy" decoding="async">
+ </div>
  <div class="menu-box"><h3>To Begin</h3><p id="menuText">A selection of seasonal flavours, lovingly prepared for our guests.</p></div>
  <div class="menu-box"><h3>Main</h3><p>Local favourites and a little something special.</p></div>
- <div class="menu-box"><h3>Sweet</h3><p>Wedding cake, coffee and sweet memories.</p></div>
+ <div class="menu-box sweet-menu-box"><h3>Sweet</h3><p>Wedding cake, coffee and sweet memories.</p>
+  <img class="wedding-cake-art" src="./assets/wedding-cake.png" alt="Ivory floral wedding cake" loading="lazy" decoding="async">
+ </div>
 </section>
 <section class="section card" id="rsvp">
  <div class="section-kicker">KINDLY REPLY</div><h2 class="section-title">RSVP</h2><p class="copy">We would be delighted to celebrate with you.</p>
@@ -411,7 +480,10 @@ main,footer{position:relative;z-index:1}.section{position:relative;max-width:760
   <article class="stay-card"><h3 id="faqQ1">Accommodation</h3><p id="faqA1">Ronda is best enjoyed slowly. We recommend staying close to the old town.</p></article>
   <article class="stay-card"><h3 id="faqQ2">Things To Do</h3><p id="faqA2">Discover the old bridge, beautiful gardens and the charm of Andalusia.</p></article>
  </div>
- <img class="menu-art" src="assets/rose-bouquet.png" alt="">
+ <div class="faq-art-row">
+  <img class="faq-bouquet" src="./assets/rose-bouquet.png" alt="Ivory rose bouquet" loading="lazy" decoding="async">
+  <img class="faq-tassel" src="./assets/rose-tassel.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ </div>
 </section>
 </main>
 <footer class="footer">
@@ -462,5 +534,10 @@ $('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused
 $('calendarLink').addEventListener('click',e=>{e.preventDefault();const dt=(data.dateISO||'2027-06-12T16:00').replace(/[-:]/g,'').replace('T','T')+'00';const title=encodeURIComponent(`${data.bride||'Valentina'} & ${data.groom||'Mateo'} Wedding`);window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dt}/${dt}`,'_blank')});
 function initBlossoms(){const c=$('petalCanvas'),ctx=c.getContext('2d');let w,h,items=[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);items=Array.from({length:reduced?0:7},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*2.4,v:.12+Math.random()*.25,dr:(Math.random()-.5)*.2,a:.12+Math.random()*.16,rot:Math.random()*6.28}))}function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);items.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y*.01)*.15+p.dr;p.rot+=.002;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle='#bda77f';for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-p.r,p.r*.5,p.r,0,0,Math.PI*2);ctx.fill()}ctx.restore();if(p.y>innerHeight+12){p.y=-12;p.x=Math.random()*innerWidth}});if(!reduced)requestAnimationFrame(draw)}resize();addEventListener('resize',resize,{passive:true});if(!reduced)requestAnimationFrame(draw)}
 data=readData();applyData(data);countdown();initReveal();initHeroFade();initCurtainVideo();initBlossoms();
+</script>
+<script>
+document.querySelectorAll('img[src]').forEach(img=>{
+  img.addEventListener('error',()=>{img.classList.add('asset-unavailable');img.style.visibility='hidden';},{once:true});
+});
 </script>
 </body></html>

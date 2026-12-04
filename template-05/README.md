@@ -1,31 +1,23 @@
-# NOVA WEDDING — VALANTINO — TEMPLATE 05
+# NOVA WEDDING — VALANTINO TEMPLATE 05 — V1.1
 
-This is the first build of Template 05, using the Valantino royal-ivory direction.
+This update keeps the original Template 05 editor and invitation data model, preserves the shared font library in the repository root, and improves the invitation asset composition.
 
-## Files
-- `template5-editor.html` — editor cloned from the approved Template 04 V6 editor system.
-- `invitation-template-5.html` — Valantino invitation page.
-- `assets/hero-valantino-curtain.mp4` — the supplied curtain hero video, reversed frame order so the curtains open and hold on the revealed scene.
-- `assets/linen-vertical-texture.jpg` — subtle vertical linen texture used across the page.
-- Decorative transparent PNG assets supplied for Valantino.
+## Upload
+Replace the existing `template-05` folder in the `main` branch with this complete `template-05` folder.
+Do not replace the repository-root `assets/fonts` folder.
+Do not change Template 04.
 
-## Shared font library
-Do not copy fonts into this template. The editor and invitation load the shared library from the repository root:
-`../assets/fonts/`
+## Required structure
+- `template-05/template5-editor.html`
+- `template-05/invitation-template-5.html`
+- `template-05/assets/*` (all Valantino visual assets and the hero curtain video)
+- Shared fonts remain at `../assets/fonts/` from the Template 05 pages.
 
-The font files remain in the existing root-level `assets/fonts/` folder. The template uses a separate LocalStorage key:
-`nova_valantino_template05_v1`
-
-## GitHub upload
-Upload the entire `template-05` folder into the repository root, alongside `template-04`.
-Do not upload this folder inside `template-04`.
-Do not replace or modify `template-04`.
-Do not create another fonts folder inside `template-05`.
-
-## Preview
-After GitHub Pages deploys:
-- Editor: `/nova-wedding/template-05/template5-editor.html`
-- Invitation: `/nova-wedding/template-05/invitation-template-5.html`
-
-## Current scope
-The intro is intentionally not included yet. The curtain clip is the Hero background. The intro will be designed in a later stage.
+## V1.1 changes
+- All local invitation asset paths are explicit relative paths (`./assets/...`).
+- The ornate frame is layered above the card surface so it remains visible.
+- Added the floral garland, leaf sprigs, wedding rings, flower tassel, flower urn, champagne coupe and decorative bouquet placements.
+- Added restrained floating motion to selected decorative elements only.
+- Kept the curtain hero video, vertical linen texture, scroll reveal, and hero fade behavior.
+- Added lazy loading/async decoding for decorative images and a graceful fallback for missing decorative assets.
+- No intro is included in this stage.
