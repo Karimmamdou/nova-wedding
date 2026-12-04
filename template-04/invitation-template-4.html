@@ -57,9 +57,45 @@ body.arabic-mode{direction:rtl;text-align:right}body.arabic-mode .hero-content,b
 @keyframes inkWrite{0%{clip-path:inset(0 100% 0 0);opacity:.12;filter:blur(1.4px)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0)}}
 @keyframes inkWriteRTL{0%{clip-path:inset(0 0 0 100%);opacity:.12;filter:blur(1.4px)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0)}}
 .hero-content{will-change:opacity,transform}
-.card.visible{animation:paperArrive .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes paperArrive{0%{transform:translateY(30px) rotate(.25deg);opacity:0}65%{transform:translateY(-3px) rotate(-.08deg);opacity:1}100%{transform:translateY(0) rotate(0);opacity:1}}
-@media(prefers-reduced-motion:reduce){.hero-names,.names-script{clip-path:none;opacity:1;filter:none}.hero-names.write-on,.names-script.write-on{animation:none}.card.visible{animation:none}}
+/* Classic V3: lively layered paper entrance + staggered content reveal */
+.card{transform-origin:50% 18%;will-change:transform,opacity}
+.card.visible{animation:paperArrive 1.05s cubic-bezier(.18,.78,.22,1) both}
+@keyframes paperArrive{
+  0%{transform:translate3d(0,48px,0) scale(.975) rotate(.55deg);opacity:0;filter:blur(2px)}
+  58%{transform:translate3d(0,-7px,0) scale(1.008) rotate(-.18deg);opacity:1;filter:blur(0)}
+  78%{transform:translate3d(0,2px,0) scale(.998) rotate(.06deg)}
+  100%{transform:translate3d(0,0,0) scale(1) rotate(0);opacity:1;filter:none}
+}
+.card .reveal-item{
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  filter:blur(5px);
+  transition:
+    opacity .82s cubic-bezier(.2,.65,.25,1),
+    transform .92s cubic-bezier(.18,.78,.22,1),
+    filter .82s ease;
+  transition-delay:0ms;
+  will-change:opacity,transform,filter;
+}
+.card.visible .reveal-item{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  filter:blur(0);
+  transition-delay:var(--reveal-delay,0ms);
+}
+.card .count-box.reveal-item{transform:translate3d(0,18px,0) scale(.96)}
+.card.visible .count-box.reveal-item{transform:translate3d(0,0,0) scale(1)}
+.card .gallery img.reveal-item{transform:translate3d(0,22px,0) scale(.97)}
+.card.visible .gallery img.reveal-item{transform:translate3d(0,0,0) scale(1)}
+.card .event.reveal-item{transform:translate3d(18px,0,0)}
+.card.visible .event.reveal-item{transform:translate3d(0,0,0)}
+.card .names-script{opacity:.12}
+@media(prefers-reduced-motion:reduce){
+  .hero-names,.names-script{clip-path:none;opacity:1;filter:none}
+  .hero-names.write-on,.names-script.write-on{animation:none}
+  .card.visible{animation:none}
+  .card .reveal-item,.card.visible .reveal-item{opacity:1;transform:none;filter:none;transition:none}
+}
 
 </style>
 </head>
@@ -149,7 +185,23 @@ function countdown(){
 function runInk(el){if(!el)return;el.classList.remove('write-on');el.classList.toggle('rtl-ink',document.documentElement.dir==='rtl');void el.offsetWidth;el.classList.add('write-on')}
 function startHeroInk(){runInk($('heroNames'))}
 function initReveal(){
- const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const n=e.target.querySelector('.names-script');if(n)runInk(n);io.unobserve(e.target)}}),{threshold:.12});
+ const revealSelector='.card-kicker,.card-title,.copy,.count-grid,.count-box,.action-link,.photo,.gallery,.gallery img,.timeline,.event,.venue-box,.dress-line,.rsvp,.faq,.faq details';
+ document.querySelectorAll('.card').forEach(card=>{
+   const items=[...card.querySelectorAll(revealSelector)];
+   items.forEach((item,index)=>{
+     item.classList.add('reveal-item');
+     item.style.setProperty('--reveal-delay',Math.min(index*105,945)+'ms');
+   });
+ });
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting){
+     const card=e.target;
+     card.classList.add('visible');
+     const n=card.querySelector('.names-script');
+     if(n)runInk(n);
+     io.unobserve(card);
+   }
+ }),{threshold:.10,rootMargin:'0px 0px -7% 0px'});
  document.querySelectorAll('.card').forEach(el=>io.observe(el));
 }
 function initHeroFade(){
