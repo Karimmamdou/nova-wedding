@@ -29,6 +29,17 @@
 <section class="panel"><h2>صور معرض العروسين والموسيقى</h2><div class="grid">
 <div class="field"><label>صورة المعرض 1</label><input id="gallery1" type="file" accept="image/*"></div><div class="field"><label>صورة المعرض 2</label><input id="gallery2" type="file" accept="image/*"></div><div class="field"><label>صورة المعرض 3</label><input id="gallery3" type="file" accept="image/*"></div><div class="field"><label>صورة المعرض 4</label><input id="gallery4" type="file" accept="image/*"></div><div class="field"><label>صورة المعرض 5</label><input id="gallery5" type="file" accept="image/*"></div><div class="field"><label>صورة المعرض 6</label><input id="gallery6" type="file" accept="image/*"></div><div class="field"><label>موسيقى MP3</label><input id="musicUpload" type="file" accept="audio/*"></div>
 </div></section>
+
+<section class="panel"><h2>الزخارف والـ PNG الشفافة</h2>
+<p class="hint">ارفع العناصر اللي تختارها بنفسك. الأفضل PNG بخلفية شفافة. كل خانة لها مكان محدد في الدعوة، وتقدر تغيّر الصورة في أي وقت.</p>
+<div class="grid">
+<div class="field"><label>زخرفة أعلى الـ Hero · الركن العلوي</label><input id="assetHero" type="file" accept="image/png,image/*"><small class="hint">تظهر بهدوء في أعلى صورة الخلفية.</small></div>
+<div class="field"><label>زخرفة بطاقة الآية</label><input id="assetVerse" type="file" accept="image/png,image/*"><small class="hint">عنصر صغير أعلى بطاقة الآية.</small></div>
+<div class="field"><label>زخرفة قسم القصة</label><input id="assetStory" type="file" accept="image/png,image/*"><small class="hint">ركن سفلي بجوار نهاية القصة.</small></div>
+<div class="field"><label>زخرفة إطار التفاصيل</label><input id="assetDetails" type="file" accept="image/png,image/*"><small class="hint">ركن علوي داخل مجموعة العد التنازلي والمعرض والموقع.</small></div>
+<div class="field"><label>رسمة الفوتر</label><input id="assetFooter" type="file" accept="image/png,image/*"><small class="hint">منتصف أسفل الدعوة.</small></div>
+<div class="field"><label>فاصل زخرفي بين العناوين</label><input id="assetDivider" type="file" accept="image/png,image/*"><small class="hint">عنصر أفقي صغير تحت عناوين الأقسام.</small></div>
+</div></section>
 <section class="panel"><h2>إظهار وإخفاء الأقسام</h2><div class="toggles">
 <label class="toggle">الآية القرآنية <input id="showVerse" type="checkbox" checked></label><label class="toggle">رسالة الدعوة <input id="showMessage" type="checkbox" checked></label><label class="toggle">قصة العروسين <input id="showStory" type="checkbox" checked></label><label class="toggle">العد التنازلي <input id="showCountdown" type="checkbox" checked></label><label class="toggle">معرض الصور <input id="showGallery" type="checkbox" checked></label><label class="toggle">الموعد والموقع <input id="showLocation" type="checkbox" checked></label>
 </div><p class="hint">كل قسم يمكن إظهاره أو إخفاؤه بشكل مستقل. الآية القرآنية ثابتة في القالب ولا تتغير من المحرر.</p></section>
@@ -38,7 +49,7 @@ const $=id=>document.getElementById(id),STORE='nova_islamic08_settings_v1';const
 function collect(){const d={};ids.forEach(id=>{const el=$(id);d[id]=el.type==='checkbox'?el.checked:el.value});return d}
 function dbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('nova-islamic08-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('media');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function putMedia(k,f){if(!f)return;const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put(f,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-async function persist(){const d=collect();localStorage.setItem(STORE,JSON.stringify(d));for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i).files[0]);await putMedia('music',$('musicUpload').files[0]);return d}
+async function persist(){const d=collect();localStorage.setItem(STORE,JSON.stringify(d));for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i).files[0]);await putMedia('music',$('musicUpload').files[0]);for(const id of ['assetHero','assetVerse','assetStory','assetDetails','assetFooter','assetDivider'])await putMedia(id,$(id).files[0]);return d}
 $('save').onclick=async()=>{const b=$('save');b.disabled=true;$('status').textContent='جارٍ حفظ الإعدادات والوسائط…';try{await persist();$('status').textContent='تم الحفظ بنجاح على هذا المتصفح.'}catch(e){$('status').textContent='تعذر الحفظ: '+e.message}finally{b.disabled=false}};
 $('preview').onclick=()=>{const w=window.open('about:blank','_blank');if(!w){$('status').textContent='اسمح بالنوافذ المنبثقة للمعاينة.';return}w.document.write('<title>Preparing invitation</title><p style="font:18px sans-serif;padding:30px">Preparing your invitation…</p>');persist().then(()=>w.location.href='invitation-islamic.html').catch(e=>{w.close();$('status').textContent='تعذر الحفظ قبل المعاينة: '+e.message})};
 $('reset').onclick=()=>{localStorage.removeItem(STORE);location.reload()};

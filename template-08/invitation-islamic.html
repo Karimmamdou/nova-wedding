@@ -25,128 +25,94 @@ main{position:relative;z-index:1;opacity:0;transform:translateY(18px);transition
 @media(max-width:560px){.hero{min-height:92svh}.couple{font-size:clamp(50px,14vw,var(--names-size))}.verse-card{padding:38px 18px 27px}.unified-frame{border-radius:100px 100px 26px 26px;padding:38px 18px 30px}.unified-frame:before{border-radius:92px 92px 20px 20px}.countdown{gap:6px}.count-box{padding:10px 2px}.gallery{gap:7px}.date-grid{gap:5px}.date-item strong{font-size:18px}.map-btn{width:min(100%,320px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Approved Royal Heritage layout: full-width hero + balanced content panels */
-.hero{width:100%;min-height:92svh}
-.hero:before{content:"";position:absolute;z-index:2;pointer-events:none;left:-22px;top:-12px;width:min(34vw,390px);height:min(48vw,500px);background:url("assets/islamic/21_floral_corner_ornament.png") left top/contain no-repeat;opacity:.92;transform:rotate(90deg);transform-origin:top left}
-.content-layout{position:relative;z-index:2;max-width:1440px;margin:-1px auto 0;padding:0 22px 48px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px;align-items:stretch}
-.left-content,.right-content{position:relative;min-width:0}
-.left-content{padding:0 6px 24px}
-.left-content:before{content:"";position:absolute;inset:0 8px 22px;border:1px solid #d4bd8c;border-radius:145px 145px 24px 24px;pointer-events:none;opacity:.9}
-.left-content:after{content:"";position:absolute;left:-16px;bottom:-12px;width:min(38%,260px);aspect-ratio:1;background:url("assets/islamic/21_floral_corner_ornament.png") left bottom/contain no-repeat;pointer-events:none;opacity:.9;z-index:3}
-.verse-wrap{max-width:none;margin:0 auto 22px;padding:18px 16px 0;z-index:1}
-.verse-card{border-radius:125px 125px 22px 22px;padding:44px 24px 30px;background:linear-gradient(145deg,#fffaf1,#f3e9d9);box-shadow:0 8px 28px #4a321510}
-.verse-card:before{inset:8px;border-radius:117px 117px 16px 16px}
-#messageSection.section,#storySection.section{max-width:none;padding:20px 24px}
-#messageSection .message-card{border-radius:34px 34px 18px 18px}
-#storySection{padding-top:14px!important}
-#storySection .story-item{grid-template-columns:62px 1fr}
-.right-content{padding:10px 4px 26px}
-.unified-shell{max-width:none;margin:0;padding:0}
-.unified-frame{height:100%;min-height:100%;border-radius:150px 150px 30px 30px;padding:54px clamp(22px,4vw,52px) 42px;background:linear-gradient(145deg,#fffaf2f2,#f0e5d5f2);box-shadow:0 14px 38px #4b351710}
-.unified-frame:before{border-radius:142px 142px 24px 24px}
-.unified-frame:after{opacity:.22}
-.footer-art{content-visibility:auto}
-footer.section{position:relative;max-width:none;margin:0;padding:0 20px 36px}
-footer.section:after{content:"";display:block;position:absolute;right:0;bottom:0;width:min(36vw,330px);height:min(34vw,270px);background:url("assets/islamic/21_floral_corner_ornament.png") right bottom/contain no-repeat;pointer-events:none}
-@media(max-width:760px){
- .hero{min-height:92svh;padding:65px 18px 80px}
- .hero:before{left:-20px;top:0;width:42vw;height:54vw;opacity:.78}
- .content-layout{display:flex;flex-direction:column;gap:18px;padding:0 12px 30px}
- .left-content{padding:0 4px 18px}
- .left-content:before{inset:0 4px 12px;border-radius:100px 100px 20px 20px}
- .left-content:after{width:34%;left:-9px;bottom:-8px}
- .verse-wrap{padding:14px 10px 0;margin-bottom:14px}
- .verse-card{border-radius:90px 90px 18px 18px;padding:38px 17px 25px}
- .verse-card:before{border-radius:82px 82px 12px 12px}
- #messageSection.section,#storySection.section{padding:16px 17px}
- .right-content{padding:0 3px 16px}
- .unified-frame{min-height:0;border-radius:105px 105px 24px 24px;padding:43px 18px 30px}
- .unified-frame:before{border-radius:97px 97px 18px 18px}
- footer.section:after{width:42vw;height:38vw;opacity:.85}
-}
 
 
-/* Template 08 — Islamic pointed mihrab frames (frame-shape-only revision) */
+/* Template 08 — refined ornamental layout, uploadable transparent assets */
 :root{
-  --mihrab-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cpath d='M8 592V150 Q8 126 34 126 H112 Q137 126 153 104 L184 65 Q200 42 216 65 L247 104 Q263 126 288 126 H366 Q392 126 392 150 V592 Q392 598 384 598 H16 Q8 598 8 592Z' fill='none' stroke='%23C9A96A' stroke-width='2.2'/%3E%3Cpath d='M17 588V154 Q17 135 37 135 H113 Q142 135 160 111 L184 79 Q200 57 216 79 L240 111 Q258 135 287 135 H363 Q383 135 383 154 V588' fill='none' stroke='%23DCC99F' stroke-width='1.15'/%3E%3Cpath d='M184 67 L200 48 L216 67 M191 74 L200 64 L209 74' fill='none' stroke='%23B99555' stroke-width='1.5'/%3E%3C/svg%3E");
-  --mihrab-inset:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cpath d='M8 592V150 Q8 126 34 126 H112 Q137 126 153 104 L184 65 Q200 42 216 65 L247 104 Q263 126 288 126 H366 Q392 126 392 150 V592 Q392 598 384 598 H16 Q8 598 8 592Z' fill='none' stroke='%23D9C69E' stroke-width='1.3'/%3E%3C/svg%3E");
+ --asset-hero:none;--asset-verse:none;--asset-story:none;
+ --asset-details:none;--asset-footer:none;--asset-divider:none;
+}
+.hero{isolation:isolate}
+.hero:before{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ inset:0 auto auto 0;width:min(42vw,310px);height:min(48vw,350px);
+ background-image:var(--asset-hero);background-repeat:no-repeat;background-position:left top;background-size:contain;
+ opacity:.94;
+}
+.hero-inner{max-width:680px}
+.couple{
+ color:#f1d58d;
+ background:linear-gradient(115deg,#fff2c9 8%,#d7b15d 34%,#fff0bd 52%,#b78a39 76%,#f7e4a9 94%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 3px 10px #120d0677);
+}
+.amp{-webkit-text-fill-color:#f4dfaa}
+.verse-wrap:after{
+ content:"";position:absolute;pointer-events:none;z-index:2;
+ width:min(30%,190px);height:90px;right:4%;top:-20px;
+ background-image:var(--asset-verse);background-position:center;background-size:contain;background-repeat:no-repeat;
+ opacity:.92;
 }
 .verse-card{
-  border:0!important;
-  border-radius:0!important;
-  background:linear-gradient(145deg,#fffaf1,#f3e9d9)!important;
-  padding-top:76px!important;
+ border-radius:48% 48% 22px 22px / 44px 44px 22px 22px;
+ border:1px solid #c7a76b;
+ background:
+ radial-gradient(ellipse at 50% 0%,#fffdf7 0%,#fbf5e9 58%,#f1e6d3 100%);
+ box-shadow:0 18px 44px #4a32151c, inset 0 0 0 7px #fff9ed, inset 0 0 0 8px #dfcda8;
 }
-.verse-card:before{
-  inset:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:var(--mihrab-frame) center/100% 100% no-repeat;
-  z-index:0!important;
+.verse-card:before{inset:13px;border:1px solid #e1d0ad;border-radius:inherit}
+.bismillah{color:#98753b;text-shadow:0 1px #fff}
+.section-heading{position:relative}
+.section-heading:after{
+ content:"";display:block;width:116px;height:24px;margin:8px auto 0;
+ background-image:var(--asset-divider);background-repeat:no-repeat;background-position:center;background-size:contain;
+ opacity:.82;
 }
-.verse-card>*{position:relative;z-index:1}
-.left-content:before{
-  inset:0 0 12px!important;
-  border:0!important;
-  border-radius:0!important;
-  background:var(--mihrab-frame) center/100% 100% no-repeat;
-  opacity:1!important;
-  z-index:0;
+.message-card,.story-item,.unified-frame{
+ box-shadow:0 12px 32px #55401b0d;
 }
-.left-content>*{position:relative;z-index:1}
+#storySection{position:relative}
+#storySection:after{
+ content:"";position:absolute;pointer-events:none;left:0;bottom:2px;width:110px;height:130px;
+ background-image:var(--asset-story);background-position:left bottom;background-repeat:no-repeat;background-size:contain;opacity:.72;
+}
+.story-item{border-bottom:1px solid #d9c9a766}
+.story-icon{box-shadow:0 5px 15px #8c6b3517;background:linear-gradient(145deg,#fffdf7,#f4ead8)}
 .unified-frame{
-  border:0!important;
-  border-radius:0!important;
-  background:linear-gradient(145deg,#fffaf2f5,#f0e5d5f5)!important;
-  padding-top:76px!important;
+ border-radius:138px 138px 34px 34px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#fffdf8f5 0%,#fbf5e9f4 48%,#f0e5d3f2 100%);
+ border:1px solid #b99555;
+ box-shadow:0 20px 50px #4b35171a,inset 0 0 0 7px #fff9ed,inset 0 0 0 8px #dfcda8;
 }
-.unified-frame:before{
-  inset:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:var(--mihrab-frame) center/100% 100% no-repeat;
+.unified-frame:before{inset:13px;border:1px solid #d9c69e;border-radius:128px 128px 25px 25px}
+.unified-frame:after{opacity:.11}
+.unified-shell{position:relative}
+.unified-shell:after{
+ content:"";position:absolute;pointer-events:none;right:0;top:28px;width:116px;height:145px;
+ background-image:var(--asset-details);background-repeat:no-repeat;background-position:right top;background-size:contain;opacity:.78;z-index:3;
 }
-.unified-frame:after{
-  inset:0!important;
-  border-radius:0!important;
+.inner-section{position:relative}
+.count-box{border-radius:18px 18px 12px 12px;background:linear-gradient(145deg,#fffdf7,#f5ead6);box-shadow:0 7px 18px #76551c12}
+.gallery figure{border-radius:48% 48% 10px 10px / 26% 26% 10px 10px;background:linear-gradient(145deg,#fffdf7,#eee0c6);box-shadow:0 9px 22px #4933131c}
+.map-btn{background:linear-gradient(135deg,#1b5141,#10372d);transition:transform .25s,box-shadow .25s}
+.map-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #123c3240}
+.footer-art{display:block;width:min(100%,280px);max-height:130px;object-fit:contain;margin:25px auto 0;opacity:.9}
+footer.section{position:relative;isolation:isolate}
+footer.section:before{
+ content:"";display:block;width:min(44vw,220px);height:100px;margin:0 auto 12px;
+ background-image:var(--asset-footer);background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.86;
 }
-.message-card{
-  position:relative;
-  border:0!important;
-  border-radius:0!important;
-  background:linear-gradient(145deg,#fffaf1,#f5eddf)!important;
-  padding:34px 28px!important;
-}
-.message-card:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:var(--mihrab-inset) center/100% 100% no-repeat;
-}
-.message-card>*{position:relative;z-index:1}
 @media(max-width:760px){
-  .verse-card{padding-top:65px!important}
-  .unified-frame{padding-top:65px!important}
-  .left-content:before{inset:0 0 8px!important}
+ .hero:before{width:45vw;height:48vw}
+ .verse-wrap:after{width:34%;height:72px;right:1%;top:-12px}
+ .unified-frame{border-radius:108px 108px 26px 26px;padding:43px 18px 30px}
+ .unified-frame:before{border-radius:98px 98px 19px 19px}
+ .unified-shell:after{width:78px;height:100px;top:18px;opacity:.62}
+ #storySection:after{width:78px;height:92px;opacity:.52}
+ footer.section:before{height:78px}
 }
-
-
-/* Reference-inspired Islamic frame update; remove marked corner flourishes */
-:root{
- --mihrab-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 900'%3E%3Cpath d='M18 880V190 Q18 146 58 146 H142 Q183 146 205 108 L235 55 Q250 25 265 55 L295 108 Q317 146 358 146 H442 Q482 146 482 190 V880 Q482 890 470 890 H30 Q18 890 18 880Z' fill='none' stroke='%23B99555' stroke-width='3'/%3E%3Cpath d='M28 878V194 Q28 158 62 158 H143 Q190 158 215 115 L239 72 Q250 52 261 72 L285 115 Q310 158 357 158 H438 Q472 158 472 194 V878' fill='none' stroke='%23E0C98F' stroke-width='1.7'/%3E%3Cpath d='M222 72L250 39L278 72M232 85L250 64L268 85' fill='none' stroke='%23B99555' stroke-width='2'/%3E%3C/svg%3E");
- --mihrab-small:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3Cpath d='M12 588V150 Q12 112 50 112 H92 Q122 112 137 80 L150 52 L163 80 Q178 112 208 112 H250 Q288 112 288 150 V588 Q288 594 280 594 H20 Q12 594 12 588Z' fill='none' stroke='%23B99555' stroke-width='3'/%3E%3Cpath d='M22 586V154 Q22 124 52 124 H93 Q128 124 146 86 L150 77 L154 86 Q172 124 207 124 H248 Q278 124 278 154 V586' fill='none' stroke='%23E0C98F' stroke-width='1.6'/%3E%3Cpath d='M132 83L150 60L168 83M140 93L150 81L160 93' fill='none' stroke='%23B99555' stroke-width='1.8'/%3E%3C/svg%3E");
-}
-.left-content:after,footer.section:after{content:none!important;display:none!important;background:none!important}
-.left-content:before{inset:0 0 12px!important;border:0!important;border-radius:0!important;background:var(--mihrab-small) center/100% 100% no-repeat!important;opacity:1!important}
-.unified-frame{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf2f5,#f0e5d5f5)!important}
-.unified-frame:before{inset:0!important;border:0!important;border-radius:0!important;background:var(--mihrab-frame) center/100% 100% no-repeat!important}
-.unified-frame:after{border-radius:0!important}
-.verse-card{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf1,#f3e9d9)!important}
-.verse-card:before{inset:0!important;border:0!important;border-radius:0!important;background:var(--mihrab-small) center/100% 100% no-repeat!important}
-.message-card{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf1,#f5eddf)!important}
-.message-card:before{background:var(--mihrab-small) center/100% 100% no-repeat!important}
-@media(max-width:760px){.left-content:before{inset:0 0 8px!important}.unified-frame:before{background-size:100% 100%!important}}
+@media(prefers-reduced-motion:reduce){.map-btn{transition:none}}
 
 </style></head>
 <body>
@@ -174,7 +140,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');applySettings(d)}catch(e){console.warn(e)}
 function dbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('nova-islamic08-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('media');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function mediaGet(k){const db=await dbOpen();return new Promise((res,rej)=>{const q=db.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-(async()=>{try{const gal=[];for(let i=1;i<=6;i++){const f=await mediaGet('gallery'+i);if(f)gal.push(URL.createObjectURL(f))}if(gal.length)$('gallery').innerHTML=gal.slice(0,3).map(u=>`<figure><img src="${u}" alt="Couple gallery"></figure>`).join('');const music=await mediaGet('music');if(music){$('music').src=URL.createObjectURL(music);document.addEventListener('click',()=>{$('music').play().catch(()=>{})},{once:true})}}catch(e){console.warn('Saved media unavailable',e)}})();
+(async()=>{try{const gal=[];for(let i=1;i<=6;i++){const f=await mediaGet('gallery'+i);if(f)gal.push(URL.createObjectURL(f))}if(gal.length)$('gallery').innerHTML=gal.slice(0,3).map(u=>`<figure><img src="${u}" alt="Couple gallery"></figure>`).join('');for(const [key,cssVar] of [['assetHero','--asset-hero'],['assetVerse','--asset-verse'],['assetStory','--asset-story'],['assetDetails','--asset-details'],['assetFooter','--asset-footer'],['assetDivider','--asset-divider']]){const f=await mediaGet(key);if(f)document.documentElement.style.setProperty(cssVar,`url('${URL.createObjectURL(f)}')`)}const music=await mediaGet('music');if(music){$('music').src=URL.createObjectURL(music);document.addEventListener('click',()=>{$('music').play().catch(()=>{})},{once:true})}}catch(e){console.warn('Saved media unavailable',e)}})();
 const target=()=>{const d=JSON.parse(localStorage.getItem(STORE)||'{}');const t=d.weddingDate?new Date(d.weddingDate).getTime():new Date('2026-12-18T19:00:00').getTime();let n=Math.max(0,t-Date.now());$('days').textContent=Math.floor(n/86400000).toString().padStart(2,'0');$('hours').textContent=Math.floor(n%86400000/3600000).toString().padStart(2,'0');$('minutes').textContent=Math.floor(n%3600000/60000).toString().padStart(2,'0');$('seconds').textContent=Math.floor(n%60000/1000).toString().padStart(2,'0')};target();setInterval(target,1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
 const frames=Array.from({length:61},(_,i)=>`assets/intro/ezgif-frame-${String(i+1).padStart(3,'0')}.jpg`);let opening=false;
