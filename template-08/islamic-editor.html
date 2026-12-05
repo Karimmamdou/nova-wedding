@@ -33,8 +33,8 @@
 <section class="panel"><h2>الزخارف والـ PNG الشفافة</h2>
 <p class="hint">ارفع العناصر اللي تختارها بنفسك. الأفضل PNG بخلفية شفافة. كل خانة لها مكان محدد في الدعوة، وتقدر تغيّر الصورة في أي وقت.</p>
 <div class="grid">
-<div class="field"><label>زخرفة أعلى الـ Hero · الركن العلوي</label><input id="assetHero" type="file" accept="image/png,image/*"><button type="button" class="btn alt remove-asset" data-asset="assetHero">حذف الصورة المحفوظة</button><small class="hint" id="assetHeroStatus">لا توجد صورة محفوظة بعد</small><small class="hint">تظهر بهدوء في أعلى صورة الخلفية.</small></div>
-<div class="field"><label>زخرفة بطاقة الآية</label><input id="assetVerse" type="file" accept="image/png,image/*"><button type="button" class="btn alt remove-asset" data-asset="assetVerse">حذف الصورة المحفوظة</button><small class="hint" id="assetVerseStatus">لا توجد صورة محفوظة بعد</small><small class="hint">عنصر صغير أعلى بطاقة الآية.</small></div>
+
+
 <div class="field"><label>زخرفة قسم القصة</label><input id="assetStory" type="file" accept="image/png,image/*"><button type="button" class="btn alt remove-asset" data-asset="assetStory">حذف الصورة المحفوظة</button><small class="hint" id="assetStoryStatus">لا توجد صورة محفوظة بعد</small><small class="hint">ركن سفلي بجوار نهاية القصة.</small></div>
 <div class="field"><label>زخرفة إطار التفاصيل</label><input id="assetDetails" type="file" accept="image/png,image/*"><button type="button" class="btn alt remove-asset" data-asset="assetDetails">حذف الصورة المحفوظة</button><small class="hint" id="assetDetailsStatus">لا توجد صورة محفوظة بعد</small><small class="hint">ركن علوي داخل مجموعة العد التنازلي والمعرض والموقع.</small></div>
 <div class="field"><label>رسمة الفوتر</label><input id="assetFooter" type="file" accept="image/png,image/*"><button type="button" class="btn alt remove-asset" data-asset="assetFooter">حذف الصورة المحفوظة</button><small class="hint" id="assetFooterStatus">لا توجد صورة محفوظة بعد</small><small class="hint">منتصف أسفل الدعوة.</small></div>
@@ -43,14 +43,14 @@
 <div class="asset-control">
  <div class="asset-control-title">زخرفة الـ Hero</div>
  <div class="grid">
-  <div class="field"><label>الحجم</label><input id="assetHeroSize" type="range" min="40" max="320" step="5" value="250"><small class="hint"><output id="assetHeroSizeValue">250px</output></small></div>
+  
   <div class="field"><label>المكان</label><select id="assetHeroPosition"><option value="top-left" selected>أعلى اليسار</option><option value="top-right" >أعلى اليمين</option><option value="bottom-left" >أسفل اليسار</option><option value="bottom-right" >أسفل اليمين</option><option value="top-center" >أعلى المنتصف</option><option value="bottom-center" >أسفل المنتصف</option><option value="center" >المنتصف</option></select></div>
  </div>
 </div>
 <div class="asset-control">
  <div class="asset-control-title">زخرفة الآية</div>
  <div class="grid">
-  <div class="field"><label>الحجم</label><input id="assetVerseSize" type="range" min="40" max="320" step="5" value="190"><small class="hint"><output id="assetVerseSizeValue">190px</output></small></div>
+  
   <div class="field"><label>المكان</label><select id="assetVersePosition"><option value="top-left" >أعلى اليسار</option><option value="top-right" >أعلى اليمين</option><option value="bottom-left" >أسفل اليسار</option><option value="bottom-right" >أسفل اليمين</option><option value="top-center" selected>أعلى المنتصف</option><option value="bottom-center" >أسفل المنتصف</option><option value="center" >المنتصف</option></select></div>
  </div>
 </div>
@@ -107,12 +107,12 @@ async function mediaGetEditor(k){const db=await dbOpen();return new Promise((res
 async function deleteMedia(k){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').delete(k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function putMedia(k,f){if(!f)return;const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put(f,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 
-for(const key of ["assetHero","assetVerse","assetStory","assetDetails","assetFooter","assetDivider"]){ $(key).addEventListener('change',()=>{$(key+'Status').textContent=$(key).files[0]?'صورة جديدة جاهزة للحفظ':'الصورة المحفوظة لن تتغير'});document.querySelector('[data-asset="'+key+'"]').addEventListener('click',async()=>{await deleteMedia(key);$(key+'Status').textContent='تم حذف الصورة المحفوظة';$(key).value='';$('status').textContent='تم حذف الصورة المحفوظة. اضغط حفظ الإعدادات.'}) }
-async function persist(){const d=collect();localStorage.setItem(STORE,JSON.stringify(d));for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i).files[0]);await putMedia('music',$('musicUpload').files[0]);for(const id of ['assetHero','assetVerse','assetStory','assetDetails','assetFooter','assetDivider'])await putMedia(id,$(id).files[0]);return d}
+for(const key of ["assetStory","assetDetails","assetFooter","assetDivider"]){ $(key).addEventListener('change',()=>{$(key+'Status').textContent=$(key).files[0]?'صورة جديدة جاهزة للحفظ':'الصورة المحفوظة لن تتغير'});document.querySelector('[data-asset="'+key+'"]').addEventListener('click',async()=>{await deleteMedia(key);$(key+'Status').textContent='تم حذف الصورة المحفوظة';$(key).value='';$('status').textContent='تم حذف الصورة المحفوظة. اضغط حفظ الإعدادات.'}) }
+async function persist(){const d=collect();localStorage.setItem(STORE,JSON.stringify(d));for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i).files[0]);await putMedia('music',$('musicUpload').files[0]);for(const id of ['assetStory','assetDetails','assetFooter','assetDivider'])await putMedia(id,$(id).files[0]);return d}
 $('save').onclick=async()=>{const b=$('save');b.disabled=true;$('status').textContent='جارٍ حفظ الإعدادات والوسائط…';try{await persist();$('status').textContent='تم الحفظ بنجاح على هذا المتصفح.'}catch(e){$('status').textContent='تعذر الحفظ: '+e.message}finally{b.disabled=false}};
 $('preview').onclick=()=>{const w=window.open('about:blank','_blank');if(!w){$('status').textContent='اسمح بالنوافذ المنبثقة للمعاينة.';return}w.document.write('<title>Preparing invitation</title><p style="font:18px sans-serif;padding:30px">Preparing your invitation…</p>');persist().then(()=>w.location.href='invitation-islamic.html').catch(e=>{w.close();$('status').textContent='تعذر الحفظ قبل المعاينة: '+e.message})};
 $('reset').onclick=()=>{localStorage.removeItem(STORE);location.reload()};
 try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');Object.entries(d).forEach(([k,v])=>{if($(k)){if($(k).type==='checkbox')$(k).checked=!!v;else if(v!==undefined)$(k).value=v}});for(const key of ['assetHeroSize','assetVerseSize','assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize'])$(key+'Value').textContent=$(key).value+'px'}catch(e){}
-(async()=>{for(const key of ["assetHero","assetVerse","assetStory","assetDetails","assetFooter","assetDivider"]){const f=await mediaGetEditor(key);$(key+'Status').textContent=f?'محفوظ حاليًا: '+f.name:'لا توجد صورة محفوظة'}})();
+(async()=>{for(const key of ["assetStory","assetDetails","assetFooter","assetDivider"]){const f=await mediaGetEditor(key);$(key+'Status').textContent=f?'محفوظ حاليًا: '+f.name:'لا توجد صورة محفوظة'}})();
 async function loadFonts(){try{const r=await fetch('../assets/fonts/fonts-manifest.json');if(!r.ok)return;const list=await r.json();const st=document.createElement('style');st.textContent=list.map(f=>`@font-face{font-family:'${f.alias}';src:url('../assets/fonts/${f.file}');font-display:swap}`).join('');document.head.appendChild(st);for(const id of ['namesFont','headingFont','bodyFont'])list.forEach(f=>{if((id==='namesFont'&&f.latin)||(id!=='namesFont'&&(f.latin||f.arabic))){const o=document.createElement('option');o.value=f.alias;o.textContent=f.family+' · '+f.category;$(id).appendChild(o)}})}catch(e){console.warn(e)}}loadFonts();
 </script></body></html>
