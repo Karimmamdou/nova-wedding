@@ -159,6 +159,66 @@ footer.section:before{position:relative;width:var(--asset-footer-size,220px);hei
  footer.section:before{width:min(var(--asset-footer-size,220px),70vw)!important;height:min(var(--asset-footer-size,220px) * .55,38vw)!important}
  .section-heading:after{width:min(var(--asset-divider-size,150px),65vw)!important;height:calc(min(var(--asset-divider-size,150px),65vw) * .22)!important}
 }
+
+/* Royal ivory silk finish + supplied Islamic ornaments */
+body{
+ background-color:#f5efe3;
+ background-image:
+  radial-gradient(ellipse at 14% 18%,rgba(255,255,255,.62),transparent 34%),
+  radial-gradient(ellipse at 86% 72%,rgba(218,199,162,.17),transparent 38%),
+  linear-gradient(112deg,#f7f1e7 0%,#f1e8d9 24%,#fbf7ef 48%,#eee3d1 73%,#f7f0e5 100%);
+ background-attachment:fixed;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.19;
+ background:
+  radial-gradient(ellipse at 18% 8%,#fff 0%,transparent 42%),
+  radial-gradient(ellipse at 82% 88%,#d7c4a2 0%,transparent 46%),
+  repeating-linear-gradient(98deg,transparent 0 19px,rgba(255,255,255,.11) 20px,transparent 23px);
+ mix-blend-mode:soft-light;
+}
+.hero video{transform:scale(1.08);will-change:transform}
+.rose-divider{
+ position:relative;z-index:2;width:100%;display:flex;justify-content:center;align-items:center;
+ padding:8px 18px;margin:2px auto 10px;pointer-events:none;
+}
+.rose-divider img{
+ display:block;width:min(78vw,370px);max-height:94px;height:auto;object-fit:contain;
+ filter:drop-shadow(0 5px 8px rgba(100,75,35,.10));
+}
+#messageSection{position:relative}
+.message-card{position:relative;overflow:visible}
+.message-card:after{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ width:clamp(72px,22vw,116px);height:clamp(92px,28vw,142px);
+ left:-8px;bottom:-34px;background:url("assets/separators/06_incense_burner.png") center/contain no-repeat;
+ opacity:.9;filter:drop-shadow(0 5px 9px #6e51251a);
+}
+#storySection{position:relative}
+#storySection:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:clamp(82px,25vw,132px);height:clamp(82px,25vw,132px);
+ right:-3px;top:44px;background:url("assets/separators/04_crescent_moon_lantern.png") center/contain no-repeat;
+ opacity:.28;filter:drop-shadow(0 5px 10px #6e51251a);
+}
+#storySection .section-heading,#storySection .story{position:relative;z-index:1}
+.story-item{transition:transform .7s ease,opacity .7s ease}
+.story-item.scroll-hidden{opacity:0;transform:translateY(20px)}
+.story-item.scroll-shown{opacity:1;transform:translateY(0)}
+.rose-divider img{animation:roseBreathe 7s ease-in-out infinite}
+@keyframes roseBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hero-inner{will-change:transform}
+@media(max-width:560px){
+ .rose-divider{padding:5px 12px;margin:0 auto 7px}
+ .rose-divider img{width:min(82vw,330px);max-height:76px}
+ .message-card:after{left:-4px;bottom:-26px;width:78px;height:100px}
+ #storySection:before{right:-3px;top:52px;width:86px;height:86px;opacity:.24}
+}
+@media(prefers-reduced-motion:reduce){
+ .rose-divider img{animation:none}
+ .story-item{transition:none}
+}
+
 </style></head>
 <body>
 <div id="intro"><div class="intro-stage"><img id="introFrame" src="assets/intro/ezgif-frame-001.jpg" alt="Islamic doors"><div class="intro-vignette"></div><button class="intro-cta" id="openDoor">TAP HERE TO OPEN</button><div class="intro-hint">A ROYAL BEGINNING</div></div></div>
@@ -167,7 +227,9 @@ footer.section:before{position:relative;width:var(--asset-footer-size,220px);hei
 <div class="content-layout"><div class="left-content">
 <section class="verse-wrap reveal" id="verseSection"><div class="verse-card"><p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="verse" id="quranVerse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p><div class="verse-ref">سُورَةُ الرُّومِ · الآيَةُ ٢١</div></div></section>
 <section class="section reveal" id="messageSection"><div class="section-heading"><small>WITH OUR FAMILIES</small><h2 id="messageTitle">دعوة لحضور حفل زفافنا</h2><div class="thin-divider"></div></div><div class="message-card"><p id="messageText">نتشرف بدعوتكم لحضور حفل زفافنا، ونسعد بمشاركتكم أجمل لحظات العمر.</p></div></section>
+<div class="rose-divider reveal" aria-hidden="true"><img src="assets/separators/rose-divider.png" alt=""></div>
 <section class="section reveal" id="storySection"><div class="section-heading"><small>THE JOURNEY TO FOREVER</small><h2 id="storyTitle">قصتنا</h2><div class="thin-divider"></div></div><div class="story" id="storyList"><div class="story-item"><div class="story-icon">✧</div><div><h3>بداية الحكاية</h3><p>THE BEGINNING</p></div></div><div class="story-item"><div class="story-icon">♡</div><div><h3>خطوبة</h3><p>THE ENGAGEMENT</p></div></div><div class="story-item"><div class="story-icon">❀</div><div><h3>يوم الزفاف</h3><p>THE WEDDING DAY</p></div></div></div></section>
+<div class="rose-divider reveal" aria-hidden="true"><img src="assets/separators/rose-divider.png" alt=""></div>
 </div><div class="right-content">
 <div class="unified-shell reveal" id="detailsSection"><div class="unified-frame">
 <section class="inner-section" id="countdownSection"><h2 class="inner-title">العد التنازلي</h2><p class="inner-sub">COUNTDOWN</p><div class="countdown"><div class="count-box"><b id="days">00</b><span>Days</span></div><div class="count-box"><b id="hours">00</b><span>Hours</span></div><div class="count-box"><b id="minutes">00</b><span>Minutes</span></div><div class="count-box"><b id="seconds">00</b><span>Seconds</span></div></div></section>
@@ -241,7 +303,11 @@ function dbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('nova-is
 async function mediaGet(k){const db=await dbOpen();return new Promise((res,rej)=>{const q=db.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 (async()=>{try{const gal=[];for(let i=1;i<=6;i++){const f=await mediaGet('gallery'+i);if(f)gal.push(URL.createObjectURL(f))}if(gal.length)$('gallery').innerHTML=gal.slice(0,3).map(u=>`<figure><img src="${u}" alt="Couple gallery"></figure>`).join('');for(const [key,cssVar] of [['assetHero','--asset-hero'],['assetVerse','--asset-verse'],['assetStory','--asset-story'],['assetDetails','--asset-details'],['assetFooter','--asset-footer'],['assetDivider','--asset-divider']]){const f=await mediaGet(key);if(f){document.documentElement.style.setProperty(cssVar,`url('${URL.createObjectURL(f)}')`);document.documentElement.classList.add(key+'-loaded')}else{document.documentElement.style.setProperty(cssVar,'none');document.documentElement.classList.remove(key+'-loaded')}}const music=await mediaGet('music');if(music){$('music').src=URL.createObjectURL(music);document.addEventListener('click',()=>{$('music').play().catch(()=>{})},{once:true})}}catch(e){console.warn('Saved media unavailable',e)}})();
 const target=()=>{const d=JSON.parse(localStorage.getItem(STORE)||'{}');const t=d.weddingDate?new Date(d.weddingDate).getTime():new Date('2026-12-18T19:00:00').getTime();let n=Math.max(0,t-Date.now());$('days').textContent=Math.floor(n/86400000).toString().padStart(2,'0');$('hours').textContent=Math.floor(n%86400000/3600000).toString().padStart(2,'0');$('minutes').textContent=Math.floor(n%3600000/60000).toString().padStart(2,'0');$('seconds').textContent=Math.floor(n%60000/1000).toString().padStart(2,'0')};target();setInterval(target,1000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible','scroll-shown');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.story-item,.message-card,.inner-section').forEach((x,i)=>{if(x.classList.contains('story-item')){x.classList.add('scroll-hidden');x.style.transitionDelay=(i%3)*110+'ms'}io.observe(x)});
+let parallaxTick=false;
+function updateParallax(){if(parallaxTick)return;parallaxTick=true;requestAnimationFrame(()=>{const y=window.scrollY||0;const hero=$('hero');const video=$('heroVideo');if(hero&&video&&y<hero.offsetHeight+120){video.style.transform='translate3d(0,'+(y*.16)+'px,0) scale(1.08)'}const heroInner=document.querySelector('.hero-inner');if(heroInner&&y<hero.offsetHeight){heroInner.style.transform='translate3d(0,'+(y*.055)+'px,0)'}parallaxTick=false})}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.addEventListener('scroll',updateParallax,{passive:true});updateParallax()}
 const frames=Array.from({length:61},(_,i)=>`assets/intro/ezgif-frame-${String(i+1).padStart(3,'0')}.jpg`);let opening=false;
 $('openDoor').addEventListener('click',async()=>{if(opening)return;opening=true;const button=$('openDoor');button.textContent='PREPARING…';button.disabled=true;const frame=$('introFrame');try{const imgs=await Promise.all(frames.map(src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Intro frame failed: '+src));im.src=src})));let i=0;button.textContent='OPENING…';const timer=setInterval(()=>{i++;if(i>=imgs.length){clearInterval(timer);$('intro').classList.add('intro-open');$('invitation').classList.add('ready');setTimeout(()=>$('intro').remove(),950);return}frame.src=imgs[i].src},75)}catch(err){console.warn('Intro sequence could not be loaded',err);button.disabled=false;button.textContent='TAP HERE TO OPEN';opening=false;alert('تعذر تحميل صور الانترو. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.')}});
 </script></body></html>
