@@ -23,11 +23,11 @@ img{max-width:100%;display:block}
 .intro-date{font:clamp(11px,3vw,15px) "Cormorant Garamond",serif;color:#89816e;margin-top:12px;letter-spacing:.04em}
 @media(max-width:560px){.intro-copy{left:17%;right:17%;top:28%;height:41%;}.intro-names{font-size:clamp(30px,8vw,48px)}}
 
-.hero .top-corner-flowers{position:absolute;inset:0 0 auto;height:310px;z-index:1;pointer-events:none;overflow:hidden}
-.hero .corner-flower{position:absolute;top:-28px;width:clamp(245px,53vw,390px);height:auto;opacity:.48;filter:saturate(.82);display:block}
-.hero .corner-left{left:-13%;transform:rotate(38deg);transform-origin:top left}
-.hero .corner-right{right:-13%;transform:scaleX(-1) rotate(38deg);transform-origin:top right}
-@media(max-width:560px){.hero .top-corner-flowers{height:280px}.hero .corner-flower{top:-18px;width:clamp(245px,58vw,340px);opacity:.5}.hero .corner-left{left:-17%;transform:rotate(38deg);transform-origin:top left}.hero .corner-right{right:-17%;transform:scaleX(-1) rotate(38deg);transform-origin:top right}}
+.hero .top-corner-flowers{position:absolute;inset:0 0 auto;height:360px;z-index:1;pointer-events:none;overflow:hidden}
+.hero .corner-flower{position:absolute;top:-58px;width:clamp(205px,48vw,330px);height:auto;opacity:.72;filter:saturate(.88);display:block;object-fit:contain}
+.hero .corner-left{left:-82px;transform:rotate(48deg);transform-origin:top left}
+.hero .corner-right{right:-82px;transform:scaleX(-1) rotate(48deg);transform-origin:top right}
+@media(max-width:560px){.hero .top-corner-flowers{height:330px}.hero .corner-flower{top:-48px;width:clamp(190px,51vw,270px);opacity:.7}.hero .corner-left{left:-74px;transform:rotate(48deg);transform-origin:top left}.hero .corner-right{right:-74px;transform:scaleX(-1) rotate(48deg);transform-origin:top right}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:var(--paper);isolation:isolate}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0;display:none}.hero:before{content:"";position:absolute;inset:0;background:url("assets/fulla/top-bouquet.png") center 3%/180px auto no-repeat,url("assets/fulla/side-floral.png") left bottom/150px auto no-repeat;opacity:.85;pointer-events:none;z-index:-1}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#faf8f300 0%,#faf8f300 65%,#faf8f3 100%);pointer-events:none}
@@ -161,7 +161,7 @@ main{width:100%;overflow:hidden}
  </div>
 </div>
 <section class="hero" id="hero">
- <div class="top-corner-flowers" aria-hidden="true"><img class="corner-flower corner-left" src="assets/fulla/side-floral.png" alt=""><img class="corner-flower corner-right" src="assets/fulla/side-floral.png" alt=""></div>
+ <div class="top-corner-flowers" aria-hidden="true"><img class="corner-flower corner-left" src="assets/fulla/top-bouquet.png" alt=""><img class="corner-flower corner-right" src="assets/fulla/top-bouquet.png" alt=""></div>
  <video class="hero-video" id="heroVideo" muted playsinline loop></video>
  <div class="hero-inner" id="heroInner">
   <div class="eyebrow">N O V A &nbsp; W E D D I N G</div>
