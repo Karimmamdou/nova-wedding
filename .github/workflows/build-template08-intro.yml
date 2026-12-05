@@ -1,0 +1,25 @@
+name: Build Template 08 intro video
+on:
+  push:
+    paths:
+      - "template-08/assets/intro/ezgif-frame-*.jpg"
+      - ".github/workflows/build-template08-intro.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  encode-intro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Encode original 61-frame door animation
+        run: |
+          ffmpeg -y -framerate 13.333333 -start_number 1 -i template-08/assets/intro/ezgif-frame-%03d.jpg -vf "scale='min(1080,iw)':-2:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -crf 25 -movflags +faststart -an template-08/assets/intro/intro-door.mp4
+          ls -lh template-08/assets/intro/intro-door.mp4
+      - name: Commit optimized MP4
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add template-08/assets/intro/intro-door.mp4
+          git commit -m "Add optimized MP4 version of Template 08 door intro" || exit 0
+          git push
