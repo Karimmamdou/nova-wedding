@@ -24,20 +24,63 @@ main{position:relative;z-index:1;opacity:0;transform:translateY(18px);transition
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:560px){.hero{min-height:92svh}.couple{font-size:clamp(50px,14vw,var(--names-size))}.verse-card{padding:38px 18px 27px}.unified-frame{border-radius:100px 100px 26px 26px;padding:38px 18px 30px}.unified-frame:before{border-radius:92px 92px 20px 20px}.countdown{gap:6px}.count-box{padding:10px 2px}.gallery{gap:7px}.date-grid{gap:5px}.date-item strong{font-size:18px}.map-btn{width:min(100%,320px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Approved Royal Heritage layout: full-width hero + balanced content panels */
+.hero{width:100%;min-height:92svh}
+.hero:before{content:"";position:absolute;z-index:2;pointer-events:none;left:-22px;top:-12px;width:min(34vw,390px);height:min(48vw,500px);background:url("assets/islamic/21_floral_corner_ornament.png") left top/contain no-repeat;opacity:.92;transform:rotate(90deg);transform-origin:top left}
+.content-layout{position:relative;z-index:2;max-width:1440px;margin:-1px auto 0;padding:0 22px 48px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px;align-items:stretch}
+.left-content,.right-content{position:relative;min-width:0}
+.left-content{padding:0 6px 24px}
+.left-content:before{content:"";position:absolute;inset:0 8px 22px;border:1px solid #d4bd8c;border-radius:145px 145px 24px 24px;pointer-events:none;opacity:.9}
+.left-content:after{content:"";position:absolute;left:-16px;bottom:-12px;width:min(38%,260px);aspect-ratio:1;background:url("assets/islamic/21_floral_corner_ornament.png") left bottom/contain no-repeat;pointer-events:none;opacity:.9;z-index:3}
+.verse-wrap{max-width:none;margin:0 auto 22px;padding:18px 16px 0;z-index:1}
+.verse-card{border-radius:125px 125px 22px 22px;padding:44px 24px 30px;background:linear-gradient(145deg,#fffaf1,#f3e9d9);box-shadow:0 8px 28px #4a321510}
+.verse-card:before{inset:8px;border-radius:117px 117px 16px 16px}
+#messageSection.section,#storySection.section{max-width:none;padding:20px 24px}
+#messageSection .message-card{border-radius:34px 34px 18px 18px}
+#storySection{padding-top:14px!important}
+#storySection .story-item{grid-template-columns:62px 1fr}
+.right-content{padding:10px 4px 26px}
+.unified-shell{max-width:none;margin:0;padding:0}
+.unified-frame{height:100%;min-height:100%;border-radius:150px 150px 30px 30px;padding:54px clamp(22px,4vw,52px) 42px;background:linear-gradient(145deg,#fffaf2f2,#f0e5d5f2);box-shadow:0 14px 38px #4b351710}
+.unified-frame:before{border-radius:142px 142px 24px 24px}
+.unified-frame:after{opacity:.22}
+.footer-art{content-visibility:auto}
+footer.section{max-width:none;margin:0;padding:0 20px 36px}
+footer.section:after{content:"";display:block;position:absolute;right:0;bottom:0;width:min(36vw,330px);height:min(34vw,270px);background:url("assets/islamic/21_floral_corner_ornament.png") right bottom/contain no-repeat;pointer-events:none}
+@media(max-width:760px){
+ .hero{min-height:92svh;padding:65px 18px 80px}
+ .hero:before{left:-20px;top:0;width:42vw;height:54vw;opacity:.78}
+ .content-layout{display:flex;flex-direction:column;gap:18px;padding:0 12px 30px}
+ .left-content{padding:0 4px 18px}
+ .left-content:before{inset:0 4px 12px;border-radius:100px 100px 20px 20px}
+ .left-content:after{width:34%;left:-9px;bottom:-8px}
+ .verse-wrap{padding:14px 10px 0;margin-bottom:14px}
+ .verse-card{border-radius:90px 90px 18px 18px;padding:38px 17px 25px}
+ .verse-card:before{border-radius:82px 82px 12px 12px}
+ #messageSection.section,#storySection.section{padding:16px 17px}
+ .right-content{padding:0 3px 16px}
+ .unified-frame{min-height:0;border-radius:105px 105px 24px 24px;padding:43px 18px 30px}
+ .unified-frame:before{border-radius:97px 97px 18px 18px}
+ footer.section:after{width:42vw;height:38vw;opacity:.85}
+}
+
 </style></head>
 <body>
 <div id="intro"><div class="intro-stage"><img id="introFrame" src="assets/intro/ezgif-frame-001.jpg" alt="Islamic doors"><div class="intro-vignette"></div><button class="intro-cta" id="openDoor">TAP HERE TO OPEN</button><div class="intro-hint">A ROYAL BEGINNING</div></div></div>
 <main id="invitation">
 <section class="hero" id="hero"><video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/islamic/10_islamic_garden_gazebo.png"><source src="assets/hero-garden.mp4" type="video/mp4"></video><div class="hero-inner reveal"><div class="hero-kicker">THE WEDDING CELEBRATION</div><h1 class="couple"><span id="groomName">Karim</span><span class="amp"> & </span><span id="brideName">Rody</span></h1><p class="hero-copy" id="heroMessage">Together with our families, we invite you to celebrate our wedding day.</p><div class="hero-date" id="heroDate">Friday · 18 December 2026 · 7:00 PM</div><div class="scroll-cue">SCROLL TO DISCOVER</div></div></section>
+<div class="content-layout"><div class="left-content">
 <section class="verse-wrap reveal" id="verseSection"><div class="verse-card"><p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="verse" id="quranVerse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p><div class="verse-ref">سُورَةُ الرُّومِ · الآيَةُ ٢١</div></div></section>
 <section class="section reveal" id="messageSection"><div class="section-heading"><small>WITH OUR FAMILIES</small><h2 id="messageTitle">دعوة لحضور حفل زفافنا</h2><div class="thin-divider"></div></div><div class="message-card"><p id="messageText">نتشرف بدعوتكم لحضور حفل زفافنا، ونسعد بمشاركتكم أجمل لحظات العمر.</p></div></section>
 <section class="section reveal" id="storySection"><div class="section-heading"><small>THE JOURNEY TO FOREVER</small><h2 id="storyTitle">قصتنا</h2><div class="thin-divider"></div></div><div class="story" id="storyList"><div class="story-item"><div class="story-icon">✧</div><div><h3>بداية الحكاية</h3><p>THE BEGINNING</p></div></div><div class="story-item"><div class="story-icon">♡</div><div><h3>خطوبة</h3><p>THE ENGAGEMENT</p></div></div><div class="story-item"><div class="story-icon">❀</div><div><h3>يوم الزفاف</h3><p>THE WEDDING DAY</p></div></div></div></section>
+</div><div class="right-content">
 <div class="unified-shell reveal" id="detailsSection"><div class="unified-frame">
 <section class="inner-section" id="countdownSection"><h2 class="inner-title">العد التنازلي</h2><p class="inner-sub">COUNTDOWN</p><div class="countdown"><div class="count-box"><b id="days">00</b><span>Days</span></div><div class="count-box"><b id="hours">00</b><span>Hours</span></div><div class="count-box"><b id="minutes">00</b><span>Minutes</span></div><div class="count-box"><b id="seconds">00</b><span>Seconds</span></div></div></section>
 <section class="inner-section" id="gallerySection"><h2 class="inner-title">معرض الصور</h2><p class="inner-sub">OUR GALLERY</p><div class="gallery" id="gallery"><figure><img src="assets/islamic/05_quran_on_wooden_rehal.png" alt="Gallery image"></figure><figure><img src="assets/islamic/01_grand_mosque.png" alt="Gallery image"></figure><figure><img src="assets/islamic/02_floral_mihrab_arch.png" alt="Gallery image"></figure></div></section>
 <section class="inner-section" id="dateLocationSection"><h2 class="inner-title">موعد ومكان الحفل</h2><p class="inner-sub">DATE & LOCATION</p><div class="date-grid"><div class="date-item"><div class="date-icon">▦</div><strong id="dateArabic">الجمعة 18 ديسمبر 2026</strong><span id="dateEnglish">Friday · 18 December 2026</span></div><div class="date-item"><div class="date-icon">◷</div><strong id="timeArabic">الساعة 7:00 مساءً</strong><span id="timeEnglish">7:00 PM</span></div></div><div class="venue"><h3 id="venueName">قاعة الحفل</h3><p id="venueAddress">Wedding Venue · City</p><a class="map-btn" id="mapLink" href="#" target="_blank" rel="noopener">⌖ &nbsp; فتح موقع الحفل · OPEN WEDDING LOCATION</a></div></section>
 <img class="footer-art" src="assets/islamic/01_grand_mosque.png" alt="Mosque illustration">
-</div></div>
+</div></div></div>
 <footer class="section" style="text-align:center;padding-top:0"><img src="assets/islamic/20_arabesque_swag_divider.png" style="width:150px" alt=""><p style="font:13px 'Cormorant Garamond';letter-spacing:.2em;color:#9a7b43">WITH LOVE · NOVA WEDDING</p></footer>
 </main>
 <audio id="music" loop></audio>
