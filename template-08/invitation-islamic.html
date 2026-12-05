@@ -131,6 +131,23 @@ footer.section:after{content:"";display:block;position:absolute;right:0;bottom:0
   .left-content:before{inset:0 0 8px!important}
 }
 
+
+/* Reference-inspired Islamic frame update; remove marked corner flourishes */
+:root{
+ --mihrab-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 900'%3E%3Cpath d='M18 880V190 Q18 146 58 146 H142 Q183 146 205 108 L235 55 Q250 25 265 55 L295 108 Q317 146 358 146 H442 Q482 146 482 190 V880 Q482 890 470 890 H30 Q18 890 18 880Z' fill='none' stroke='%23B99555' stroke-width='3'/%3E%3Cpath d='M28 878V194 Q28 158 62 158 H143 Q190 158 215 115 L239 72 Q250 52 261 72 L285 115 Q310 158 357 158 H438 Q472 158 472 194 V878' fill='none' stroke='%23E0C98F' stroke-width='1.7'/%3E%3Cpath d='M222 72L250 39L278 72M232 85L250 64L268 85' fill='none' stroke='%23B99555' stroke-width='2'/%3E%3C/svg%3E");
+ --mihrab-small:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3Cpath d='M12 588V150 Q12 112 50 112 H92 Q122 112 137 80 L150 52 L163 80 Q178 112 208 112 H250 Q288 112 288 150 V588 Q288 594 280 594 H20 Q12 594 12 588Z' fill='none' stroke='%23B99555' stroke-width='3'/%3E%3Cpath d='M22 586V154 Q22 124 52 124 H93 Q128 124 146 86 L150 77 L154 86 Q172 124 207 124 H248 Q278 124 278 154 V586' fill='none' stroke='%23E0C98F' stroke-width='1.6'/%3E%3Cpath d='M132 83L150 60L168 83M140 93L150 81L160 93' fill='none' stroke='%23B99555' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+.left-content:after,footer.section:after{content:none!important;display:none!important;background:none!important}
+.left-content:before{inset:0 0 12px!important;border:0!important;border-radius:0!important;background:var(--mihrab-small) center/100% 100% no-repeat!important;opacity:1!important}
+.unified-frame{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf2f5,#f0e5d5f5)!important}
+.unified-frame:before{inset:0!important;border:0!important;border-radius:0!important;background:var(--mihrab-frame) center/100% 100% no-repeat!important}
+.unified-frame:after{border-radius:0!important}
+.verse-card{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf1,#f3e9d9)!important}
+.verse-card:before{inset:0!important;border:0!important;border-radius:0!important;background:var(--mihrab-small) center/100% 100% no-repeat!important}
+.message-card{border:0!important;border-radius:0!important;background:linear-gradient(145deg,#fffaf1,#f5eddf)!important}
+.message-card:before{background:var(--mihrab-small) center/100% 100% no-repeat!important}
+@media(max-width:760px){.left-content:before{inset:0 0 8px!important}.unified-frame:before{background-size:100% 100%!important}}
+
 </style></head>
 <body>
 <div id="intro"><div class="intro-stage"><img id="introFrame" src="assets/intro/ezgif-frame-001.jpg" alt="Islamic doors"><div class="intro-vignette"></div><button class="intro-cta" id="openDoor">TAP HERE TO OPEN</button><div class="intro-hint">A ROYAL BEGINNING</div></div></div>
@@ -147,7 +164,7 @@ footer.section:after{content:"";display:block;position:absolute;right:0;bottom:0
 <section class="inner-section" id="dateLocationSection"><h2 class="inner-title">موعد ومكان الحفل</h2><p class="inner-sub">DATE & LOCATION</p><div class="date-grid"><div class="date-item"><div class="date-icon">▦</div><strong id="dateArabic">الجمعة 18 ديسمبر 2026</strong><span id="dateEnglish">Friday · 18 December 2026</span></div><div class="date-item"><div class="date-icon">◷</div><strong id="timeArabic">الساعة 7:00 مساءً</strong><span id="timeEnglish">7:00 PM</span></div></div><div class="venue"><h3 id="venueName">قاعة الحفل</h3><p id="venueAddress">Wedding Venue · City</p><a class="map-btn" id="mapLink" href="#" target="_blank" rel="noopener">⌖ &nbsp; فتح موقع الحفل · OPEN WEDDING LOCATION</a></div></section>
 <img class="footer-art" src="assets/islamic/01_grand_mosque.png" alt="Mosque illustration">
 </div></div></div></div>
-<footer class="section" style="text-align:center;padding-top:0"><img src="assets/islamic/20_arabesque_swag_divider.png" style="width:150px" alt=""><p style="font:13px 'Cormorant Garamond';letter-spacing:.2em;color:#9a7b43">WITH LOVE · NOVA WEDDING</p></footer>
+<footer class="section" style="text-align:center;padding-top:0"><p style="font:13px Cormorant Garamond;letter-spacing:.2em;color:#9a7b43">WITH LOVE · NOVA WEDDING</p></footer>
 </main>
 <audio id="music" loop></audio>
 <script>
