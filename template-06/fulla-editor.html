@@ -79,7 +79,29 @@ async function save(){const data={};ids.forEach(id=>{const e=document.getElement
 for(const id of ['heroVideo','musicFile','gallery1','gallery2','gallery3']){const f=document.getElementById(id).files[0];if(f)await putMedia(id,f)}
 document.getElementById('status').textContent='تم حفظ البيانات والوسائط على هذا المتصفح. افتح المعاينة من نفس المتصفح.'}
 function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(id=>{if(d[id]!==undefined){const e=document.getElementById(id);if(e.type==='checkbox')e.checked=d[id];else e.value=d[id]}});['namesSize','headingSize','bodySize'].forEach(id=>document.getElementById(id+'Label').textContent=document.getElementById(id).value)}
+const arabicFontOptions=["Amiri","Aref Ruqaa","El Messiri","Lateef","Marhey","Reem Kufi","Noto Naskh Arabic","Cairo"];
+async function populateSharedFontLibrary(){
+ const selects=[['namesFont','latin'],['headingFont','all'],['bodyFont','all']];
+ try{
+  const res=await fetch('../assets/fonts/fonts-manifest.json');if(!res.ok)throw new Error('manifest unavailable');
+  const fonts=await res.json();
+  selects.forEach(([id,mode])=>{
+   const el=document.getElementById(id);if(!el)return;
+   const previous=el.value;el.innerHTML='';
+   const local=document.createElement('optgroup');local.label='Nova Shared Library — '+fonts.length+' fonts';
+   fonts.forEach(f=>{const o=document.createElement('option');o.value=f.family;o.textContent=f.family+' · '+f.category;local.appendChild(o)});
+   el.appendChild(local);
+   const web=document.createElement('optgroup');web.label='Arabic & Web Fonts';
+   const opts=id==='namesFont'?['Great Vibes','Alex Brush','Allura','Parisienne','Pinyon Script','Aref Ruqaa','Amiri','Lateef']:arabicFontOptions.concat(['Cormorant Garamond','Playfair Display','Great Vibes']);
+   [...new Set(opts)].forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;web.appendChild(o)});
+   el.appendChild(web);
+   if([...el.options].some(o=>o.value===previous))el.value=previous;
+  });
+  const hint=document.createElement('p');hint.className='hint';hint.textContent='المكتبة المشتركة محمّلة من assets/fonts (200 خط لاتيني حسب manifest). الخطوط العربية متاحة في المجموعة المنفصلة أعلاه.';
+  document.querySelector('.font-settings')?.appendChild(hint);
+ }catch(e){console.warn('Shared font list could not load',e)}
+}
 ids.filter(x=>x.endsWith('Size')).forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Label').textContent=e.target.value));
 document.getElementById('save').onclick=save;document.getElementById('preview').onclick=async()=>{await save();window.open('invitation-fulla.html','_blank')};
-document.getElementById('reset').onclick=()=>{localStorage.removeItem(KEY);location.reload()};load();
+document.getElementById('reset').onclick=()=>{localStorage.removeItem(KEY);location.reload()};load();populateSharedFontLibrary();
 </script></body></html>
