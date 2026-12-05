@@ -441,31 +441,31 @@ function initHeroFade(){
 }
 function startMusic(){if(data.musicUrl){$('inviteMusic').play().then(()=>{$('soundBtn').textContent='♫'}).catch(()=>{});}}
 $('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused){a.play();$('soundBtn').textContent='♫'}else{a.pause();$('soundBtn').textContent='♪'}});
-// The packaged intro-doors.mp4 is 2.459 seconds (MP4 mvhd duration).
-// Give the attempt three media runtimes: one runtime for playback and two
-// runtimes for loading/buffering. Prefer the browser's measured duration.
-const INTRO_MEDIA_DURATION_SECONDS=2.459;
+const INTRO_STARTUP_TIMEOUT_MS=30000;
+const INTRO_STALL_TIMEOUT_MS=20000;
 const introVideo=$('introVideo'),openInvite=$('openInvite');
-let introState='idle',introRecoveryTimer=null,introAttempt=0,introLoadFailed=false;
-function introRecoveryDelay(){
-  const duration=Number.isFinite(introVideo.duration)&&introVideo.duration>0?introVideo.duration:INTRO_MEDIA_DURATION_SECONDS;
-  return Math.ceil(duration*3*1000);
+let introState='idle',introStartupTimer=null,introStallTimer=null,introAttempt=0,introLoadFailed=false;
+function clearIntroStartup(){
+  if(introStartupTimer!==null){clearTimeout(introStartupTimer);introStartupTimer=null;}
 }
-function clearIntroRecovery(){
-  if(introRecoveryTimer!==null){clearTimeout(introRecoveryTimer);introRecoveryTimer=null;}
+function clearIntroStall(){
+  if(introStallTimer!==null){clearTimeout(introStallTimer);introStallTimer=null;}
 }
-function armIntroRecovery(attempt){
-  if(introRecoveryTimer!==null)return;
-  introRecoveryTimer=setTimeout(()=>{
-    introRecoveryTimer=null;
-    if(attempt===introAttempt&&(introState==='starting'||introState==='playing'))finishIntro();
-  },introRecoveryDelay());
+function offerIntroRecovery(attempt){
+  if(attempt!==introAttempt||introState==='finishing')return;
+  clearIntroStartup();
+  clearIntroStall();
+  introAttempt++;
+  introState='recovery';
+  introVideo.pause();
+  openInvite.style.display='';
 }
 function finishIntro(){
   if(introState==='finishing')return;
   introState='finishing';
   introAttempt++;
-  clearIntroRecovery();
+  clearIntroStartup();
+  clearIntroStall();
   introVideo.removeEventListener('error',onIntroError);
   introVideo.removeEventListener('ended',onIntroEnded);
   introVideo.removeEventListener('stalled',onIntroStalled);
@@ -482,30 +482,34 @@ function onIntroError(){
   if(introState==='starting'||introState==='playing')finishIntro();
 }
 function onIntroEnded(){
-  if(introState==='starting'||introState==='playing')finishIntro();
+  if(introState==='playing')finishIntro();
 }
 function onIntroStalled(){
-  if(introState!=='starting'&&introState!=='playing')return;
+  if(introState!=='playing'||introStallTimer!==null)return;
   if(introVideo.error){finishIntro();return;}
-  armIntroRecovery(introAttempt);
+  const attempt=introAttempt;
+  introStallTimer=setTimeout(()=>offerIntroRecovery(attempt),INTRO_STALL_TIMEOUT_MS);
 }
 function onIntroPlaying(){
-  if(introState==='starting')introState='playing';
-  if(introState==='playing')openInvite.style.display='none';
+  if(introState==='starting'){
+    introState='playing';
+    clearIntroStartup();
+  }
+  if(introState==='playing'){
+    clearIntroStall();
+    openInvite.style.display='none';
+  }
 }
 function openIntro(){
+  if(introState==='recovery'){finishIntro();return;}
   if(introState!=='idle')return;
   introState='starting';
   const attempt=++introAttempt;
-  armIntroRecovery(attempt);
+  introStartupTimer=setTimeout(()=>offerIntroRecovery(attempt),INTRO_STARTUP_TIMEOUT_MS);
   if(introLoadFailed){finishIntro();return;}
   try{
     introVideo.currentTime=0;
-    Promise.resolve(introVideo.play()).then(()=>{
-      if(attempt!==introAttempt||introState==='finishing')return;
-      if(introState==='starting')introState='playing';
-      if(introState==='playing')openInvite.style.display='none';
-    }).catch(()=>{
+    Promise.resolve(introVideo.play()).catch(()=>{
       if(attempt===introAttempt)finishIntro();
     });
   }catch(e){
