@@ -444,7 +444,7 @@ $('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused
 const INTRO_STARTUP_TIMEOUT_MS=30000;
 const INTRO_STALL_TIMEOUT_MS=20000;
 const introVideo=$('introVideo'),openInvite=$('openInvite');
-let introState='idle',introStartupTimer=null,introStallTimer=null,introAttempt=0,introLoadFailed=false;
+let introState='idle',introStartupTimer=null,introStallTimer=null,introAttempt=0;
 function clearIntroStartup(){
   if(introStartupTimer!==null){clearTimeout(introStartupTimer);introStartupTimer=null;}
 }
@@ -478,7 +478,7 @@ function finishIntro(){
   startHeroInk();
 }
 function onIntroError(){
-  if(introState==='idle'){introLoadFailed=true;return;}
+  // Preload errors can be transient; only react to an error during an active attempt.
   if(introState==='starting'||introState==='playing')finishIntro();
 }
 function onIntroEnded(){
@@ -506,14 +506,13 @@ function openIntro(){
   introState='starting';
   const attempt=++introAttempt;
   introStartupTimer=setTimeout(()=>offerIntroRecovery(attempt),INTRO_STARTUP_TIMEOUT_MS);
-  if(introLoadFailed){finishIntro();return;}
   try{
     introVideo.currentTime=0;
     Promise.resolve(introVideo.play()).catch(()=>{
-      if(attempt===introAttempt)finishIntro();
+      if(attempt===introAttempt&&introState==='starting')offerIntroRecovery(attempt);
     });
   }catch(e){
-    if(attempt===introAttempt)finishIntro();
+    if(attempt===introAttempt&&introState==='starting')offerIntroRecovery(attempt);
   }
 }
 introVideo.addEventListener('error',onIntroError);
