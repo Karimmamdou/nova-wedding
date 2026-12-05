@@ -105,8 +105,24 @@ main{width:100%;overflow:hidden}
 .footer strong{display:block;font:46px var(--names-font);color:#65745a;margin:8px 0}
 .footer small{font:10px "Cormorant Garamond";letter-spacing:.2em}
 #music{display:none}
-.reveal{opacity:0;transform:none;transition:opacity 1.05s ease}
-.reveal.visible{opacity:1}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease,transform 1.25s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* Gentle life in the existing Fulla artwork — preserve the original illustrations */
+.scroll-art>img{transform-origin:50% 55%;animation:parchmentFloat 7s ease-in-out infinite}
+.ornament img{animation:ornamentDrift 8s ease-in-out infinite}
+.hero .ornament img{animation-duration:9s}
+.timeline-icon img{animation:iconSway 6s ease-in-out infinite}
+.timeline-item:nth-child(even) .timeline-icon img{animation-delay:-2.5s}
+.venue-illustration{animation:artFloat 8.5s ease-in-out infinite}
+.family-art{transform-origin:50% 80%;animation:familySway 9s ease-in-out infinite}
+.rsvp-flower{animation:ornamentDrift 7s ease-in-out infinite}
+@keyframes parchmentFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.25deg)}}
+@keyframes ornamentDrift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes iconSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes familySway{0%,100%{transform:rotate(0)}50%{transform:rotate(.45deg)}}
+.reveal.visible .section-kicker,.reveal.visible h2,.reveal.visible .script-heading,.reveal.visible .date-plaque,.reveal.visible .welcome-copy{animation:contentSettle .8s ease both}
+@keyframes contentSettle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .hero-inner{transition:opacity 1.4s ease}
 .intro.copy-ready .intro-names,.intro.copy-ready .intro-message,.intro.copy-ready .intro-kicker,.intro.copy-ready .intro-date{animation:softFade .95s ease both}
 .intro.copy-ready .intro-names{animation-delay:.18s}
@@ -116,7 +132,7 @@ main{width:100%;overflow:hidden}
 .petal-layer{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-8vh;width:10px;height:15px;border-radius:80% 10% 80% 10%;background:linear-gradient(145deg,#fffdf7,#e8ddca);box-shadow:0 1px 4px #86785a22;opacity:.72;animation:petalFall linear infinite}
 @keyframes petalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.72}50%{transform:translate3d(var(--drift),50vh,0) rotate(210deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(420deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.petal{display:none}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.scroll-art>img,.ornament img,.timeline-icon img,.venue-illustration,.family-art,.rsvp-flower{animation:none!important}.reveal{opacity:1;transform:none}}
 
 @media(max-width:560px){
  .hero-inner{padding:105px 20px 40px}.names{font-size:clamp(48px,var(--names-size),68px)}.hero:before{background-size:145px auto,115px auto}
@@ -233,7 +249,7 @@ async function showIntroCopy(){
 }
 function makePetals(){
  const layer=$('petalLayer');if(!layer)return;
- for(let i=0;i<16;i++){const p=document.createElement('i');p.className='petal';
+ for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal';
  p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(11+Math.random()*13)+'s';
  p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*100-50)+'px');
  p.style.transform='scale('+(0.65+Math.random()*.8)+')';layer.appendChild(p)}
