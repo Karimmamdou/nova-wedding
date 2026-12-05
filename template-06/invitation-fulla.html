@@ -8,6 +8,10 @@
 <style>
 :root{--paper:#faf8f3;--ivory:#fffdf9;--sage:#e9eadf;--sage2:#dce0d0;--olive:#64745a;--deep:#4f6048;--gold:#b8a27d;--ink:#4a4842;--muted:#8b887d;--names-font:"Great Vibes";--heading-font:"Cormorant Garamond";--body-font:"Amiri";--names-size:66px;--heading-size:36px;--body-size:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body-font),serif;overflow-x:hidden}
+/* Subtle cotton-paper grain: independent overlay, never baked into artwork */
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");background-size:180px 180px}
+.hero,main{position:relative;z-index:1}
+
 img{max-width:100%;display:block}
 .intro{position:fixed;inset:0;z-index:1000;background:#faf8f3;overflow:hidden;opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 1.1s ease}
 .intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
