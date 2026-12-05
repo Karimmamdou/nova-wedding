@@ -13,6 +13,16 @@ img{max-width:100%;display:block}
 .intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .intro.done{opacity:0;visibility:hidden;pointer-events:none}
 .intro .intro-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;opacity:.7}
+.intro-copy{position:absolute;left:18%;right:18%;top:27%;height:43%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#696653;z-index:3;opacity:0;visibility:hidden;padding:0 5px;direction:rtl}
+.intro.copy-ready .intro-copy{opacity:1;visibility:visible}
+.intro-kicker{font:clamp(12px,3.2vw,17px) var(--body-font),serif;color:#8d866f;margin-bottom:10px;min-height:1.5em}
+.intro-names{font:clamp(32px,8.5vw,54px) var(--names-font),cursive;color:#66745a;line-height:1.2;white-space:normal;max-width:100%}
+.intro-amp{font: .55em "Cormorant Garamond";color:#b8a27d;padding:0 7px}
+.intro-rule{font:25px "Cormorant Garamond";color:#a89a79;margin:9px 0}
+.intro-message{font:clamp(13px,3.5vw,19px) var(--body-font),serif;line-height:1.75;color:#716d5e;max-width:100%;min-height:2em;overflow-wrap:anywhere}
+.intro-date{font:clamp(11px,3vw,15px) "Cormorant Garamond",serif;color:#89816e;margin-top:12px;letter-spacing:.04em}
+@media(max-width:560px){.intro-copy{left:17%;right:17%;top:28%;height:41%;}.intro-names{font-size:clamp(30px,8vw,48px)}}
+
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:var(--paper);isolation:isolate}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0;display:none}.hero:before{content:"";position:absolute;inset:0;background:url("assets/fulla/top-bouquet.png") center 3%/180px auto no-repeat,url("assets/fulla/side-floral.png") left bottom/150px auto no-repeat;opacity:.85;pointer-events:none;z-index:-1}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#faf8f300 0%,#faf8f300 65%,#faf8f3 100%);pointer-events:none}
@@ -99,7 +109,16 @@ main{width:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
-<div class="intro" id="intro"><img id="introFrame" src="assets/fulla/intro/frame-001.jpg" alt=""></div>
+<div class="intro" id="intro">
+ <img id="introFrame" src="assets/fulla/intro/frame-001.jpg" alt="">
+ <div class="intro-copy" id="introCopy" aria-live="polite">
+  <div class="intro-kicker">بكل الحب ندعوكم</div>
+  <div class="intro-names"><span id="introGroom"></span><span class="intro-amp">&</span><span id="introBride"></span></div>
+  <div class="intro-rule">✧</div>
+  <div class="intro-message" id="introMessage"></div>
+  <div class="intro-date" id="introDate"></div>
+ </div>
+</div>
 <section class="hero" id="hero">
  <video class="hero-video" id="heroVideo" muted playsinline loop></video>
  <div class="hero-inner" id="heroInner">
@@ -167,10 +186,10 @@ function getDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB
 async function getMedia(k){try{const d=await getDB();return await new Promise((res,rej)=>{const q=d.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
 function applyData(d){if(!d)return;
  const groom=d.groom||'Adam',bride=d.bride||'Lily',date=d.dateDisplay||'Saturday, 5 June 2027',time=d.time||'5 PM',venue=d.venue||'Villa Mare',address=d.address||'Riyadh, Saudi Arabia';
- $('groom').textContent=groom;$('bride').textContent=bride;$('footerNames').textContent=groom+' & '+bride;
+ $('groom').textContent=groom;$('bride').textContent=bride;$('footerNames').textContent=groom+' & '+bride;$('introGroom').textContent=groom;$('introBride').textContent=bride;$('introDate').textContent=date+' · '+time;
  $('dateDisplay').textContent=date+' · '+time;$('welcomeDate').textContent=date;$('welcomeTime').textContent=time;$('welcomeVenue').textContent=venue;
  $('detailVenue').textContent=venue;$('detailAddress').textContent=address;$('detailDateTime').textContent=date+' · '+time;
- $('welcomeHero').textContent=d.welcome||'';$('welcomeText').textContent=d.welcome||'';$('scrollMessage').textContent=d.scrollMessage||'';
+ $('welcomeHero').textContent=d.welcome||'';$('welcomeText').textContent=d.welcome||'';$('scrollMessage').textContent=d.scrollMessage||'';$('introMessage').textContent=d.scrollMessage||d.welcome||'يسعدنا حضوركم ومشاركتنا فرحتنا.';
  $('mapLink').href=d.mapUrl||'#';
  document.documentElement.lang=d.contentLanguage||'ar';document.documentElement.dir=d.textDirection||'rtl';
  document.documentElement.style.setProperty('--names-font','"'+(d.namesFont||'Great Vibes')+'"');document.documentElement.style.setProperty('--heading-font','"'+(d.headingFont||'Cormorant Garamond')+'"');document.documentElement.style.setProperty('--body-font','"'+(d.bodyFont||'Amiri')+'"');
@@ -184,8 +203,17 @@ async function initMedia(){
  const imgs=[];for(let i=1;i<=3;i++){const f=await getMedia('gallery'+i);if(f)imgs.push(URL.createObjectURL(f))}
  if(imgs.length){$('gallery').innerHTML=imgs.map(u=>`<img src="${u}" alt="صورة من حكايتنا">`).join('')}
 }
+function typeIntroText(el,text,speed=52){return new Promise(resolve=>{el.textContent='';let i=0;const tick=()=>{if(i>=text.length){resolve();return}el.textContent+=text.charAt(i++);setTimeout(tick,speed)};tick()})}
+async function showIntroCopy(){
+ const intro=$('intro');intro.classList.add('copy-ready');
+ await typeIntroText($('introGroom'),$('groom').textContent,95);
+ await typeIntroText($('introBride'),$('bride').textContent,95);
+ await typeIntroText($('introMessage'),$('introMessage').textContent,42);
+ await new Promise(r=>setTimeout(r,1700));
+ intro.classList.add('done');$('hero').classList.add('ready');
+}
 function startIntro(){const img=$('introFrame'),total=78,interval=72;let i=1;const preload=[];for(let n=1;n<=total;n++){const p=new Image();p.src=`assets/fulla/intro/frame-${String(n).padStart(3,'0')}.jpg`;preload.push(p)}
- const begin=()=>{const timer=setInterval(()=>{i++;if(i>total){clearInterval(timer);$('intro').classList.add('done');$('hero').classList.add('ready');return}img.src=`assets/fulla/intro/frame-${String(i).padStart(3,'0')}.jpg`},interval)};
+ const begin=()=>{const timer=setInterval(()=>{i++;if(i>total){clearInterval(timer);showIntroCopy();return}img.src=`assets/fulla/intro/frame-${String(i).padStart(3,'0')}.jpg`},interval)};
  if(preload[0].complete)begin();else preload[0].onload=begin;
 }
 function countdown(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');const target=new Date(d.dateISO||'2027-06-05T17:00').getTime();const diff=Math.max(0,target-Date.now());$('days').textContent=Math.floor(diff/86400000);$('hours').textContent=Math.floor(diff%86400000/3600000);$('minutes').textContent=Math.floor(diff%3600000/60000);$('seconds').textContent=Math.floor(diff%60000/1000)}
