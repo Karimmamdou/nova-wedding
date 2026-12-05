@@ -48,7 +48,12 @@ main{width:100%;overflow:hidden}
 .welcome-section{padding-top:64px;padding-bottom:70px}
 .scroll-art{width:min(100%,590px);margin:0 auto;position:relative}
 .scroll-art>img{width:100%;height:auto;object-fit:contain}
-.scroll-copy{position:absolute;left:17%;right:17%;top:7%;height:24%;display:flex;align-items:center;justify-content:center;text-align:center;color:#5f604f;font-size:clamp(14px,3.7vw,21px);line-height:1.65;padding:0 6px}
+.scroll-copy{display:none!important}
+.scroll-art{width:min(100%,540px);margin:0 auto 30px;position:relative;overflow:visible}
+.welcome-section .script-heading{position:relative;clear:both;margin:22px 0 18px}
+.welcome-copy{max-width:440px;min-height:0;margin:22px auto 28px!important;padding:28px 30px!important;line-height:1.85!important;font-size:clamp(16px,4vw,20px)!important;background-size:100% 100%;overflow-wrap:anywhere;word-break:normal}
+.welcome-section{padding-top:54px;padding-bottom:58px}
+
 .welcome-copy{max-width:500px;min-height:170px;margin:18px auto 22px!important;padding:42px 48px!important;display:flex;align-items:center;justify-content:center;background:url("assets/fulla/message-frame.png") center/100% 100% no-repeat}
 .date-plaque{width:min(100%,520px);margin:26px auto 0;padding:27px 18px;background:#fffdf9;border:1px solid #e7e0d3;border-radius:48% 48% 14px 14px/24px 24px 14px 14px;box-shadow:0 9px 26px #786e5510}
 .date-plaque .label{font:10px "Cormorant Garamond";letter-spacing:.24em;color:#a59b87}
@@ -97,8 +102,19 @@ main{width:100%;overflow:hidden}
 .footer strong{display:block;font:46px var(--names-font);color:#65745a;margin:8px 0}
 .footer small{font:10px "Cormorant Garamond";letter-spacing:.2em}
 #music{display:none}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
-.reveal.visible{opacity:1;transform:none}
+.reveal{opacity:0;transform:none;transition:opacity 1.05s ease}
+.reveal.visible{opacity:1}
+.hero-inner{transition:opacity 1.4s ease}
+.intro.copy-ready .intro-names,.intro.copy-ready .intro-message,.intro.copy-ready .intro-kicker,.intro.copy-ready .intro-date{animation:softFade .95s ease both}
+.intro.copy-ready .intro-names{animation-delay:.18s}
+.intro.copy-ready .intro-message{animation-delay:.55s}
+.intro.copy-ready .intro-date{animation-delay:.85s}
+@keyframes softFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.petal-layer{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-8vh;width:10px;height:15px;border-radius:80% 10% 80% 10%;background:linear-gradient(145deg,#fffdf7,#e8ddca);box-shadow:0 1px 4px #86785a22;opacity:.72;animation:petalFall linear infinite}
+@keyframes petalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.72}50%{transform:translate3d(var(--drift),50vh,0) rotate(210deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(420deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
 @media(max-width:560px){
  .hero-inner{padding:105px 20px 40px}.names{font-size:clamp(48px,var(--names-size),68px)}.hero:before{background-size:145px auto,115px auto}
  .section{padding:65px 20px}.scroll-copy{left:16%;right:16%;top:7%;height:24%;font-size:clamp(12px,3.4vw,17px)}
@@ -109,6 +125,7 @@ main{width:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 <div class="intro" id="intro">
  <img id="introFrame" src="assets/fulla/intro/frame-001.jpg" alt="">
  <div class="intro-copy" id="introCopy" aria-live="polite">
@@ -203,22 +220,33 @@ async function initMedia(){
  const imgs=[];for(let i=1;i<=3;i++){const f=await getMedia('gallery'+i);if(f)imgs.push(URL.createObjectURL(f))}
  if(imgs.length){$('gallery').innerHTML=imgs.map(u=>`<img src="${u}" alt="صورة من حكايتنا">`).join('')}
 }
-function typeIntroText(el,text,speed=52){return new Promise(resolve=>{el.textContent='';let i=0;const tick=()=>{if(i>=text.length){resolve();return}el.textContent+=text.charAt(i++);setTimeout(tick,speed)};tick()})}
 async function showIntroCopy(){
- const intro=$('intro');intro.classList.add('copy-ready');
- await typeIntroText($('introGroom'),$('groom').textContent,95);
- await typeIntroText($('introBride'),$('bride').textContent,95);
- await typeIntroText($('introMessage'),$('introMessage').textContent,42);
- await new Promise(r=>setTimeout(r,1700));
+ const intro=$('intro');
+ $('introGroom').textContent=$('groom').textContent;
+ $('introBride').textContent=$('bride').textContent;
+ intro.classList.add('copy-ready');
+ await new Promise(r=>setTimeout(r,3600));
  intro.classList.add('done');$('hero').classList.add('ready');
+}
+function makePetals(){
+ const layer=$('petalLayer');if(!layer)return;
+ for(let i=0;i<16;i++){const p=document.createElement('i');p.className='petal';
+ p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(11+Math.random()*13)+'s';
+ p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*100-50)+'px');
+ p.style.transform='scale('+(0.65+Math.random()*.8)+')';layer.appendChild(p)}
 }
 function startIntro(){const img=$('introFrame'),total=78,interval=72;let i=1;const preload=[];for(let n=1;n<=total;n++){const p=new Image();p.src=`assets/fulla/intro/frame-${String(n).padStart(3,'0')}.jpg`;preload.push(p)}
  const begin=()=>{const timer=setInterval(()=>{i++;if(i>total){clearInterval(timer);showIntroCopy();return}img.src=`assets/fulla/intro/frame-${String(i).padStart(3,'0')}.jpg`},interval)};
  if(preload[0].complete)begin();else preload[0].onload=begin;
 }
+async function loadSharedFonts(){
+ try{const res=await fetch('../assets/fonts/fonts-manifest.json');if(!res.ok)return;const list=await res.json();const style=document.createElement('style');
+ style.id='nova-shared-fonts';style.textContent=list.map(f=>`@font-face{font-family:"${String(f.family).replace(/["\\]/g,'')}";src:url("../assets/fonts/${encodeURIComponent(f.file)}") format("${f.file.toLowerCase().endsWith('.otf')?'opentype':'truetype'}");font-display:swap}`).join('\\n');document.head.appendChild(style);
+ }catch(e){console.warn('Shared font library unavailable',e)}
+}
 function countdown(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');const target=new Date(d.dateISO||'2027-06-05T17:00').getTime();const diff=Math.max(0,target-Date.now());$('days').textContent=Math.floor(diff/86400000);$('hours').textContent=Math.floor(diff%86400000/3600000);$('minutes').textContent=Math.floor(diff%3600000/60000);$('seconds').textContent=Math.floor(diff%60000/1000)}
 $('rsvpBtn').onclick=()=>{$('rsvpStatus').textContent=$('rsvpName').value?'شكراً لك، تم تسجيل ردك في هذه المعاينة.':'من فضلك اكتب الاسم أولاً.'};
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('click',()=>{const m=$('music');if(m.src&&m.paused)m.play().catch(()=>{})},{once:true});
-(async()=>{const d=JSON.parse(localStorage.getItem(KEY)||'{}');applyData(d);await initMedia();countdown();setInterval(countdown,1000);startIntro()})();
+(async()=>{const d=JSON.parse(localStorage.getItem(KEY)||'{}');applyData(d);await loadSharedFonts();makePetals();await initMedia();countdown();setInterval(countdown,1000);startIntro()})();
 </script></body></html>
