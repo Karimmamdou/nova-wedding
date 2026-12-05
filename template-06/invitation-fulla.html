@@ -23,6 +23,11 @@ img{max-width:100%;display:block}
 .intro-date{font:clamp(11px,3vw,15px) "Cormorant Garamond",serif;color:#89816e;margin-top:12px;letter-spacing:.04em}
 @media(max-width:560px){.intro-copy{left:17%;right:17%;top:28%;height:41%;}.intro-names{font-size:clamp(30px,8vw,48px)}}
 
+.top-corner-flowers{position:absolute;top:0;left:0;right:0;height:205px;z-index:4;pointer-events:none;overflow:hidden}
+.corner-flower{position:absolute;top:0;width:clamp(105px,28vw,185px);height:auto;opacity:.34;filter:saturate(.78)}
+.corner-left{left:0;transform:rotate(0deg)}
+.corner-right{right:0;transform:scaleX(-1)}
+@media(max-width:560px){.top-corner-flowers{height:165px}.corner-flower{width:clamp(95px,29vw,140px);opacity:.31}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:var(--paper);isolation:isolate}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0;display:none}.hero:before{content:"";position:absolute;inset:0;background:url("assets/fulla/top-bouquet.png") center 3%/180px auto no-repeat,url("assets/fulla/side-floral.png") left bottom/150px auto no-repeat;opacity:.85;pointer-events:none;z-index:-1}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#faf8f300 0%,#faf8f300 65%,#faf8f3 100%);pointer-events:none}
@@ -145,6 +150,7 @@ main{width:100%;overflow:hidden}
 </style></head>
 <body>
 <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+<div class="top-corner-flowers" aria-hidden="true"><img class="corner-flower corner-left" src="assets/fulla/floral-top-sheet.png" alt=""><img class="corner-flower corner-right" src="assets/fulla/floral-top-sheet.png" alt=""></div>
 <div class="intro" id="intro">
  <img id="introFrame" src="assets/fulla/intro/frame-001.jpg" alt="">
  <div class="intro-copy" id="introCopy" aria-live="polite">
