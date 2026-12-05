@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 .hero .corner-right{right:-31%;transform:scaleX(-1) rotate(18deg);transform-origin:top right}
 @media(max-width:560px){.hero .top-corner-flowers{height:340px}.hero .corner-flower{top:-30px;width:clamp(280px,76vw,430px);height:315px;opacity:.82}.hero .corner-left{left:-35%;transform:rotate(18deg);transform-origin:top left}.hero .corner-right{right:-35%;transform:scaleX(-1) rotate(18deg);transform-origin:top right}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:var(--paper);isolation:isolate}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0;display:none}.hero:before{content:"";position:absolute;inset:0;background:url("assets/fulla/top-bouquet.png") center 3%/180px auto no-repeat,url("assets/fulla/side-floral.png") left bottom/150px auto no-repeat;opacity:.85;pointer-events:none;z-index:-1}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:0;display:none}.hero:before{content:"";position:absolute;inset:0;background:url("assets/fulla/top-bouquet.png") center 2%/235px auto no-repeat,url("assets/fulla/side-floral.png") left bottom/150px auto no-repeat;opacity:.85;pointer-events:none;z-index:-1}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#faf8f300 0%,#faf8f300 65%,#faf8f3 100%);pointer-events:none}
 .hero-inner{width:min(100%,620px);padding:110px 25px 52px;position:relative;z-index:2;opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
 .hero.ready .hero-inner{opacity:1;transform:none}
@@ -150,7 +150,7 @@ main{width:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.scroll-art>img,.ornament img,.timeline-icon img,.venue-illustration,.family-art,.rsvp-flower{animation:none!important}.reveal{opacity:1;transform:none}}
 
 @media(max-width:560px){
- .hero-inner{padding:105px 20px 40px}.names{font-size:clamp(48px,var(--names-size),68px)}.hero:before{background-size:145px auto,115px auto}
+ .hero-inner{padding:105px 20px 40px}.names{font-size:clamp(48px,var(--names-size),68px)}.hero:before{background-size:205px auto,115px auto}
  .section{padding:65px 20px}.scroll-copy{left:16%;right:16%;top:7%;height:24%;font-size:clamp(12px,3.4vw,17px)}
  .date-plaque{padding:22px 12px}.countdown{gap:5px}.countdown-item{padding:14px 2px 11px}.countdown-item strong{font-size:27px}
  .timeline-item{grid-template-columns:62px 1fr;gap:13px}.timeline:before{right:30px}.timeline-icon{width:60px;height:60px}
@@ -174,7 +174,6 @@ main{width:100%;overflow:hidden}
  <div class="top-corner-flowers" aria-hidden="true"><img class="corner-flower corner-left" src="assets/fulla/floral-top-sheet.png" alt=""><img class="corner-flower corner-right" src="assets/fulla/floral-top-sheet.png" alt=""></div>
  <video class="hero-video" id="heroVideo" muted playsinline loop></video>
  <div class="hero-inner" id="heroInner">
-  <div class="eyebrow">N O V A &nbsp; W E D D I N G</div>
   <div class="ornament"><span>✧</span><img src="assets/fulla/floral-wreath.png" alt=""><span>✧</span></div>
   <h1 class="names"><span id="groom">Adam</span><span class="amp">&</span><span id="bride">Lily</span></h1>
   <div class="hero-sub" id="heroTitle">دعوة لحضور حفل زفافنا</div>
