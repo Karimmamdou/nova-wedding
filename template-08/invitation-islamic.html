@@ -133,14 +133,14 @@ footer.section:before{
 .verse-wrap:after{left:var(--asset-verse-left,50%);right:var(--asset-verse-right,auto);top:var(--asset-verse-top,-20px);bottom:var(--asset-verse-bottom,auto);width:var(--asset-verse-size,190px);height:var(--asset-verse-size,90px);transform:translate(var(--asset-verse-translate,-50%,0));}
 #storySection:after{left:var(--asset-story-left,0);right:var(--asset-story-right,auto);top:var(--asset-story-top,auto);bottom:var(--asset-story-bottom,2px);width:var(--asset-story-size,170px);height:var(--asset-story-size,170px);background-position:center;transform:translate(var(--asset-story-translate,0,0))}
 .unified-shell:after{left:var(--asset-details-left,auto);right:var(--asset-details-right,0);top:var(--asset-details-top,28px);bottom:var(--asset-details-bottom,auto);width:var(--asset-details-size,180px);height:var(--asset-details-size,180px);background-position:center;transform:translate(var(--asset-details-translate,0,0))}
-footer.section:before{position:relative;width:var(--asset-footer-size,220px);height:var(--asset-footer-size,100px);margin:0 auto 12px;background-position:center}
-.section-heading:after{width:var(--asset-divider-size,150px);height:calc(var(--asset-divider-size,150px) * .22);margin:8px auto 0;background-position:center}
+footer.section{min-height:calc(var(--asset-footer-size,220px) * .55 + 54px)}footer.section:before{position:absolute;left:var(--asset-footer-left,50%);right:var(--asset-footer-right,auto);top:var(--asset-footer-top,0);bottom:var(--asset-footer-bottom,auto);transform:translate(var(--asset-footer-translate,-50% 0));width:var(--asset-footer-size,220px);height:calc(var(--asset-footer-size,220px) * .55);margin:0;background-position:center}
+.section-heading:after{position:relative;left:0;top:0;transform:none;width:var(--asset-divider-size,150px);height:calc(var(--asset-divider-size,150px) * .22);margin:8px auto 0;background-position:center}
 @media(max-width:760px){
  .hero:before{width:min(var(--asset-hero-size,250px),48vw);height:min(var(--asset-hero-size,250px),48vw)}
  .verse-wrap:after{width:min(var(--asset-verse-size,190px),36vw);height:min(var(--asset-verse-size,90px),22vw)}
  #storySection:after{width:min(var(--asset-story-size,170px),34vw);height:min(var(--asset-story-size,170px),34vw)}
  .unified-shell:after{width:min(var(--asset-details-size,180px),34vw);height:min(var(--asset-details-size,180px),34vw)}
- footer.section:before{width:min(var(--asset-footer-size,220px),50vw);height:min(var(--asset-footer-size,100px),28vw)}
+ footer.section{min-height:calc(min(var(--asset-footer-size,220px),50vw) * .55 + 54px)}footer.section:before{width:min(var(--asset-footer-size,220px),50vw);height:min(var(--asset-footer-size,220px) * .55,28vw)}
  .section-heading:after{width:min(var(--asset-divider-size,150px),44vw)}
 }
 </style></head>
