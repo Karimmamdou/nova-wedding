@@ -87,32 +87,105 @@
 </div><p class="hint">كل قسم يمكن إظهاره أو إخفاؤه بشكل مستقل. الآية القرآنية ثابتة في القالب ولا تتغير من المحرر.</p></section>
 <div class="panel"><div class="actions"><button class="btn" id="save">حفظ الإعدادات</button><button class="btn alt" id="preview">معاينة الدعوة</button><button class="btn alt" id="reset">استعادة الافتراضي</button></div><div class="status" id="status" aria-live="polite"></div><p class="preview-note">الحفظ والوسائط محليان على نفس المتصفح والجهاز الذي تستخدمه للمعاينة.</p></div></main>
 <script>
-const $=id=>document.getElementById(id),STORE='nova_islamic08_settings_v1';const ids=['groom','bride','heroMessage','messageTitle','messageText','weddingDate','dateArabic','dateEnglish','timeArabic','timeEnglish','venue','address','mapUrl','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize','showVerse','showMessage','showStory','showCountdown','showGallery','showLocation'];
-function collect(){const d={};ids.forEach(id=>{const el=$(id);d[id]=el.type==='checkbox'?el.checked:el.value});for(const id of ['assetHeroSize','assetVerseSize','assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize','assetHeroPosition','assetVersePosition','assetStoryPosition','assetDetailsPosition','assetFooterPosition'])d[id]=$(id).value;d.assetDividerPosition='center';return d}
-$( 'assetHeroSize' ).addEventListener('input',()=>{const out=$('assetHeroSizeValue');if(out)out.textContent=$('assetHeroSize').value+'px'});
-$( 'assetHeroPosition' ).addEventListener('input',()=>{const out=$('assetHeroPositionValue');if(out)out.textContent=$('assetHeroPosition').value+'px'});
-$( 'assetVerseSize' ).addEventListener('input',()=>{const out=$('assetVerseSizeValue');if(out)out.textContent=$('assetVerseSize').value+'px'});
-$( 'assetVersePosition' ).addEventListener('input',()=>{const out=$('assetVersePositionValue');if(out)out.textContent=$('assetVersePosition').value+'px'});
-$( 'assetStorySize' ).addEventListener('input',()=>{const out=$('assetStorySizeValue');if(out)out.textContent=$('assetStorySize').value+'px'});
-$( 'assetStoryPosition' ).addEventListener('input',()=>{const out=$('assetStoryPositionValue');if(out)out.textContent=$('assetStoryPosition').value+'px'});
-$( 'assetDetailsSize' ).addEventListener('input',()=>{const out=$('assetDetailsSizeValue');if(out)out.textContent=$('assetDetailsSize').value+'px'});
-$( 'assetDetailsPosition' ).addEventListener('input',()=>{const out=$('assetDetailsPositionValue');if(out)out.textContent=$('assetDetailsPosition').value+'px'});
-$( 'assetFooterSize' ).addEventListener('input',()=>{const out=$('assetFooterSizeValue');if(out)out.textContent=$('assetFooterSize').value+'px'});
-$( 'assetFooterPosition' ).addEventListener('input',()=>{const out=$('assetFooterPositionValue');if(out)out.textContent=$('assetFooterPosition').value+'px'});
-$( 'assetDividerSize' ).addEventListener('input',()=>{const out=$('assetDividerSizeValue');if(out)out.textContent=$('assetDividerSize').value+'px'});
-$( 'assetDividerPosition' ).addEventListener('input',()=>{const out=$('assetDividerPositionValue');if(out)out.textContent=$('assetDividerPosition').value+'px'});
-
-function dbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('nova-islamic08-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('media');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function mediaGetEditor(k){const db=await dbOpen();return new Promise((res,rej)=>{const q=db.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function deleteMedia(k){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').delete(k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-async function putMedia(k,f){if(!f)return;const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put(f,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-
-for(const key of ["assetStory","assetDetails","assetFooter","assetDivider"]){ $(key).addEventListener('change',()=>{$(key+'Status').textContent=$(key).files[0]?'صورة جديدة جاهزة للحفظ':'الصورة المحفوظة لن تتغير'});document.querySelector('[data-asset="'+key+'"]').addEventListener('click',async()=>{await deleteMedia(key);$(key+'Status').textContent='تم حذف الصورة المحفوظة';$(key).value='';$('status').textContent='تم حذف الصورة المحفوظة. اضغط حفظ الإعدادات.'}) }
-async function persist(){const d=collect();localStorage.setItem(STORE,JSON.stringify(d));for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i).files[0]);await putMedia('music',$('musicUpload').files[0]);for(const id of ['assetStory','assetDetails','assetFooter','assetDivider'])await putMedia(id,$(id).files[0]);return d}
-$('save').onclick=async()=>{const b=$('save');b.disabled=true;$('status').textContent='جارٍ حفظ الإعدادات والوسائط…';try{await persist();$('status').textContent='تم الحفظ بنجاح على هذا المتصفح.'}catch(e){$('status').textContent='تعذر الحفظ: '+e.message}finally{b.disabled=false}};
-$('preview').onclick=()=>{const w=window.open('about:blank','_blank');if(!w){$('status').textContent='اسمح بالنوافذ المنبثقة للمعاينة.';return}w.document.write('<title>Preparing invitation</title><p style="font:18px sans-serif;padding:30px">Preparing your invitation…</p>');persist().then(()=>w.location.href='invitation-islamic.html').catch(e=>{w.close();$('status').textContent='تعذر الحفظ قبل المعاينة: '+e.message})};
-$('reset').onclick=()=>{localStorage.removeItem(STORE);location.reload()};
-try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');Object.entries(d).forEach(([k,v])=>{if($(k)){if($(k).type==='checkbox')$(k).checked=!!v;else if(v!==undefined)$(k).value=v}});for(const key of ['assetHeroSize','assetVerseSize','assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize'])$(key+'Value').textContent=$(key).value+'px'}catch(e){}
-(async()=>{for(const key of ["assetStory","assetDetails","assetFooter","assetDivider"]){const f=await mediaGetEditor(key);$(key+'Status').textContent=f?'محفوظ حاليًا: '+f.name:'لا توجد صورة محفوظة'}})();
-async function loadFonts(){try{const r=await fetch('../assets/fonts/fonts-manifest.json');if(!r.ok)return;const list=await r.json();const st=document.createElement('style');st.textContent=list.map(f=>`@font-face{font-family:'${f.alias}';src:url('../assets/fonts/${f.file}');font-display:swap}`).join('');document.head.appendChild(st);for(const id of ['namesFont','headingFont','bodyFont'])list.forEach(f=>{if((id==='namesFont'&&f.latin)||(id!=='namesFont'&&(f.latin||f.arabic))){const o=document.createElement('option');o.value=f.alias;o.textContent=f.family+' · '+f.category;$(id).appendChild(o)}})}catch(e){console.warn(e)}}loadFonts();
+const $=id=>document.getElementById(id);
+const STORE='nova_islamic08_settings_v1';
+const assetKeys=['assetStory','assetDetails','assetFooter','assetDivider'];
+const ids=['groom','bride','heroMessage','messageTitle','messageText','weddingDate','dateArabic','dateEnglish','timeArabic','timeEnglish','venue','address','mapUrl','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize','showVerse','showMessage','showStory','showCountdown','showGallery','showLocation','assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize','assetStoryPosition','assetDetailsPosition','assetFooterPosition'];
+function collect(){
+ const d={};
+ ids.forEach(id=>{const el=$(id);if(el)d[id]=el.type==='checkbox'?el.checked:el.value});
+ d.assetDividerPosition='center';
+ return d;
+}
+function dbOpen(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('nova-islamic08-media',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('media'))req.result.createObjectStore('media')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function putMedia(key,file){
+ if(!file)return;
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('media','readwrite');tx.objectStore('media').put(file,key);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+}
+async function getMedia(key){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction('media').objectStore('media').get(key);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function deleteMedia(key){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('media','readwrite');tx.objectStore('media').delete(key);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+}
+async function persist(){
+ const data=collect();
+ localStorage.setItem(STORE,JSON.stringify(data));
+ for(let i=1;i<=6;i++)await putMedia('gallery'+i,$('gallery'+i)?.files?.[0]);
+ await putMedia('music',$('musicUpload')?.files?.[0]);
+ for(const key of assetKeys)await putMedia(key,$(key)?.files?.[0]);
+ return data;
+}
+for(const id of ['assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize']){
+ $(id)?.addEventListener('input',()=>{const out=$(id+'Value');if(out)out.textContent=$(id).value+'px'});
+}
+for(const key of assetKeys){
+ $(key)?.addEventListener('change',()=>{$(key+'Status').textContent=$(key).files[0]?'صورة جديدة جاهزة للحفظ':'الصورة المحفوظة لن تتغير'});
+ document.querySelector('[data-asset="'+key+'"]')?.addEventListener('click',async()=>{
+  try{await deleteMedia(key);$(key+'Status').textContent='تم حذف الصورة المحفوظة';$(key).value='';$('status').textContent='تم حذف الصورة المحفوظة. اضغط حفظ الإعدادات.'}
+  catch(err){$('status').textContent='تعذر حذف الصورة: '+err.message}
+ });
+}
+$('save').addEventListener('click',async()=>{
+ const b=$('save');b.disabled=true;$('status').textContent='جارٍ حفظ الإعدادات والوسائط…';
+ try{await persist();$('status').textContent='تم الحفظ بنجاح على هذا المتصفح.'}
+ catch(err){$('status').textContent='تعذر الحفظ: '+err.message}
+ finally{b.disabled=false}
+});
+$('preview').addEventListener('click',async()=>{
+ $('status').textContent='جارٍ تجهيز المعاينة…';
+ try{await persist();location.href='invitation-islamic.html?preview='+Date.now()}
+ catch(err){$('status').textContent='تعذر تجهيز المعاينة: '+err.message}
+});
+$('reset').addEventListener('click',()=>{
+ if(confirm('استعادة الإعدادات الافتراضية؟')){localStorage.removeItem(STORE);location.reload()}
+});
+try{
+ const data=JSON.parse(localStorage.getItem(STORE)||'{}');
+ Object.entries(data).forEach(([id,value])=>{
+  const el=$(id);if(!el)return;
+  if(el.type==='checkbox')el.checked=!!value;else el.value=value;
+ });
+ for(const id of ['assetStorySize','assetDetailsSize','assetFooterSize','assetDividerSize']){
+  const out=$(id+'Value');if(out)out.textContent=$(id).value+'px';
+ }
+}catch(err){console.warn('Could not restore editor settings',err)}
+(async()=>{
+ for(const key of assetKeys){
+  const file=await getMedia(key);
+  $(key+'Status').textContent=file?'محفوظ حاليًا: '+file.name:'لا توجد صورة محفوظة';
+ }
+})().catch(console.warn);
+async function loadFonts(){
+ try{
+  const response=await fetch('../assets/fonts/fonts-manifest.json');if(!response.ok)return;
+  const list=await response.json();const style=document.createElement('style');
+  style.textContent=list.map(f=>"@font-face{font-family:'"+f.alias+"';src:url('../assets/fonts/"+f.file+"');font-display:swap}").join('');
+  document.head.appendChild(style);
+  for(const id of ['namesFont','headingFont','bodyFont'])list.forEach(f=>{
+   if((id==='namesFont'&&f.latin)||(id!=='namesFont'&&(f.latin||f.arabic))){
+    const option=document.createElement('option');option.value=f.alias;option.textContent=f.family+' · '+f.category;$(id).appendChild(option);
+   }
+  });
+ }catch(err){console.warn('Font library unavailable',err)}
+}
+loadFonts();
 </script></body></html>
