@@ -441,12 +441,83 @@ function initHeroFade(){
 }
 function startMusic(){if(data.musicUrl){$('inviteMusic').play().then(()=>{$('soundBtn').textContent='♫'}).catch(()=>{});}}
 $('soundBtn').addEventListener('click',()=>{const a=$('inviteMusic');if(a.paused){a.play();$('soundBtn').textContent='♫'}else{a.pause();$('soundBtn').textContent='♪'}});
-function finishIntro(){ $('intro').classList.add('hidden');startMusic();startHeroInk(); }
-$('openInvite').addEventListener('click',async()=>{
- const v=$('introVideo');$('openInvite').style.display='none';
- v.onended=finishIntro;v.onerror=finishIntro;
- try{v.currentTime=0;await v.play();}catch(e){finishIntro();}
-});
+// The packaged intro-doors.mp4 is 2.459 seconds (MP4 mvhd duration).
+// Give the attempt three media runtimes: one runtime for playback and two
+// runtimes for loading/buffering. Prefer the browser's measured duration.
+const INTRO_MEDIA_DURATION_SECONDS=2.459;
+const introVideo=$('introVideo'),openInvite=$('openInvite');
+let introState='idle',introRecoveryTimer=null,introAttempt=0,introLoadFailed=false;
+function introRecoveryDelay(){
+  const duration=Number.isFinite(introVideo.duration)&&introVideo.duration>0?introVideo.duration:INTRO_MEDIA_DURATION_SECONDS;
+  return Math.ceil(duration*3*1000);
+}
+function clearIntroRecovery(){
+  if(introRecoveryTimer!==null){clearTimeout(introRecoveryTimer);introRecoveryTimer=null;}
+}
+function armIntroRecovery(attempt){
+  if(introRecoveryTimer!==null)return;
+  introRecoveryTimer=setTimeout(()=>{
+    introRecoveryTimer=null;
+    if(attempt===introAttempt&&(introState==='starting'||introState==='playing'))finishIntro();
+  },introRecoveryDelay());
+}
+function finishIntro(){
+  if(introState==='finishing')return;
+  introState='finishing';
+  introAttempt++;
+  clearIntroRecovery();
+  introVideo.removeEventListener('error',onIntroError);
+  introVideo.removeEventListener('ended',onIntroEnded);
+  introVideo.removeEventListener('stalled',onIntroStalled);
+  introVideo.removeEventListener('waiting',onIntroStalled);
+  introVideo.removeEventListener('playing',onIntroPlaying);
+  openInvite.removeEventListener('click',openIntro);
+  introVideo.pause();
+  $('intro').classList.add('hidden');
+  startMusic();
+  startHeroInk();
+}
+function onIntroError(){
+  if(introState==='idle'){introLoadFailed=true;return;}
+  if(introState==='starting'||introState==='playing')finishIntro();
+}
+function onIntroEnded(){
+  if(introState==='starting'||introState==='playing')finishIntro();
+}
+function onIntroStalled(){
+  if(introState!=='starting'&&introState!=='playing')return;
+  if(introVideo.error){finishIntro();return;}
+  armIntroRecovery(introAttempt);
+}
+function onIntroPlaying(){
+  if(introState==='starting')introState='playing';
+  if(introState==='playing')openInvite.style.display='none';
+}
+function openIntro(){
+  if(introState!=='idle')return;
+  introState='starting';
+  const attempt=++introAttempt;
+  armIntroRecovery(attempt);
+  if(introLoadFailed){finishIntro();return;}
+  try{
+    introVideo.currentTime=0;
+    Promise.resolve(introVideo.play()).then(()=>{
+      if(attempt!==introAttempt||introState==='finishing')return;
+      if(introState==='starting')introState='playing';
+      if(introState==='playing')openInvite.style.display='none';
+    }).catch(()=>{
+      if(attempt===introAttempt)finishIntro();
+    });
+  }catch(e){
+    if(attempt===introAttempt)finishIntro();
+  }
+}
+introVideo.addEventListener('error',onIntroError);
+introVideo.addEventListener('ended',onIntroEnded);
+introVideo.addEventListener('stalled',onIntroStalled);
+introVideo.addEventListener('waiting',onIntroStalled);
+introVideo.addEventListener('playing',onIntroPlaying);
+openInvite.addEventListener('click',openIntro);
 $('heroVideo').addEventListener('error',()=>{$('heroVideo').style.display='none';$('hero').style.background='linear-gradient(135deg,#4a303b,#241b1b)'});
 $('heroVideo').play().catch(()=>{});
 $('calendarLink').addEventListener('click',e=>{e.preventDefault();const start=(data.dateISO||'2026-12-28T17:00').replace(/[-:]/g,'').replace('T','T')+'00';const end='';const title=encodeURIComponent(`${data.bride||'Bride'} & ${data.groom||'Groom'} Wedding`);const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${start}`;window.open(url,'_blank')});
