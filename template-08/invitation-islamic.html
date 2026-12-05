@@ -114,6 +114,35 @@ footer.section:before{
 }
 @media(prefers-reduced-motion:reduce){.map-btn{transition:none}}
 
+
+/* Asset placement and scale are controlled from the editor */
+
+:root{--asset-hero-size:250px;--asset-hero-left:auto;--asset-hero-right:auto;--asset-hero-top:auto;--asset-hero-bottom:auto;--asset-hero-translate:0 0}
+
+:root{--asset-verse-size:190px;--asset-verse-left:auto;--asset-verse-right:auto;--asset-verse-top:auto;--asset-verse-bottom:auto;--asset-verse-translate:0 0}
+
+:root{--asset-story-size:170px;--asset-story-left:auto;--asset-story-right:auto;--asset-story-top:auto;--asset-story-bottom:auto;--asset-story-translate:0 0}
+
+:root{--asset-details-size:180px;--asset-details-left:auto;--asset-details-right:auto;--asset-details-top:auto;--asset-details-bottom:auto;--asset-details-translate:0 0}
+
+:root{--asset-footer-size:220px;--asset-footer-left:auto;--asset-footer-right:auto;--asset-footer-top:auto;--asset-footer-bottom:auto;--asset-footer-translate:0 0}
+
+:root{--asset-divider-size:150px;--asset-divider-left:auto;--asset-divider-right:auto;--asset-divider-top:auto;--asset-divider-bottom:auto;--asset-divider-translate:0 0}
+
+.hero:before{left:var(--asset-hero-left,0);right:var(--asset-hero-right,auto);top:var(--asset-hero-top,0);bottom:var(--asset-hero-bottom,auto);width:var(--asset-hero-size,250px);height:var(--asset-hero-size,250px);transform:translate(var(--asset-hero-translate,0,0));background-position:center}
+.verse-wrap:after{left:var(--asset-verse-left,50%);right:var(--asset-verse-right,auto);top:var(--asset-verse-top,-20px);bottom:var(--asset-verse-bottom,auto);width:var(--asset-verse-size,190px);height:var(--asset-verse-size,90px);transform:translate(var(--asset-verse-translate,-50%,0));}
+#storySection:after{left:var(--asset-story-left,0);right:var(--asset-story-right,auto);top:var(--asset-story-top,auto);bottom:var(--asset-story-bottom,2px);width:var(--asset-story-size,170px);height:var(--asset-story-size,170px);background-position:center;transform:translate(var(--asset-story-translate,0,0))}
+.unified-shell:after{left:var(--asset-details-left,auto);right:var(--asset-details-right,0);top:var(--asset-details-top,28px);bottom:var(--asset-details-bottom,auto);width:var(--asset-details-size,180px);height:var(--asset-details-size,180px);background-position:center;transform:translate(var(--asset-details-translate,0,0))}
+footer.section:before{position:relative;width:var(--asset-footer-size,220px);height:var(--asset-footer-size,100px);margin:0 auto 12px;background-position:center}
+.section-heading:after{width:var(--asset-divider-size,150px);height:calc(var(--asset-divider-size,150px) * .22);margin:8px auto 0;background-position:center}
+@media(max-width:760px){
+ .hero:before{width:min(var(--asset-hero-size,250px),48vw);height:min(var(--asset-hero-size,250px),48vw)}
+ .verse-wrap:after{width:min(var(--asset-verse-size,190px),36vw);height:min(var(--asset-verse-size,90px),22vw)}
+ #storySection:after{width:min(var(--asset-story-size,170px),34vw);height:min(var(--asset-story-size,170px),34vw)}
+ .unified-shell:after{width:min(var(--asset-details-size,180px),34vw);height:min(var(--asset-details-size,180px),34vw)}
+ footer.section:before{width:min(var(--asset-footer-size,220px),50vw);height:min(var(--asset-footer-size,100px),28vw)}
+ .section-heading:after{width:min(var(--asset-divider-size,150px),44vw)}
+}
 </style></head>
 <body>
 <div id="intro"><div class="intro-stage"><img id="introFrame" src="assets/intro/ezgif-frame-001.jpg" alt="Islamic doors"><div class="intro-vignette"></div><button class="intro-cta" id="openDoor">TAP HERE TO OPEN</button><div class="intro-hint">A ROYAL BEGINNING</div></div></div>
@@ -137,7 +166,61 @@ footer.section:before{
 const STORE='nova_islamic08_settings_v1';const $=id=>document.getElementById(id);
 function applySettings(d={}){const set=(id,v)=>{if(v!==undefined&&$(id))$(id).textContent=v};set('groomName',d.groom||'Karim');set('brideName',d.bride||'Rody');set('heroMessage',d.heroMessage||'Together with our families, we invite you to celebrate our wedding day.');set('messageTitle',d.messageTitle||'دعوة لحضور حفل زفافنا');set('messageText',d.messageText||'نتشرف بدعوتكم لحضور حفل زفافنا، ونسعد بمشاركتكم أجمل لحظات العمر.');set('venueName',d.venue||'قاعة الحفل');set('venueAddress',d.address||'Wedding Venue · City');set('dateArabic',d.dateArabic||'الجمعة 18 ديسمبر 2026');set('dateEnglish',d.dateEnglish||'Friday · 18 December 2026');set('timeArabic',d.timeArabic||'الساعة 7:00 مساءً');set('timeEnglish',d.timeEnglish||'7:00 PM');set('heroDate',(d.dateEnglish||'Friday · 18 December 2026')+' · '+(d.timeEnglish||'7:00 PM'));$('mapLink').href=d.mapUrl||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((d.venue||'Wedding Venue')+' '+(d.address||'')));if(d.namesFont)document.documentElement.style.setProperty('--names',"'"+d.namesFont+"'");if(d.headingFont)document.documentElement.style.setProperty('--heading',"'"+d.headingFont+"'");if(d.bodyFont)document.documentElement.style.setProperty('--body',"'"+d.bodyFont+"'");if(d.namesSize)document.documentElement.style.setProperty('--names-size',d.namesSize+'px');if(d.headingSize)document.documentElement.style.setProperty('--heading-size',d.headingSize+'px');if(d.bodySize)document.documentElement.style.setProperty('--body-size',d.bodySize+'px');[['verseSection','showVerse'],['messageSection','showMessage'],['storySection','showStory'],['countdownSection','showCountdown'],['gallerySection','showGallery'],['dateLocationSection','showLocation']].forEach(([id,key])=>{const el=$(id);if(el&&d[key]===false)el.style.display='none'});if(d.storyItems){$('storyList').innerHTML=d.storyItems.map((x,i)=>`<div class="story-item"><div class="story-icon">${['✧','♡','❀'][i%3]}</div><div><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.subtitle)}</p></div></div>`).join('')}}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');applySettings(d)}catch(e){console.warn(e)}
+try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');applySettings(d);applyAssetLayout(d)}catch(e){console.warn(e)}
+function applyAssetLayout(d){
+ const root=document.documentElement;
+ const map={
+ 'top-left':['0%','auto','0%','auto','0 0'],
+ 'top-right':['auto','0%','0%','auto','0 0'],
+ 'bottom-left':['0%','auto','auto','0%','0 0'],
+ 'bottom-right':['auto','0%','auto','0%','0 0'],
+ 'top-center':['50%','auto','0%','auto','-50% 0'],
+ 'bottom-center':['50%','auto','auto','0%','-50% 0'],
+ 'center':['50%','auto','50%','auto','-50% -50%']
+ };
+ {
+ const size=Number(d.assetHeroSize)||250;
+ const pos=map[d.assetHeroPosition||'top-left']||map['top-left'];
+ root.style.setProperty('--asset-hero-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-hero-'+n,pos[i]));
+ 
+ }
+{
+ const size=Number(d.assetVerseSize)||190;
+ const pos=map[d.assetVersePosition||'top-center']||map['top-center'];
+ root.style.setProperty('--asset-verse-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-verse-'+n,pos[i]));
+ 
+ }
+{
+ const size=Number(d.assetStorySize)||170;
+ const pos=map[d.assetStoryPosition||'bottom-left']||map['bottom-left'];
+ root.style.setProperty('--asset-story-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-story-'+n,pos[i]));
+ 
+ }
+{
+ const size=Number(d.assetDetailsSize)||180;
+ const pos=map[d.assetDetailsPosition||'top-right']||map['top-right'];
+ root.style.setProperty('--asset-details-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-details-'+n,pos[i]));
+ 
+ }
+{
+ const size=Number(d.assetFooterSize)||220;
+ const pos=map[d.assetFooterPosition||'bottom-center']||map['bottom-center'];
+ root.style.setProperty('--asset-footer-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-footer-'+n,pos[i]));
+ 
+ }
+{
+ const size=Number(d.assetDividerSize)||150;
+ const pos=map[d.assetDividerPosition||'center']||map['center'];
+ root.style.setProperty('--asset-divider-size',size+'px');
+ ['left','right','top','bottom','translate'].forEach((n,i)=>root.style.setProperty('--asset-divider-'+n,pos[i]));
+ root.style.setProperty('--asset-divider-size',size+'px');
+ }
+}
 function dbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('nova-islamic08-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('media');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function mediaGet(k){const db=await dbOpen();return new Promise((res,rej)=>{const q=db.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 (async()=>{try{const gal=[];for(let i=1;i<=6;i++){const f=await mediaGet('gallery'+i);if(f)gal.push(URL.createObjectURL(f))}if(gal.length)$('gallery').innerHTML=gal.slice(0,3).map(u=>`<figure><img src="${u}" alt="Couple gallery"></figure>`).join('');for(const [key,cssVar] of [['assetHero','--asset-hero'],['assetVerse','--asset-verse'],['assetStory','--asset-story'],['assetDetails','--asset-details'],['assetFooter','--asset-footer'],['assetDivider','--asset-divider']]){const f=await mediaGet(key);if(f)document.documentElement.style.setProperty(cssVar,`url('${URL.createObjectURL(f)}')`)}const music=await mediaGet('music');if(music){$('music').src=URL.createObjectURL(music);document.addEventListener('click',()=>{$('music').play().catch(()=>{})},{once:true})}}catch(e){console.warn('Saved media unavailable',e)}})();
