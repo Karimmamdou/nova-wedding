@@ -12,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Encode original 61-frame door animation
         run: |
           ffmpeg -y -framerate 13.333333 -start_number 1 -i template-08/assets/intro/ezgif-frame-%03d.jpg -vf "scale='min(1080,iw)':-2:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -crf 25 -movflags +faststart -an template-08/assets/intro/intro-door.mp4
