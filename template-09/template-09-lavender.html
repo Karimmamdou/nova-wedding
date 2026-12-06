@@ -170,6 +170,31 @@
     .event-details__address{font-size:11px}
   }
 
+  /* Seamless section hand-offs: soft paper-tone fades between artwork panels. */
+  .event-details::after,
+  .photo-gallery::before,
+  .photo-gallery::after,
+  .rsvp-section::before{
+    content:"";position:absolute;left:0;right:0;height:clamp(72px,10vw,112px);
+    z-index:4;pointer-events:none;
+  }
+  .event-details::after{
+    bottom:-1px;
+    background:linear-gradient(180deg,rgba(248,238,231,0) 0%,rgba(248,238,231,.52) 48%,#f8eee7 100%);
+  }
+  .photo-gallery::before{
+    top:-1px;
+    background:linear-gradient(180deg,#f8eee7 0%,rgba(248,238,231,.58) 46%,rgba(248,238,231,0) 100%);
+  }
+  .photo-gallery::after{
+    bottom:-1px;
+    background:linear-gradient(180deg,rgba(251,239,230,0) 0%,rgba(251,239,230,.56) 50%,#FBEFE6 100%);
+  }
+  .rsvp-section::before{
+    top:-1px;
+    background:linear-gradient(180deg,#FBEFE6 0%,rgba(251,239,230,.58) 48%,rgba(251,239,230,0) 100%);
+  }
+
   /* Section 06 — RSVP */
   .rsvp-section{
     position:relative;width:100%;aspect-ratio:864/1536;min-height:850px;
