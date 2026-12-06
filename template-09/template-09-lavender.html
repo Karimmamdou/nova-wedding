@@ -56,53 +56,46 @@
   .name-rule:before,.name-rule:after{content:"";height:1px;background:#816c87;flex:1}
   .name-rule span{font-size:19px;color:#725978;line-height:1}
   .date{font:600 clamp(10px,2.7vw,14px)/1.5 Arial,sans-serif;letter-spacing:.19em;color:#766278;text-transform:uppercase}
-  .timeline{
-    position:relative;aspect-ratio:709/1536;width:100%;min-height:790px;
-    background-image:url("assets/lavender-timeline-bg.jpg?v=2");background-size:100% 100%;background-position:center top;
-    overflow:hidden;isolation:isolate;
+  .section-two{
+    position:relative;width:100%;aspect-ratio:864/1536;min-height:780px;
+    background:#f7ece4 url("assets/lavender-section-02-bg.jpg?v=1") center top/100% 100% no-repeat;
+    overflow:hidden;isolation:isolate;color:#59445e;
   }
-  .timeline::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:92px;
-    z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,var(--paper) 0%,rgba(238,226,216,.72) 34%,rgba(238,226,216,0) 100%);
+  .section-two__verse,.section-two__invite,.section-two__countdown{
+    position:absolute;left:9%;right:9%;text-align:center;
+    text-shadow:0 1px rgba(255,255,255,.5);
   }
-  .timeline > *{z-index:2}
-  .timeline__title{
-    position:absolute;top:4.5%;left:8%;right:8%;text-align:center;
-    font:italic clamp(34px,9vw,48px)/1.05 var(--script);color:#59445e;
-    text-shadow:0 1px rgba(255,255,255,.65);letter-spacing:.01em;
+  .section-two__verse{
+    top:22.5%;font:clamp(15px,4.1vw,19px)/1.85 var(--serif);
+    letter-spacing:.005em;color:#59465e;
   }
-  .timeline__eyebrow{
-    position:absolute;top:2.2%;left:8%;right:8%;text-align:center;
-    font:600 clamp(9px,2.6vw,12px)/1.4 Arial,sans-serif;
-    letter-spacing:.28em;color:#76677a;
+  .section-two__invite{
+    top:47.5%;font:clamp(15px,4.1vw,19px)/1.85 var(--serif);
+    color:#59465e;
   }
-  .timeline-events{
-    position:absolute;top:21%;left:57%;right:5%;height:58%;
-    display:flex;flex-direction:column;justify-content:space-between;
-    gap:10px;text-align:left;
+  .section-two__countdown{top:69%;left:5%;right:5%}
+  .countdown__title{
+    margin:0;font:italic clamp(39px,10vw,53px)/1.12 var(--script);
+    color:#59445e;font-weight:400;
   }
-  .timeline-event{
-    color:#59445e;min-height:0;
-    display:flex;flex-direction:column;justify-content:center;
-    padding:2px 0;text-shadow:0 1px rgba(255,255,255,.45);
+  .countdown__subtitle{
+    margin:10px 0 0;font:italic clamp(13px,3.7vw,17px)/1.5 var(--serif);
+    color:#76677a;
   }
-  .timeline-event__time{
-    display:block;font:500 clamp(10px,2.8vw,13px)/1.3 Arial,sans-serif;
-    letter-spacing:.22em;color:#76677a;margin-bottom:5px;
+  .countdown__clock{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;margin:48px auto 0;max-width:440px;
   }
-  .timeline-event__title{
-    display:block;font:italic clamp(25px,7vw,37px)/1.05 var(--script);
-    color:#59445e;overflow-wrap:anywhere;
-  }
-  .timeline-event__description{
-    font:clamp(10px,2.8vw,13px)/1.35 var(--serif);
-    color:#67536a;margin-top:4px;
-  }
-  .timeline-note{display:none}
+  .countdown__unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 4px}
+  .countdown__unit+.countdown__unit{border-left:1px solid rgba(111,91,116,.48)}
+  .countdown__number{font:italic clamp(28px,8vw,42px)/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#59445e}
+  .countdown__label{margin-top:8px;font:600 clamp(8px,2.3vw,10px)/1 Arial,sans-serif;letter-spacing:.24em;color:#76677a}
   @media(max-width:380px){
-    .timeline-events{left:55%;right:4%;top:20%;height:60%}
-    .timeline-event__title{font-size:clamp(22px,6.5vw,29px)}
+    .section-two{min-height:680px}
+    .section-two__verse,.section-two__invite{left:7%;right:7%;font-size:clamp(13px,3.8vw,15px)}
+    .countdown__clock{margin-top:34px}
+    .countdown__number{font-size:clamp(24px,7vw,30px)}
+    .countdown__label{letter-spacing:.14em}
   }
   .next-section{
     min-height:34vh;padding:54px 26px 70px;text-align:center;
@@ -145,15 +138,18 @@
     </div>
   </section>
 
-  <section class="timeline" id="timeline" aria-label="Wedding day timeline">
-    <div class="timeline__eyebrow" id="timelineEyebrow">THE TIMELINE</div>
-    <h2 class="timeline__title" id="timelineTitle">Our Wedding Day</h2>
-    <div class="timeline-events" id="timelineEvents" aria-live="polite">
-      <article class="timeline-event"><span class="timeline-event__time">6:00 PM</span><span class="timeline-event__title">Wedding Begins</span></article>
-      <article class="timeline-event"><span class="timeline-event__time">6:30 PM</span><span class="timeline-event__title">Guest Arrivals</span></article>
-      <article class="timeline-event"><span class="timeline-event__time">7:30 PM</span><span class="timeline-event__title">Ceremony</span></article>
-      <article class="timeline-event"><span class="timeline-event__time">8:00 PM</span><span class="timeline-event__title">Dinner</span></article>
-      <article class="timeline-event"><span class="timeline-event__time">8:30 PM</span><span class="timeline-event__title">First Dance</span></article>
+  <section class="section-two" id="sectionTwo" aria-label="Wedding invitation message and countdown">
+    <p class="section-two__verse" id="verseText">And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.</p>
+    <p class="section-two__invite" id="inviteText">With all love and affection, we are honored to invite you to the wedding celebration.</p>
+    <div class="section-two__countdown">
+      <h2 class="countdown__title" id="countdownTitle">Countdown</h2>
+      <p class="countdown__subtitle" id="countdownSubtitle">The countdown to our forever begins</p>
+      <div class="countdown__clock" aria-live="off">
+        <div class="countdown__unit"><span class="countdown__number" id="days">000</span><span class="countdown__label">DAYS</span></div>
+        <div class="countdown__unit"><span class="countdown__number" id="hours">00</span><span class="countdown__label">HOURS</span></div>
+        <div class="countdown__unit"><span class="countdown__number" id="minutes">00</span><span class="countdown__label">MINUTES</span></div>
+        <div class="countdown__unit"><span class="countdown__number" id="seconds">00</span><span class="countdown__label">SECS</span></div>
+      </div>
     </div>
   </section>
 
@@ -164,55 +160,49 @@
   </section>
 </main>
 <script>
-  const TIMELINE_KEY = "nova_template09_timeline_v1";
-  const defaultTimeline = {
-    eyebrow: "THE TIMELINE",
-    title: "Our Wedding Day",
-    events: [
-      { time: "6:00 PM", title: "Wedding Begins", description: "" },
-      { time: "6:30 PM", title: "Guest Arrivals", description: "" },
-      { time: "7:30 PM", title: "Ceremony", description: "" },
-      { time: "8:00 PM", title: "Dinner", description: "" },
-      { time: "8:30 PM", title: "First Dance", description: "" }
-    ]
+  const SECTION_TWO_KEY="nova_template09_section02_v1";
+  const defaultSectionTwo={
+    verse:"And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.",
+    invite:"With all love and affection, we are honored to invite you to the wedding celebration.",
+    countdownTitle:"Countdown",
+    countdownSubtitle:"The countdown to our forever begins",
+    date:"2027-11-22T18:00"
   };
-  function loadTimeline(){
-    try {
-      const saved = JSON.parse(localStorage.getItem(TIMELINE_KEY) || "null");
-      return saved && Array.isArray(saved.events) ? saved : defaultTimeline;
-    } catch(e) { return defaultTimeline; }
+  function readSectionTwo(){
+    try{return {...defaultSectionTwo,...JSON.parse(localStorage.getItem(SECTION_TWO_KEY)||"{}")};}
+    catch(e){return defaultSectionTwo;}
   }
-  function renderTimeline(){
-    const data = loadTimeline();
-    const eyebrow = document.getElementById("timelineEyebrow");
-    const title = document.getElementById("timelineTitle");
-    const list = document.getElementById("timelineEvents");
-    if (!eyebrow || !title || !list) return;
-    eyebrow.textContent = data.eyebrow || "";
-    title.textContent = data.title || "";
-    list.innerHTML = "";
-    data.events.forEach((event) => {
-      const card = document.createElement("article");
-      card.className = "timeline-event";
-      const time = document.createElement("span");
-      time.className = "timeline-event__time";
-      time.textContent = event.time || "";
-      const heading = document.createElement("span");
-      heading.className = "timeline-event__title";
-      heading.textContent = event.title || "";
-      card.append(time, heading);
-      if (event.description) {
-        const description = document.createElement("span");
-        description.className = "timeline-event__description";
-        description.textContent = event.description;
-        card.append(description);
-      }
-      list.append(card);
-    });
+  function applySectionTwo(data){
+    document.getElementById("verseText").textContent=data.verse||"";
+    document.getElementById("inviteText").textContent=data.invite||"";
+    document.getElementById("countdownTitle").textContent=data.countdownTitle||"";
+    document.getElementById("countdownSubtitle").textContent=data.countdownSubtitle||"";
+    updateCountdown(data.date);
   }
-  renderTimeline();
-  window.addEventListener("storage", (event) => {
-    if (event.key === TIMELINE_KEY) renderTimeline();
+  let countdownTarget=readSectionTwo().date;
+  function updateCountdown(dateValue){
+    countdownTarget=dateValue||defaultSectionTwo.date;
+    const target=new Date(countdownTarget).getTime();
+    const now=Date.now();
+    let distance=Math.max(0,target-now);
+    const d=Math.floor(distance/86400000);distance%=86400000;
+    const h=Math.floor(distance/3600000);distance%=3600000;
+    const m=Math.floor(distance/60000);distance%=60000;
+    const s=Math.floor(distance/1000);
+    document.getElementById("days").textContent=String(d).padStart(3,"0");
+    document.getElementById("hours").textContent=String(h).padStart(2,"0");
+    document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+    document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+  }
+  applySectionTwo(readSectionTwo());
+  setInterval(()=>updateCountdown(countdownTarget),1000);
+  window.addEventListener("storage",event=>{
+    if(event.key===SECTION_TWO_KEY)applySectionTwo(readSectionTwo());
+  });
+  window.addEventListener("message",event=>{
+    if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){
+      applySectionTwo(event.data.data);
+    }
   });
 </script>
 </body>
