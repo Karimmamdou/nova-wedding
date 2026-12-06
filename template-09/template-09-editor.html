@@ -15,7 +15,21 @@ h1{font:italic 32px Georgia,serif;margin:0 0 5px}h2{font-size:17px;margin:0 0 13
 .hint{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 15px}.field{margin:12px 0}
 label{display:block;font-size:13px;color:#75647a;margin-bottom:6px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;font:15px Arial,sans-serif;color:var(--ink)}
+
 textarea{resize:vertical;min-height:90px}
+.visibility-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 16px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fbf7f2}
+.visibility-row label{margin:0;font-weight:700;color:#67536a}
+.visibility-row input{width:20px;height:20px;accent-color:#80658a;cursor:pointer}
+.font-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.font-grid select,.font-grid input[type=range]{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}
+.font-sample{padding:13px;border:1px dashed var(--line);border-radius:10px;background:#fffaf6;text-align:center;line-height:1.8}
+.font-sample .sample-script{font:italic 28px Georgia,serif}
+.font-sample .sample-body{font:16px Georgia,serif}
+.font-sample .sample-label{font:700 10px Arial,sans-serif;letter-spacing:.2em}
+.range-line{display:flex;align-items:center;gap:10px}
+.range-line input{flex:1}
+.range-line output{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+
 .events{display:grid;gap:10px}
 .event{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdfa}
 .event-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -35,8 +49,37 @@ textarea{resize:vertical;min-height:90px}
 <a href="template-09-lavender.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
 <button type="button" onclick="saveData()">حفظ</button></div></header>
 <main>
+<section class="panel" style="grid-column:1">
+  <h1>Typography — التحكم في الخطوط</h1>
+  <p class="hint">اختار الخطوط بشكل منفصل للعناوين المزخرفة، النصوص، والتفاصيل الصغيرة. المكتبة تُقرأ مباشرة من assets/fonts/fonts-manifest.json الموجودة في المشروع، بدون نسخ أو إنشاء مجلد خطوط جديد.</p>
+  <div class="font-grid">
+    <div class="field"><label for="fontScriptSelect">خط العناوين المزخرفة (Script / Titles)</label><select id="fontScriptSelect"><option value="default">الخط الأصلي للتصميم</option></select></div>
+    <div class="field"><label for="fontBodySelect">خط النصوص والوصف (Body)</label><select id="fontBodySelect"><option value="default">الخط الأصلي للتصميم</option></select></div>
+    <div class="field"><label for="fontLabelSelect">خط السنوات والتفاصيل الصغيرة (Labels)</label><select id="fontLabelSelect"><option value="default">الخط الأصلي للتصميم</option></select></div>
+    <div class="field"><label for="fontScriptScale">حجم العناوين</label><div class="range-line"><input id="fontScriptScale" type="range" min="80" max="130" step="1" value="100"><output id="fontScriptScaleValue">100%</output></div></div>
+    <div class="field"><label for="fontBodyScale">حجم النصوص</label><div class="range-line"><input id="fontBodyScale" type="range" min="80" max="130" step="1" value="100"><output id="fontBodyScaleValue">100%</output></div></div>
+    <div class="field"><label for="fontLabelScale">حجم التفاصيل الصغيرة</label><div class="range-line"><input id="fontLabelScale" type="range" min="80" max="130" step="1" value="100"><output id="fontLabelScaleValue">100%</output></div></div>
+  </div>
+  <div class="font-sample"><div class="sample-script">Our Story · Love Story</div><div class="sample-body">A collection of beautiful moments together.</div><div class="sample-label">WEDDING DETAILS · 22 NOVEMBER 2027</div></div>
+  <div class="toolbar"><button type="button" onclick="saveFontSettings()">حفظ إعدادات الخطوط</button><button type="button" class="secondary" onclick="resetFontSettings()">استعادة خطوط التصميم الأصلية</button></div>
+  <div class="status" id="fontStatus" role="status"></div>
+</section>
+
+<section class="panel" style="grid-column:1">
+  <h1>Section Visibility — إظهار / إخفاء الأقسام</h1>
+  <p class="hint">كل قسم له مفتاح مستقل. عند إيقافه يختفي من الدعوة والمعاينة، وعند تشغيله يظهر مرة أخرى.</p>
+  <div class="visibility-row"><label for="visibleHero">Section 01 — Hero</label><input id="visibleHero" type="checkbox" data-visibility="hero" checked></div>
+  <div class="visibility-row"><label for="visibleSectionTwo">Section 02 — Invitation & Countdown</label><input id="visibleSectionTwo" type="checkbox" data-visibility="sectionTwo" checked></div>
+  <div class="visibility-row"><label for="visibleTimeline">Section 03 — Our Story Timeline</label><input id="visibleTimeline" type="checkbox" data-visibility="timeline" checked></div>
+  <div class="visibility-row"><label for="visibleEventDetails">Section 04 — Event Details</label><input id="visibleEventDetails" type="checkbox" data-visibility="eventDetails" checked></div>
+  <div class="visibility-row"><label for="visibleGallery">Section 05 — Photo Gallery</label><input id="visibleGallery" type="checkbox" data-visibility="gallery" checked></div>
+  <div class="visibility-row"><label for="visibleRsvp">Section 06 — RSVP</label><input id="visibleRsvp" type="checkbox" data-visibility="rsvp" checked></div>
+  <div class="status" id="visibilityStatus" role="status"></div>
+</section>
+
 <section class="panel">
 <h1>Section 02 — Invitation & Countdown</h1>
+<div class="visibility-row"><label for="panelVisible_sectionTwo">إظهار القسم في الدعوة</label><input id="panelVisible_sectionTwo" type="checkbox" data-visibility="sectionTwo" checked></div>
 <p class="hint">تحكم كامل في النصين، عنوان العد التنازلي، الوصف، وتاريخ ووقت بداية الحفل. الخلفية والزخارف تبقى ثابتة كما في التصميم.</p>
 <div class="field"><label for="verse">النص الأول — الآية / الاقتباس</label><textarea id="verse">And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.</textarea></div>
 <div class="field"><label for="invite">رسالة الدعوة</label><textarea id="invite">With all love and affection, we are honored to invite you to the wedding celebration.</textarea></div>
@@ -52,6 +95,7 @@ textarea{resize:vertical;min-height:90px}
 </section>
 <section class="panel" style="grid-column:1">
   <h1>Section 03 — Our Story Timeline</h1>
+<div class="visibility-row"><label for="panelVisible_timeline">إظهار القسم في الدعوة</label><input id="panelVisible_timeline" type="checkbox" data-visibility="timeline" checked></div>
   <p class="hint">قسم القصة كما هو في التصميم السابق، لكن أصبح القسم الثالث بعد Hero وInvitation & Countdown. عدّل كل بيانات الكروت، وأضف أو احذف ورتّب الأحداث.</p>
   <div class="field"><label for="timelineTitle">عنوان القسم</label><input id="timelineTitle" value="Our Story"></div>
   <div class="field"><label for="timelineIntro">الوصف أسفل العنوان</label><textarea id="timelineIntro">A collection of moments that brought us here.</textarea></div>
@@ -66,6 +110,7 @@ textarea{resize:vertical;min-height:90px}
 
 <section class="panel" style="grid-column:1">
   <h1>Section 05 — Love Story Photo Gallery</h1>
+<div class="visibility-row"><label for="panelVisible_gallery">إظهار القسم في الدعوة</label><input id="panelVisible_gallery" type="checkbox" data-visibility="gallery" checked></div>
   <p class="hint">معرض رأسي بصور ونصوص بالتبادل يمين وشمال. ارفع الصور يدويًا داخل مجلد <b>template-09/assets/gallery/</b> على GitHub، ثم اكتب اسم الملف هنا مثل story-01.jpg. لا ترفع الصور داخل مجلد assets الرئيسي.</p>
   <div class="field"><label for="galleryTitleInput">عنوان المعرض</label><input id="galleryTitleInput" value="Love Story"></div>
   <div class="field"><label for="galleryIntroInput">الوصف أسفل العنوان</label><textarea id="galleryIntroInput">A journey of beautiful moments, unforgettable places and a love that keeps growing.</textarea></div>
@@ -80,6 +125,7 @@ textarea{resize:vertical;min-height:90px}
 
 <section class="panel" style="grid-column:1">
   <h1>Section 06 — RSVP Confirmation</h1>
+<div class="visibility-row"><label for="panelVisible_rsvp">إظهار القسم في الدعوة</label><input id="panelVisible_rsvp" type="checkbox" data-visibility="rsvp" checked></div>
   <p class="hint">عدّل نصوص تأكيد الحضور ورقم واتساب الذي ستصل إليه الردود. أدخل الرقم بكود الدولة بدون + أو مسافات، مثال: 9665XXXXXXXX.</p>
   <div class="field"><label for="rsvpTitleInput">عنوان القسم</label><input id="rsvpTitleInput" value="Kindly RSVP"></div>
   <div class="field"><label for="rsvpIntroInput">رسالة الدعوة لتأكيد الحضور</label><textarea id="rsvpIntroInput">Your presence would mean the world to us. Please let us know if you’ll be joining us as we celebrate our special day.</textarea></div>
@@ -103,6 +149,7 @@ textarea{resize:vertical;min-height:90px}
 
 <section class="panel" style="grid-column:1">
   <h1>Section 04 — Event Details</h1>
+<div class="visibility-row"><label for="panelVisible_eventDetails">إظهار القسم في الدعوة</label><input id="panelVisible_eventDetails" type="checkbox" data-visibility="eventDetails" checked></div>
   <p class="hint">تحكم في بيانات المناسبة والأزرار. الخلفية والإطار وصندوق الخواتم من ملف Section_4.jpg وتظل ثابتة بدون تعديل.</p>
   <div class="field"><label for="eventEyebrowInput">النص الصغير أعلى العنوان</label><input id="eventEyebrowInput" value="JOIN US TO CELEBRATE"></div>
   <div class="field"><label for="eventTitleInput">عنوان القسم</label><input id="eventTitleInput" value="Event Details"></div>
@@ -340,5 +387,85 @@ function resetRsvp(){if(!confirm("استعادة نصوص وإعدادات RSVP 
 const savedRsvp=loadRsvp();
 Object.entries(RSVP_FIELDS).forEach(([id,key])=>{$(id).value=savedRsvp[key]??DEFAULT_RSVP[key];$(id).addEventListener("input",previewRsvp)});
 previewRsvp();
+
+/* Section visibility controls */
+const VISIBILITY_KEY="nova_template09_visibility_v1";
+const DEFAULT_VISIBILITY={hero:true,sectionTwo:true,timeline:true,eventDetails:true,gallery:true,rsvp:true};
+function loadVisibility(){try{return {...DEFAULT_VISIBILITY,...JSON.parse(localStorage.getItem(VISIBILITY_KEY)||"{}")}}catch(e){return {...DEFAULT_VISIBILITY}}}
+function collectVisibility(){const data={};document.querySelectorAll("[data-visibility]").forEach(input=>{data[input.dataset.visibility]=input.checked});return {...DEFAULT_VISIBILITY,...data}}
+function previewVisibility(){
+ const data=collectVisibility();localStorage.setItem(VISIBILITY_KEY,JSON.stringify(data));
+ try{$("preview").contentWindow.postMessage({type:"NOVA_SECTION_VISIBILITY_UPDATE",data},"*")}catch(e){}
+ $("visibilityStatus").textContent="تم تحديث إظهار وإخفاء الأقسام في المعاينة.";
+ document.querySelectorAll("[data-visibility]").forEach(input=>{const twin=document.querySelectorAll('[data-visibility="'+input.dataset.visibility+'"]');twin.forEach(other=>{if(other!==input)other.checked=input.checked})});
+}
+const visibilitySaved=loadVisibility();
+document.querySelectorAll("[data-visibility]").forEach(input=>{
+ input.checked=visibilitySaved[input.dataset.visibility]!==false;
+ input.addEventListener("change",previewVisibility);
+});
+previewVisibility();
+
+/* Master font library — source of truth: /assets/fonts/fonts-manifest.json */
+const FONT_KEY="nova_template09_fonts_v1";
+const DEFAULT_FONTS={script:"default",body:"default",label:"default",scriptScale:1,bodyScale:1,labelScale:1};
+function loadFontSettings(){try{return {...DEFAULT_FONTS,...JSON.parse(localStorage.getItem(FONT_KEY)||"{}")}}catch(e){return {...DEFAULT_FONTS}}}
+function collectFontSettings(){
+ return {
+  script:$("fontScriptSelect").value,body:$("fontBodySelect").value,label:$("fontLabelSelect").value,
+  scriptScale:Number($("fontScriptScale").value)/100,
+  bodyScale:Number($("fontBodyScale").value)/100,
+  labelScale:Number($("fontLabelScale").value)/100
+ };
+}
+function previewFontSettings(){
+ const data=collectFontSettings();localStorage.setItem(FONT_KEY,JSON.stringify(data));
+ try{$("preview").contentWindow.postMessage({type:"NOVA_FONT_SETTINGS_UPDATE",data},"*")}catch(e){}
+ ["script","body","label"].forEach(role=>{$("font"+role[0].toUpperCase()+role.slice(1)+"ScaleValue").textContent=Math.round(data[role+"Scale"]*100)+"%"});
+ const samples=document.querySelectorAll(".sample-script,.sample-body,.sample-label");
+ samples[0].style.fontFamily=data.script==="default"?"Georgia,serif":'"'+data.script+'"';
+ samples[1].style.fontFamily=data.body==="default"?"Georgia,serif":'"'+data.body+'"';
+ samples[2].style.fontFamily=data.label==="default"?"Arial,sans-serif":'"'+data.label+'"';
+ samples[0].style.fontSize=(28*data.scriptScale)+"px";
+ samples[1].style.fontSize=(16*data.bodyScale)+"px";
+ samples[2].style.fontSize=(10*data.labelScale)+"px";
+}
+async function loadFontOptions(){
+ try{
+  const response=await fetch("../assets/fonts/fonts-manifest.json",{cache:"force-cache"});
+  if(!response.ok)throw new Error("Manifest not available");
+  const fonts=await response.json();
+  const grouped={};
+  fonts.forEach(font=>{(grouped[font.category]??=[]).push(font)});
+  ["fontScriptSelect","fontBodySelect","fontLabelSelect"].forEach(id=>{
+   const select=$(id);select.innerHTML='<option value="default">الخط الأصلي للتصميم</option>';
+   Object.entries(grouped).forEach(([category,items])=>{
+    const group=document.createElement("optgroup");group.label=category;
+    items.forEach(font=>{const option=document.createElement("option");option.value=font.alias;option.textContent=font.family;group.appendChild(option)});
+    select.appendChild(group);
+   });
+  });
+  const saved=loadFontSettings();
+  $("fontScriptSelect").value=saved.script;
+  $("fontBodySelect").value=saved.body;
+  $("fontLabelSelect").value=saved.label;
+  $("fontScriptScale").value=Math.round(saved.scriptScale*100);
+  $("fontBodyScale").value=Math.round(saved.bodyScale*100);
+  $("fontLabelScale").value=Math.round(saved.labelScale*100);
+  previewFontSettings();
+  $("fontStatus").textContent="تم تحميل "+fonts.length+" خط من مكتبة Nova Wedding المشتركة.";
+ }catch(error){$("fontStatus").textContent="تعذر تحميل قائمة الخطوط. راجع ملف assets/fonts/fonts-manifest.json."}
+}
+function saveFontSettings(){previewFontSettings();$("fontStatus").textContent="تم حفظ إعدادات الخطوط على هذا المتصفح وتحديث المعاينة."}
+function resetFontSettings(){
+ if(!confirm("استعادة خطوط وأحجام التصميم الأصلية؟"))return;
+ $("fontScriptSelect").value="default";$("fontBodySelect").value="default";$("fontLabelSelect").value="default";
+ $("fontScriptScale").value=100;$("fontBodyScale").value=100;$("fontLabelScale").value=100;
+ saveFontSettings();
+}
+["fontScriptSelect","fontBodySelect","fontLabelSelect","fontScriptScale","fontBodyScale","fontLabelScale"].forEach(id=>{
+ $(id).addEventListener("input",previewFontSettings);$(id).addEventListener("change",previewFontSettings);
+});
+loadFontOptions();
 
 </script></body></html>
