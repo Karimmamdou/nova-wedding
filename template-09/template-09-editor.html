@@ -1,152 +1,73 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee2d8">
-<title>Nova Wedding — Lavender Editor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee2d8"><title>Nova Wedding — Lavender Editor</title>
 <style>
 :root{--paper:#f3e9e0;--ink:#503b55;--muted:#88768b;--line:#e7d9d0;--accent:#80658a;--white:#fffdfa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
 header{position:sticky;top:0;z-index:10;background:rgba(255,253,250,.96);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-family:Georgia,serif;font-size:20px;font-style:italic}
-button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#eee5ed;color:#5b4561}
-button.danger{background:#f6e7e5;color:#984f4c}
-button:disabled{opacity:.4;cursor:not-allowed}
+.brand{font:italic 20px Georgia,serif}button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#eee5ed;color:#5b4561}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 main{max-width:1120px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:16px;align-items:start}
 .panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 25px #604c5510}
-h1{font:italic 32px Georgia,serif;margin:0 0 5px}
-h2{font-size:17px;margin:0 0 13px}
-.hint{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 15px}
-.field{margin:12px 0}
+h1{font:italic 32px Georgia,serif;margin:0 0 5px}h2{font-size:17px;margin:0 0 13px}
+.hint{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 15px}.field{margin:12px 0}
 label{display:block;font-size:13px;color:#75647a;margin-bottom:6px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;font:15px Arial,sans-serif;color:var(--ink)}
-textarea{resize:vertical;min-height:65px}
-.events{display:grid;gap:12px}
-.event{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffdfa}
-.event-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.event-head strong{font-size:14px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button{padding:7px 10px;font-size:12px}
-.event-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
-.event-grid .full{grid-column:1/-1}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.preview-panel{position:sticky;top:82px}
+textarea{resize:vertical;min-height:90px}.preview-panel{position:sticky;top:82px}
 .preview-panel iframe{width:100%;height:min(78vh,820px);border:1px solid var(--line);border-radius:12px;background:white}
 .status{font-size:12px;color:#6f7c62;margin-top:10px;min-height:18px}
 @media(max-width:800px){main{grid-template-columns:1fr}.preview-panel{position:static}.preview-panel iframe{height:680px}}
-@media(max-width:480px){header{padding:11px}.brand{font-size:17px}.event-grid{grid-template-columns:1fr}.event-grid .full{grid-column:auto}main{margin:14px auto}.panel{padding:14px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">Nova Wedding · Lavender Editor</div>
-  <div class="actions">
-    <a href="template-09-lavender.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
-    <button type="button" onclick="saveData()">حفظ</button>
-  </div>
-</header>
+@media(max-width:480px){header{padding:11px}.brand{font-size:17px}main{margin:14px auto}.panel{padding:14px}}
+</style></head><body>
+<header><div class="brand">Nova Wedding · Lavender Editor</div><div class="toolbar" style="margin:0">
+<a href="template-09-lavender.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
+<button type="button" onclick="saveData()">حفظ</button></div></header>
 <main>
-  <section class="panel">
-    <h1>Wedding Day Timeline</h1>
-    <p class="hint">عدّل عنوان القسم وكل بطاقة: الوقت، العنوان، والوصف. يمكنك إضافة بطاقات أو حذفها أو تغيير ترتيبها. التغييرات تظهر في المعاينة وتحفظ على نفس المتصفح.</p>
-    <div class="field"><label for="eyebrow">النص الصغير أعلى العنوان</label><input id="eyebrow" value="THE TIMELINE"></div>
-    <div class="field"><label for="title">عنوان القسم الرئيسي</label><input id="title" value="Our Wedding Day"></div>
-    <div class="field"><label>بطاقات البرنامج</label><div class="events" id="events"></div></div>
-    <div class="toolbar">
-      <button type="button" class="secondary" onclick="addEvent()">+ إضافة بطاقة جديدة</button>
-      <button type="button" onclick="saveData()">حفظ التعديلات</button>
-      <button type="button" class="secondary" onclick="openPreview()">فتح المعاينة</button>
-      <button type="button" class="danger" onclick="resetData()">استعادة النص الأصلي</button>
-    </div>
-    <div class="status" id="status" role="status"></div>
-  </section>
-  <aside class="panel preview-panel">
-    <h2>معاينة مباشرة</h2>
-    <p class="hint">بعد الحفظ، يتم تحديث المعاينة تلقائياً.</p>
-    <iframe id="preview" src="template-09-lavender.html" title="Lavender invitation preview"></iframe>
-  </aside>
+<section class="panel">
+<h1>Section 02 — Invitation & Countdown</h1>
+<p class="hint">تحكم كامل في النصين، عنوان العد التنازلي، الوصف، وتاريخ ووقت بداية الحفل. الخلفية والزخارف تبقى ثابتة كما في التصميم.</p>
+<div class="field"><label for="verse">النص الأول — الآية / الاقتباس</label><textarea id="verse">And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.</textarea></div>
+<div class="field"><label for="invite">رسالة الدعوة</label><textarea id="invite">With all love and affection, we are honored to invite you to the wedding celebration.</textarea></div>
+<div class="field"><label for="countdownTitle">عنوان Countdown</label><input id="countdownTitle" value="Countdown"></div>
+<div class="field"><label for="countdownSubtitle">الوصف أسفل العنوان</label><input id="countdownSubtitle" value="The countdown to our forever begins"></div>
+<div class="field"><label for="date">تاريخ ووقت بداية الحفل</label><input id="date" type="datetime-local" value="2027-11-22T18:00"></div>
+<div class="toolbar">
+<button type="button" onclick="saveData()">حفظ التعديلات</button>
+<button type="button" class="secondary" onclick="openPreview()">فتح المعاينة</button>
+<button type="button" class="secondary" onclick="resetData()">استعادة النص الأصلي</button>
+</div>
+<div class="status" id="status" role="status"></div>
+</section>
+<aside class="panel preview-panel"><h2>معاينة مباشرة</h2><p class="hint">التعديلات تظهر في المعاينة أثناء الكتابة، والعداد يعمل بالثواني.</p>
+<iframe id="preview" src="template-09-lavender.html" title="Lavender invitation preview"></iframe></aside>
 </main>
 <script>
-const KEY="nova_template09_timeline_v1";
+const KEY="nova_template09_section02_v1";
 const DEFAULT_DATA={
-  eyebrow:"THE TIMELINE",
-  title:"Our Wedding Day",
-  events:[
-    {time:"6:00 PM",title:"Wedding Begins",description:""},
-    {time:"6:30 PM",title:"Guest Arrivals",description:""},
-    {time:"7:30 PM",title:"Ceremony",description:""},
-    {time:"8:00 PM",title:"Dinner",description:""},
-    {time:"8:30 PM",title:"First Dance",description:""}
-  ]
+ verse:"And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.",
+ invite:"With all love and affection, we are honored to invite you to the wedding celebration.",
+ countdownTitle:"Countdown",
+ countdownSubtitle:"The countdown to our forever begins",
+ date:"2027-11-22T18:00"
 };
-let events=[];
 const $=id=>document.getElementById(id);
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function loadData(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(KEY)||"null");
-    return saved&&Array.isArray(saved.events)?saved:structuredClone(DEFAULT_DATA);
-  }catch(e){return structuredClone(DEFAULT_DATA);}
-}
-function render(){
-  $("eyebrow").value=data.eyebrow??DEFAULT_DATA.eyebrow;
-  $("title").value=data.title??DEFAULT_DATA.title;
-  events=(data.events||[]).map(e=>({time:e.time||"",title:e.title||"",description:e.description||""}));
-  renderEvents();
-}
-let data=loadData();
-function renderEvents(){
-  $("events").innerHTML=events.map((e,i)=>`
-    <article class="event" data-index="${i}">
-      <div class="event-head">
-        <strong>البطاقة ${i+1}</strong>
-        <div class="actions">
-          <button type="button" class="secondary" onclick="moveEvent(${i},-1)" ${i===0?"disabled":""}>↑</button>
-          <button type="button" class="secondary" onclick="moveEvent(${i},1)" ${i===events.length-1?"disabled":""}>↓</button>
-          <button type="button" class="danger" onclick="deleteEvent(${i})">حذف</button>
-        </div>
-      </div>
-      <div class="event-grid">
-        <div><label>الوقت</label><input data-field="time" data-index="${i}" value="${escapeHtml(e.time)}" placeholder="6:00 PM"></div>
-        <div><label>عنوان المناسبة</label><input data-field="title" data-index="${i}" value="${escapeHtml(e.title)}" placeholder="Wedding Begins"></div>
-        <div class="full"><label>وصف إضافي (اختياري)</label><textarea data-field="description" data-index="${i}" placeholder="اكتب وصفاً مختصراً أو اتركه فارغاً">${escapeHtml(e.description)}</textarea></div>
-      </div>
-    </article>`).join("");
-  $("events").querySelectorAll("[data-field]").forEach(input=>{
-    input.addEventListener("input",()=>{
-      const i=Number(input.dataset.index),field=input.dataset.field;
-      events[i][field]=input.value;
-      updatePreview();
-    });
-  });
-  updatePreview();
-}
-function collect(){return {eyebrow:$("eyebrow").value,title:$("title").value,events:events.map(e=>({...e}))};}
+function loadData(){try{return {...DEFAULT_DATA,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return {...DEFAULT_DATA}}}
+function collect(){return {verse:$("verse").value,invite:$("invite").value,countdownTitle:$("countdownTitle").value,countdownSubtitle:$("countdownSubtitle").value,date:$("date").value}}
 function updatePreview(){
-  data=collect();
-  localStorage.setItem(KEY,JSON.stringify(data));
-  const frame=$("preview");
-  try{frame.contentWindow.postMessage({type:"NOVA_TIMELINE_UPDATE",key:KEY,data},"*");}catch(e){}
+ const data=collect();
+ localStorage.setItem(KEY,JSON.stringify(data));
+ try{$("preview").contentWindow.postMessage({type:"NOVA_SECTION02_UPDATE",data},"*")}catch(e){}
 }
 function saveData(){
-  updatePreview();
-  $("status").textContent="تم حفظ التعديلات على هذا المتصفح.";
-  $("preview").contentWindow.location.reload();
+ updatePreview();
+ $("status").textContent="تم حفظ التعديلات على هذا المتصفح.";
+ $("preview").contentWindow.location.reload();
 }
-function openPreview(){
-  updatePreview();
-  window.open("template-09-lavender.html","_blank");
-}
-function addEvent(){events.push({time:"",title:"New Event",description:""});renderEvents();}
-function deleteEvent(i){events.splice(i,1);renderEvents();}
-function moveEvent(i,delta){const j=i+delta;if(j<0||j>=events.length)return;[events[i],events[j]]=[events[j],events[i]];renderEvents();}
-function resetData(){if(!confirm("هل تريد استعادة البطاقات والنصوص الأصلية؟"))return;data=structuredClone(DEFAULT_DATA);render();saveData();}
-$("eyebrow").addEventListener("input",updatePreview);
-$("title").addEventListener("input",updatePreview);
-render();
-</script>
-</body>
-</html>
+function openPreview(){updatePreview();window.open("template-09-lavender.html","_blank")}
+function resetData(){if(!confirm("هل تريد استعادة النصوص والتاريخ الافتراضي؟"))return;Object.entries(DEFAULT_DATA).forEach(([k,v])=>$(k).value=v);saveData()}
+["verse","invite","countdownTitle","countdownSubtitle","date"].forEach(id=>$(id).addEventListener("input",updatePreview));
+const saved=loadData();Object.entries(saved).forEach(([k,v])=>{if($(k))$(k).value=v});
+updatePreview();
+</script></body></html>
