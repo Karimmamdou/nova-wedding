@@ -52,6 +52,9 @@
 <div class="footer">MADE WITH LOVE · NOVA WEDDING</div>
 </div></main>
 <script>
+const CFG_KEY='nova-t10-config';
+function applyConfig(){try{const c=JSON.parse(localStorage.getItem(CFG_KEY)||'{}');const set=(id,v)=>{if(v!==undefined&&document.getElementById(id))document.getElementById(id).textContent=v};set('coupleNames',c.names);set('dateText',c.dateText);set('timeText',c.timeText);set('venueName',c.venue);set('venueAddress',c.address);if(c.mapUrl)document.getElementById('mapLink').href=c.mapUrl;if(c.verse)document.querySelector('.verse p').textContent=c.verse;if(c.rsvpPhone)window.NOVA_RSVP_PHONE=c.rsvpPhone;}catch(e){}}
+applyConfig();
 const targetDate=new Date('2027-11-22T19:00:00');
 function tick(){let d=Math.max(0,targetDate-Date.now()),s=Math.floor(d/1000);document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('seconds').textContent=String(s%60).padStart(2,'0')}
 tick();setInterval(tick,1000);
