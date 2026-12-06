@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding · Garden Romance Editor</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7eee5;color:#665044;font-family:Arial,sans-serif}header{position:sticky;top:0;background:#fffaf0ed;border-bottom:1px solid #e7d5c0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:4}h1{font:italic 26px Georgia;margin:0}main{max-width:1100px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:16px}.panel{background:#fffaf5;border:1px solid #e4d2bd;border-radius:16px;padding:17px;box-shadow:0 8px 24px #6c4a2910}h2{font-size:17px;margin:0 0 14px}.field{margin:12px 0}label{display:block;font-size:13px;margin-bottom:6px}input,textarea{width:100%;padding:11px;border:1px solid #d9c4aa;border-radius:9px;background:white;color:#665044;font:14px Arial}textarea{min-height:70px;resize:vertical}button{border:0;border-radius:10px;padding:12px 18px;background:#a9855b;color:white;font-weight:700;cursor:pointer}.secondary{background:#efe2d3;color:#74583d}.actions{display:flex;gap:8px;flex-wrap:wrap}.preview{position:sticky;top:76px}.preview iframe{width:100%;height:80vh;border:1px solid #e4d2bd;border-radius:12px;background:white}.hint{font-size:12px;line-height:1.7;color:#92765c}.status{font-size:12px;margin-top:10px;color:#55744d}@media(max-width:800px){main{grid-template-columns:1fr}.preview{position:static}.preview iframe{height:680px}}
+</style></head><body><header><h1>Garden Romance · Editor</h1><div class="actions"><a href="template-10-garden-romance.html" target="_blank"><button class="secondary">فتح الدعوة</button></a><button id="save">حفظ التعديلات</button></div></header><main><section class="panel"><h2>بيانات الدعوة</h2><p class="hint">عدّل البيانات ثم اضغط حفظ. الإعدادات تحفظ على نفس المتصفح وتظهر في المعاينة والدعوة عند فتحها من نفس الجهاز.</p>
+<div class="field"><label>أسماء العروسين</label><input id="names" value="اسم العريس & اسم العروسة"></div>
+<div class="field"><label>الآية القرآنية</label><textarea id="verse">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</textarea></div>
+<div class="field"><label>تاريخ الفرح</label><input id="dateText" value="الجمعة • 22 نوفمبر 2027"></div>
+<div class="field"><label>موعد الفرح</label><input id="timeText" value="في تمام الساعة 7:00 مساءً"></div>
+<div class="field"><label>اسم القاعة / الفندق</label><input id="venue" value="اسم القاعة أو الفندق"></div>
+<div class="field"><label>العنوان</label><textarea id="address">اكتب عنوان مكان الحفل هنا</textarea></div>
+<div class="field"><label>رابط Google Maps</label><input id="mapUrl" type="url" placeholder="https://maps.app.goo.gl/..."></div>
+<div class="field"><label>رقم واتساب لتأكيد الحضور (مع كود الدولة)</label><input id="rsvpPhone" inputmode="tel" placeholder="9665XXXXXXXX"></div>
+<div class="actions"><button id="save2">حفظ ومعاينة</button><button class="secondary" id="reset">استعادة البيانات الافتراضية</button></div><div class="status" id="status"></div>
+<hr style="border:0;border-top:1px solid #eadccc;margin:20px 0"><h2>الأقسام الثمانية</h2><ol style="line-height:2;font-size:14px"><li>الآية القرآنية</li><li>موعد الفرح</li><li>بطاقة الدعوة</li><li>العد التنازلي</li><li>برنامج الحفل</li><li>الموقع على Google Maps</li><li>بعض الذكريات — معرض الصور</li><li>تأكيد الحضور</li></ol>
+<p class="hint">ملاحظة: برنامج الحفل والصور وأرقام واتساب سيتم ربطها في المرحلة التالية. الخلفية والفيديو يحتاجان رفعهما داخل مجلد assets الخاص بالقالب بالأسماء المحددة.</p></section><aside class="panel preview"><h2>المعاينة</h2><iframe id="preview" src="template-10-garden-romance.html?preview=1"></iframe></aside></main>
+<script>
+const ids=['names','verse','dateText','timeText','venue','address','mapUrl','rsvpPhone'];const key='nova-t10-config';const $=id=>document.getElementById(id);
+function collect(){return Object.fromEntries(ids.map(id=>[id,$(id).value]))}
+function save(){const c=collect();localStorage.setItem(key,JSON.stringify(c));$('preview').contentWindow.location.reload();$('status').textContent='تم حفظ البيانات وتحديث المعاينة على هذا المتصفح.'}
+$('save').onclick=save;$('save2').onclick=save;
+$('reset').onclick=()=>{localStorage.removeItem(key);location.reload()};
+try{const c=JSON.parse(localStorage.getItem(key)||'{}');ids.forEach(id=>{if(c[id]!==undefined)$(id).value=c[id]})}catch(e){}
+</script></body></html>
