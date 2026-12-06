@@ -345,6 +345,45 @@
     }else{entries.forEach(entry=>entry.classList.add("is-visible"));}
   }
   applyTimeline(readTimeline());
+
+  const EVENT_DETAILS_KEY="nova_template09_event_details_v1";
+  const defaultEventDetails={
+    eyebrow:"JOIN US TO CELEBRATE",
+    title:"Event Details",
+    dateLabel:"22nd November 2027",
+    kind:"THE CEREMONY",
+    timeLabel:"AT 18:00H",
+    venue:"Willow Crest Estate",
+    address:"1200 Magnolia Lane,\nRosewood Hills, CA 94000, United States",
+    mapText:"OPEN IN GOOGLE MAPS",
+    calendarText:"ADD TO CALENDAR",
+    mapUrl:"",
+    startDate:"2027-11-22T18:00",
+    durationHours:"4"
+  };
+  function readEventDetails(){
+    try{return {...defaultEventDetails,...JSON.parse(localStorage.getItem(EVENT_DETAILS_KEY)||"{}")};}
+    catch(e){return {...defaultEventDetails};}
+  }
+  function applyEventDetails(data){
+    const fields={eventEyebrow:"eyebrow",eventTitle:"title",eventDateLabel:"dateLabel",eventKind:"kind",eventTimeLabel:"timeLabel",eventVenue:"venue",eventAddress:"address",eventMapText:"mapText",eventCalendarText:"calendarText"};
+    Object.entries(fields).forEach(([id,key])=>{const node=document.getElementById(id);if(node)node.textContent=data[key]||"";});
+    const address=[data.venue,data.address].filter(Boolean).join(", ");
+    const mapButton=document.getElementById("eventMapButton");
+    mapButton.href=data.mapUrl||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address));
+    const start=new Date(data.startDate||defaultEventDetails.startDate);
+    const end=new Date(start.getTime()+(Math.max(1,Number(data.durationHours)||4)*3600000));
+    const stamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    const params=new URLSearchParams({
+      action:"TEMPLATE",text:"Wedding — "+(data.venue||"Event"),
+      dates:stamp(start)+"/"+stamp(end),
+      details:"Join us to celebrate "+(data.kind||"the ceremony")+".",
+      location:address
+    });
+    document.getElementById("eventCalendarButton").href="https://calendar.google.com/calendar/render?"+params.toString();
+  }
+  applyEventDetails(readEventDetails());
+
   window.addEventListener("message",event=>{
     if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){applySectionTwo(event.data.data);}
     if(event.data?.type==="NOVA_TIMELINE_UPDATE"&&event.data.data){applyTimeline(event.data.data);}
