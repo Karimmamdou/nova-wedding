@@ -97,6 +97,38 @@
     .countdown__number{font-size:clamp(24px,7vw,30px)}
     .countdown__label{letter-spacing:.14em}
   }
+  .timeline{
+    position:relative;aspect-ratio:709/1536;width:100%;min-height:790px;
+    background-image:url("assets/lavender-timeline-bg.jpg?v=2");
+    background-size:100% 100%;background-position:center top;
+    overflow:hidden;isolation:isolate;color:#59445e;
+  }
+  .timeline__title{
+    position:absolute;top:3.5%;left:24%;right:5%;text-align:center;
+    font:italic clamp(30px,8vw,43px)/1.05 var(--script);color:#59445e;
+    text-shadow:0 1px rgba(255,255,255,.65);
+  }
+  .timeline__intro{
+    position:absolute;top:8.5%;left:43%;right:5%;text-align:center;
+    font:clamp(12px,3.4vw,16px)/1.55 var(--serif);color:#67536a;
+  }
+  .timeline-entry{
+    position:absolute;left:47%;right:5%;width:48%;text-align:center;
+    opacity:0;transform:translateY(18px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+    color:#59445e;
+  }
+  .timeline-entry.is-visible{opacity:1;transform:translateY(0)}
+  .timeline-entry .year{display:block;font:600 10px Arial,sans-serif;letter-spacing:.32em;margin-bottom:7px}
+  .timeline-entry h3{font:italic clamp(23px,6vw,34px)/1.08 var(--script);font-weight:400;margin:0 0 7px}
+  .timeline-entry p{font:clamp(11px,3vw,14px)/1.45 var(--serif);margin:0 auto;max-width:240px}
+  .timeline-entry:after{content:"";display:block;width:42px;height:1px;background:#9c879d;margin:10px auto 0}
+  .entry-1{top:17%}.entry-2{top:34%}.entry-3{top:51%}.entry-4{top:68%}.entry-5{top:84%}
+  @media(max-width:380px){
+    .timeline-entry{left:46%;right:4%;width:50%}
+    .timeline-entry h3{font-size:clamp(21px,5.8vw,27px)}
+    .timeline-entry p{font-size:11px}
+  }
   .next-section{
     min-height:34vh;padding:54px 26px 70px;text-align:center;
     background:linear-gradient(180deg,#eee2d8,#f4eae1);
@@ -153,6 +185,18 @@
     </div>
   </section>
 
+  <section class="timeline" id="timeline" aria-label="Our story timeline">
+    <h2 class="timeline__title" id="timelineTitle">Our Story</h2>
+    <p class="timeline__intro" id="timelineIntro">A collection of moments that brought us here.</p>
+    <div id="timelineEntries">
+      <article class="timeline-entry entry-1"><span class="year">2020</span><h3>We Met</h3><p>A chance encounter that felt like everything.</p></article>
+      <article class="timeline-entry entry-2"><span class="year">2021</span><h3>Our First Trip</h3><p>New places, deeper conversations and a love for adventure.</p></article>
+      <article class="timeline-entry entry-3"><span class="year">2023</span><h3>We Chose Forever</h3><p>A moment that changed everything.</p></article>
+      <article class="timeline-entry entry-4"><span class="year">2024</span><h3>A New Chapter</h3><p>Growing together, one beautiful day at a time.</p></article>
+      <article class="timeline-entry entry-5"><span class="year">2027</span><h3>Forever Begins</h3><p>And now, the beginning of our next adventure.</p></article>
+    </div>
+  </section>
+
   <section class="next-section" aria-label="Next invitation sections placeholder">
     <div class="eyebrow">To be continued</div>
     <h2>More beautiful moments</h2>
@@ -199,10 +243,49 @@
   window.addEventListener("storage",event=>{
     if(event.key===SECTION_TWO_KEY)applySectionTwo(readSectionTwo());
   });
+  const TIMELINE_KEY="nova_template09_timeline_v1";
+  const defaultTimeline={
+    title:"Our Story",intro:"A collection of moments that brought us here.",
+    events:[
+      {year:"2020",title:"We Met",description:"A chance encounter that felt like everything."},
+      {year:"2021",title:"Our First Trip",description:"New places, deeper conversations and a love for adventure."},
+      {year:"2023",title:"We Chose Forever",description:"A moment that changed everything."},
+      {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time."},
+      {year:"2027",title:"Forever Begins",description:"And now, the beginning of our next adventure."}
+    ]
+  };
+  function readTimeline(){
+    try{return {...defaultTimeline,...JSON.parse(localStorage.getItem(TIMELINE_KEY)||"{}")};}
+    catch(e){return defaultTimeline;}
+  }
+  function applyTimeline(data){
+    document.getElementById("timelineTitle").textContent=data.title||"";
+    document.getElementById("timelineIntro").textContent=data.intro||"";
+    const root=document.getElementById("timelineEntries");
+    root.innerHTML="";
+    (data.events||[]).forEach((item,index)=>{
+      const article=document.createElement("article");
+      article.className="timeline-entry entry-"+(index+1);
+      const year=document.createElement("span");year.className="year";year.textContent=item.year||"";
+      const heading=document.createElement("h3");heading.textContent=item.title||"";
+      const desc=document.createElement("p");desc.textContent=item.description||"";
+      article.append(year,heading,desc);root.append(article);
+    });
+    revealTimeline();
+  }
+  function revealTimeline(){
+    const entries=document.querySelectorAll(".timeline-entry");
+    if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const observer=new IntersectionObserver(items=>items.forEach(item=>{
+        if(item.isIntersecting){item.target.classList.add("is-visible");observer.unobserve(item.target);}
+      }),{threshold:.16,rootMargin:"0px 0px -6% 0px"});
+      entries.forEach(entry=>observer.observe(entry));
+    }else{entries.forEach(entry=>entry.classList.add("is-visible"));}
+  }
+  applyTimeline(readTimeline());
   window.addEventListener("message",event=>{
-    if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){
-      applySectionTwo(event.data.data);
-    }
+    if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){applySectionTwo(event.data.data);}
+    if(event.data?.type==="NOVA_TIMELINE_UPDATE"&&event.data.data){applyTimeline(event.data.data);}
   });
 </script>
 </body>
