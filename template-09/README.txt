@@ -6,6 +6,7 @@
 3. Our Story timeline — uses assets/lavender-timeline-bg.jpg.
 4. Event Details — uses assets/Section_4.jpg.
 5. Love Story Photo Gallery — vertical alternating photo/text layout; uses assets/section_5.jpg as its background and images from assets/gallery/.
+6. RSVP Confirmation — uses assets/section_6.jpg as its background; guest responses can be sent to the couple's WhatsApp number configured in the editor.
 
 The Hero-to-Section-02 Gradient Fade + Soft Blur transition is preserved.
 
@@ -28,6 +29,7 @@ Section 02: edit the verse/quote, invitation message, countdown title, subtitle,
 Section 03: edit the story heading, intro, year, event title, and description. Add, delete, and reorder events.
 Section 04: edit the event heading, date, ceremony label, time, venue, address, map link, calendar label, start date/time, and duration. Google Maps and Google Calendar buttons are generated from the saved details.
 Section 05: edit the gallery heading and intro; add, delete, reorder, and edit each story's year/title/description, photo filename, image side, and alt text. Upload image files manually to assets/gallery/ on GitHub, then enter each filename in the editor (for example story-01.jpg).
+Section 06: edit RSVP title, invitation copy, reply deadline, form labels, and the receiving WhatsApp number (digits with country code, without +). Guest submissions open WhatsApp with a prefilled RSVP message; the guest confirms sending it in WhatsApp.
 Both editors preview changes and save to localStorage in the same browser/device.
 
 ## Important
