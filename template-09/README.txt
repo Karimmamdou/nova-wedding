@@ -1,21 +1,23 @@
-# Template 09 — Lavender (Prototype)
+# Template 09 — Lavender
 
-Files:
-- template-09-lavender.html
-- assets/lavender-hero.mp4 (supplied 5.17s, 768x1344)
-- assets/lavender-timeline-bg.jpg (supplied 709x1536)
+## Live files
+- template-09-lavender.html — invitation preview
+- template-09-editor.html — timeline content editor
+- assets/lavender-hero.mp4 — Hero video
+- assets/lavender-timeline-bg.jpg — Timeline artwork
 
-This is a standalone first prototype containing only:
-1. Hero video background with centered editable sample typography.
-2. Timeline image background with five editable HTML story entries and scroll reveal.
+## Open
+- Preview: https://karimmamdou.github.io/nova-wedding/template-09/template-09-lavender.html
+- Editor: https://karimmamdou.github.io/nova-wedding/template-09/template-09-editor.html
 
-No existing Nova Wedding templates, shared editor, or fonts are modified.
-No Git commit or push was made.
+## Editor capabilities
+- Edit the small eyebrow label and main Timeline heading.
+- Edit every event card's time, title, and optional description.
+- Add and delete event cards.
+- Reorder cards using the up/down controls.
+- Live preview and local browser saving.
 
-For local preview, serve this folder with:
-  npx -y http-server . -p 8000 -a 127.0.0.1
+## Important
+The editor stores content in localStorage under nova_template09_timeline_v1. Open the editor and preview on the same browser/device. This is a front-end prototype; changes are not synced to a server or automatically shared with other devices or customers.
 
-Then open:
-  http://127.0.0.1:8000/template-09-lavender.html
-
-Sample names and date are placeholders based on the visual reference. Replace them with the couple's actual details in the future editor integration.
+The visual artwork and Hero video are separate from editable text. The timeline image remains a background layer, while event content is HTML and editable through the editor.
