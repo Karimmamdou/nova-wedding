@@ -550,6 +550,8 @@
   window.addEventListener("storage",event=>{
     if(event.key===SECTION_TWO_KEY)applySectionTwo(readSectionTwo());
   });
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let revealObserver=null;
   const TIMELINE_KEY="nova_template09_timeline_v1";
   const defaultTimeline={
     title:"Our Story",intro:"A collection of moments that brought us here.",
@@ -663,8 +665,6 @@
   }
   applyGallery(readGallery());
 
-  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let revealObserver=null;
   function initScrollReveal(scope=document){
     const groups=[
       [".section-two__verse",".section-two__invite",".section-two__countdown"],
