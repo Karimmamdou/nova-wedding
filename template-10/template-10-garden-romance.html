@@ -15,8 +15,11 @@
 .hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--paper))}
 .hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:55%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff}
 .hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-copy h1{font-size:clamp(44px,13vw,68px);font-style:italic;font-weight:400;margin:14px 0 5px}.hero-copy p{font-size:17px;margin:0}
-.content{position:relative;isolation:isolate;overflow:hidden;background-color:var(--paper);background-image:url('assets/invitation-background.png');background-repeat:no-repeat;background-position:top center;background-size:100% 100%}
+.content{position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
 .content-art{display:none}
+.bg-half{position:relative;isolation:isolate;background-color:var(--paper);background-repeat:no-repeat;background-position:top center;background-size:100% 100%}
+.bg-half.top{background-image:url('assets/invitation-background-top.jpg')}
+.bg-half.bottom{background-image:url('assets/invitation-background-bottom.jpg')}
 .section{position:relative;min-height:310px;padding:54px 30px 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .section:before{content:none}
 .section h2{font-style:italic;font-size:clamp(29px,8vw,42px);font-weight:400;margin:0 0 12px;color:#805f4d}
@@ -41,14 +44,14 @@
 <section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><h1>ليلة من العمر</h1><p>دعوة لحضور حفل زفافنا</p></div></section>
 <div class="content">
 
-<section class="section verse reveal"><div class="en">A BLESSING FROM ALLAH</div><h2>آية قرآنية</h2><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
+<div class="bg-half top">\n<section class="section verse reveal"><div class="en">A BLESSING FROM ALLAH</div><h2>آية قرآنية</h2><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
 <section class="section date reveal"><div class="en">SAVE THE DATE</div><h2>موعد فرحنا</h2><strong id="dateText">الجمعة • 22 نوفمبر 2027</strong><p id="timeText">في تمام الساعة 7:00 مساءً</p></section>
 <section class="section invite-card reveal"><div class="en">YOU ARE INVITED</div><div class="card"><h2>بطاقة دعوة</h2><p>بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر.</p><h2 id="coupleNames">اسم العريس & اسم العروسة</h2><p>حضوركم يكمل فرحتنا</p></div></section>
-<section class="section countdown reveal"><div class="en">COUNTING EVERY MOMENT</div><h2>العد التنازلي</h2><div class="clock"><div class="unit"><span class="num" id="days">000</span><small>DAYS</small></div><div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div><div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div><div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div></div></section>
+</div>\n<div class="bg-half bottom">\n<section class="section countdown reveal"><div class="en">COUNTING EVERY MOMENT</div><h2>العد التنازلي</h2><div class="clock"><div class="unit"><span class="num" id="days">000</span><small>DAYS</small></div><div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div><div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div><div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div></div></section>
 <section class="section program reveal"><div class="en">THE CELEBRATION</div><h2>برنامج الحفل</h2><div class="program-list"><div class="program-item"><time>07:00 PM</time><span>استقبال الضيوف والترحيب</span></div><div class="program-item"><time>08:00 PM</time><span>دخول العروسين وبداية الاحتفال</span></div><div class="program-item"><time>09:00 PM</time><span>العشاء والاحتفال</span></div><div class="program-item"><time>11:00 PM</time><span>ختام الأمسية</span></div></div></section>
 <section class="section map reveal"><div class="en">FIND THE VENUE</div><h2>موقع الحفل</h2><p id="venueName">اسم القاعة أو الفندق</p><p id="venueAddress">اكتب عنوان مكان الحفل هنا</p><div class="mapbox">موقع الحفل على الخريطة</div><a class="link" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">افتح الموقع على Google Maps</a></section>
 <section class="section memories reveal"><div class="en">OUR MEMORIES</div><h2>بعض الذكريات</h2><p>لحظات صغيرة صنعت حكايتنا</p><div class="gallery"><div class="photo">PHOTO 01</div><div class="photo">PHOTO 02</div><div class="photo">PHOTO 03</div><div class="photo">PHOTO 04</div></div></section>
-<section class="section rsvp reveal"><div class="en">KINDLY REPLY</div><h2>تأكيد الحضور</h2><p>نتشرف بتأكيد حضوركم ومشاركتنا فرحتنا.</p><form class="form" id="rsvpForm"><input id="guestName" placeholder="الاسم بالكامل" required><select id="attendance"><option value="سأحضر بكل سرور">سأحضر بكل سرور</option><option value="أعتذر عن الحضور">أعتذر عن الحضور</option></select><input id="guestCount" type="number" min="1" max="10" value="1" placeholder="عدد الأفراد"><textarea id="guestNote" rows="2" placeholder="رسالة للعروسين (اختياري)"></textarea><button type="submit">إرسال تأكيد الحضور</button></form></section>
+</div>\n<section class="section rsvp reveal"><div class="en">KINDLY REPLY</div><h2>تأكيد الحضور</h2><p>نتشرف بتأكيد حضوركم ومشاركتنا فرحتنا.</p><form class="form" id="rsvpForm"><input id="guestName" placeholder="الاسم بالكامل" required><select id="attendance"><option value="سأحضر بكل سرور">سأحضر بكل سرور</option><option value="أعتذر عن الحضور">أعتذر عن الحضور</option></select><input id="guestCount" type="number" min="1" max="10" value="1" placeholder="عدد الأفراد"><textarea id="guestNote" rows="2" placeholder="رسالة للعروسين (اختياري)"></textarea><button type="submit">إرسال تأكيد الحضور</button></form></section>
 <div class="footer">MADE WITH LOVE · NOVA WEDDING</div>
 </div></main>
 <script>
