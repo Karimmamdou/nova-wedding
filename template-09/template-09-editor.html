@@ -65,6 +65,20 @@ textarea{resize:vertical;min-height:90px}
 </section>
 
 <section class="panel" style="grid-column:1">
+  <h1>Section 05 — Love Story Photo Gallery</h1>
+  <p class="hint">معرض رأسي بصور ونصوص بالتبادل يمين وشمال. ارفع الصور يدويًا داخل مجلد <b>template-09/assets/gallery/</b> على GitHub، ثم اكتب اسم الملف هنا مثل story-01.jpg. لا ترفع الصور داخل مجلد assets الرئيسي.</p>
+  <div class="field"><label for="galleryTitleInput">عنوان المعرض</label><input id="galleryTitleInput" value="Love Story"></div>
+  <div class="field"><label for="galleryIntroInput">الوصف أسفل العنوان</label><textarea id="galleryIntroInput">A journey of beautiful moments, unforgettable places and a love that keeps growing.</textarea></div>
+  <div class="field"><label>الصور والقصص</label><div id="galleryItemsEditor" class="events"></div></div>
+  <div class="toolbar">
+    <button type="button" class="secondary" onclick="addGalleryItem()">+ إضافة صورة / قصة</button>
+    <button type="button" onclick="saveGallery()">حفظ Photo Gallery</button>
+    <button type="button" class="secondary" onclick="resetGallery()">استعادة المحتوى الأصلي</button>
+  </div>
+  <div class="status" id="galleryStatus" role="status"></div>
+</section>
+
+<section class="panel" style="grid-column:1">
   <h1>Section 04 — Event Details</h1>
   <p class="hint">تحكم في بيانات المناسبة والأزرار. الخلفية والإطار وصندوق الخواتم من ملف Section_4.jpg وتظل ثابتة بدون تعديل.</p>
   <div class="field"><label for="eventEyebrowInput">النص الصغير أعلى العنوان</label><input id="eventEyebrowInput" value="JOIN US TO CELEBRATE"></div>
@@ -223,5 +237,59 @@ Object.entries(EVENT_FIELDS).forEach(([id,key])=>{
  $(id).addEventListener("input",previewEventDetails);
 });
 previewEventDetails();
+
+/* Section 05 — Photo Gallery editor */
+const GALLERY_KEY="nova_template09_gallery_v1";
+const DEFAULT_GALLERY={
+ title:"Love Story",
+ intro:"A journey of beautiful moments, unforgettable places and a love that keeps growing.",
+ items:[
+  {year:"2020",title:"We Met",description:"A chance encounter that felt like everything.",image:"",side:"right",alt:""},
+  {year:"2021",title:"Our First Trip",description:"New places, deeper conversations and a love for adventure.",image:"",side:"left",alt:""},
+  {year:"2023",title:"We Chose Forever",description:"A moment that changed everything.",image:"",side:"right",alt:""},
+  {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time.",image:"",side:"left",alt:""}
+ ]
+};
+let galleryItems=[];
+function loadGallery(){try{return {...DEFAULT_GALLERY,...JSON.parse(localStorage.getItem(GALLERY_KEY)||"{}")}}catch(e){return {...DEFAULT_GALLERY}}}
+function renderGalleryEditor(){
+ const data=loadGallery();
+ $("galleryTitleInput").value=data.title||"";
+ $("galleryIntroInput").value=data.intro||"";
+ galleryItems=(data.items||[]).map(x=>({...x}));
+ const root=$("galleryItemsEditor");
+ root.innerHTML=galleryItems.map((item,i)=>`
+  <div class="event">
+   <div class="event-head"><strong>Story / Photo ${i+1}</strong><div>
+    <button type="button" class="secondary" onclick="moveGalleryItem(${i},-1)" ${i===0?"disabled":""}>↑</button>
+    <button type="button" class="secondary" onclick="moveGalleryItem(${i},1)" ${i===galleryItems.length-1?"disabled":""}>↓</button>
+    <button type="button" class="secondary" onclick="deleteGalleryItem(${i})">حذف</button>
+   </div></div>
+   <div class="event-grid">
+    <div><label>السنة</label><input data-gallery-field="year" data-i="${i}" value="${esc(item.year||"")}"></div>
+    <div><label>عنوان القصة</label><input data-gallery-field="title" data-i="${i}" value="${esc(item.title||"")}"></div>
+    <div class="full"><label>الوصف</label><textarea data-gallery-field="description" data-i="${i}">${esc(item.description||"")}</textarea></div>
+    <div class="full"><label>اسم ملف الصورة داخل assets/gallery/</label><input data-gallery-field="image" data-i="${i}" value="${esc(item.image||"")}" placeholder="story-01.jpg"></div>
+    <div><label>مكان الصورة</label><select data-gallery-field="side" data-i="${i}"><option value="right" ${item.side==="right"?"selected":""}>يمين</option><option value="left" ${item.side==="left"?"selected":""}>شمال</option></select></div>
+    <div><label>وصف الصورة (اختياري)</label><input data-gallery-field="alt" data-i="${i}" value="${esc(item.alt||"")}"></div>
+   </div>
+  </div>`).join("");
+ root.querySelectorAll("[data-gallery-field]").forEach(input=>input.addEventListener("input",()=>{galleryItems[Number(input.dataset.i)][input.dataset.galleryField]=input.value;previewGallery()}));
+ root.querySelectorAll('select[data-gallery-field]').forEach(input=>input.addEventListener("change",()=>{galleryItems[Number(input.dataset.i)][input.dataset.galleryField]=input.value;previewGallery()}));
+ previewGallery();
+}
+function collectGallery(){return {title:$("galleryTitleInput").value,intro:$("galleryIntroInput").value,items:galleryItems.map(x=>({...x}))}}
+function previewGallery(){
+ const data=collectGallery();localStorage.setItem(GALLERY_KEY,JSON.stringify(data));
+ try{$("preview").contentWindow.postMessage({type:"NOVA_GALLERY_UPDATE",data},"*")}catch(e){}
+}
+function saveGallery(){previewGallery();$("galleryStatus").textContent="تم حفظ بيانات المعرض على هذا المتصفح. تأكد من رفع الصور في assets/gallery/ على GitHub.";}
+function addGalleryItem(){galleryItems.push({year:"",title:"New Memory",description:"",image:"",side:galleryItems.length%2===0?"right":"left",alt:""});renderGalleryEditor()}
+function deleteGalleryItem(i){galleryItems.splice(i,1);renderGalleryEditor()}
+function moveGalleryItem(i,d){const j=i+d;if(j<0||j>=galleryItems.length)return;[galleryItems[i],galleryItems[j]]=[galleryItems[j],galleryItems[i]];renderGalleryEditor()}
+function resetGallery(){if(!confirm("استعادة قصص وصور المعرض الافتراضية؟"))return;localStorage.setItem(GALLERY_KEY,JSON.stringify(DEFAULT_GALLERY));renderGalleryEditor()}
+$("galleryTitleInput").addEventListener("input",previewGallery);
+$("galleryIntroInput").addEventListener("input",previewGallery);
+renderGalleryEditor();
 
 </script></body></html>
