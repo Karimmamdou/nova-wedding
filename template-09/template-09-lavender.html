@@ -68,29 +68,41 @@
   }
   .timeline > *{z-index:2}
   .timeline__title{
-    position:absolute;top:3.5%;left:24%;right:5%;text-align:center;
-    font:italic clamp(30px,8vw,43px)/1.05 var(--script);color:#59445e;
-    text-shadow:0 1px rgba(255,255,255,.65)
+    position:absolute;top:4.5%;left:8%;right:8%;text-align:center;
+    font:italic clamp(34px,9vw,48px)/1.05 var(--script);color:#59445e;
+    text-shadow:0 1px rgba(255,255,255,.65);letter-spacing:.01em;
   }
-  .timeline__intro{
-    position:absolute;top:8.5%;left:43%;right:5%;text-align:center;
-    font:clamp(12px,3.4vw,16px)/1.55 var(--serif);color:#67536a;
+  .timeline__eyebrow{
+    position:absolute;top:2.2%;left:8%;right:8%;text-align:center;
+    font:600 clamp(9px,2.6vw,12px)/1.4 Arial,sans-serif;
+    letter-spacing:.28em;color:#76677a;
   }
-  .timeline-entry{
-    position:absolute;left:47%;right:5%;width:48%;text-align:center;
-    opacity:0;transform:translateY(18px);
-    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
-    color:#59445e;
+  .timeline-events{
+    position:absolute;top:21%;left:57%;right:5%;height:58%;
+    display:flex;flex-direction:column;justify-content:space-between;
+    gap:10px;text-align:left;
   }
-  .timeline-entry.is-visible{opacity:1;transform:translateY(0)}
-  .timeline-entry .year{display:block;font:600 10px Arial,sans-serif;letter-spacing:.32em;margin-bottom:7px}
-  .timeline-entry h3{font:italic clamp(23px,6vw,34px)/1.08 var(--script);font-weight:400;margin:0 0 7px}
-  .timeline-entry p{font:clamp(11px,3vw,14px)/1.45 var(--serif);margin:0 auto;max-width:240px}
-  .timeline-entry:after{content:"";display:block;width:42px;height:1px;background:#9c879d;margin:10px auto 0}
-  .entry-1{top:17%}.entry-2{top:34%}.entry-3{top:51%}.entry-4{top:68%}.entry-5{top:84%}
-  .timeline-note{
-    position:absolute;bottom:2.2%;left:37%;right:4%;font:italic 11px var(--serif);
-    text-align:center;color:#725c74;opacity:.82
+  .timeline-event{
+    color:#59445e;min-height:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:2px 0;text-shadow:0 1px rgba(255,255,255,.45);
+  }
+  .timeline-event__time{
+    display:block;font:500 clamp(10px,2.8vw,13px)/1.3 Arial,sans-serif;
+    letter-spacing:.22em;color:#76677a;margin-bottom:5px;
+  }
+  .timeline-event__title{
+    display:block;font:italic clamp(25px,7vw,37px)/1.05 var(--script);
+    color:#59445e;overflow-wrap:anywhere;
+  }
+  .timeline-event__description{
+    font:clamp(10px,2.8vw,13px)/1.35 var(--serif);
+    color:#67536a;margin-top:4px;
+  }
+  .timeline-note{display:none}
+  @media(max-width:380px){
+    .timeline-events{left:55%;right:4%;top:20%;height:60%}
+    .timeline-event__title{font-size:clamp(22px,6.5vw,29px)}
   }
   .next-section{
     min-height:34vh;padding:54px 26px 70px;text-align:center;
@@ -133,31 +145,16 @@
     </div>
   </section>
 
-  <section class="timeline" id="timeline" aria-label="Our story timeline">
-    <h2 class="timeline__title">Our Story</h2>
-    <p class="timeline__intro">A collection of moments that brought us here.</p>
-
-    <article class="timeline-entry entry-1">
-      <span class="year">2020</span><h3>We Met</h3>
-      <p>A chance encounter that felt like everything.</p>
-    </article>
-    <article class="timeline-entry entry-2">
-      <span class="year">2021</span><h3>Our First Trip</h3>
-      <p>New places, deeper conversations and a love for adventure.</p>
-    </article>
-    <article class="timeline-entry entry-3">
-      <span class="year">2023</span><h3>We Chose Forever</h3>
-      <p>A moment that changed everything.</p>
-    </article>
-    <article class="timeline-entry entry-4">
-      <span class="year">2024</span><h3>A New Chapter</h3>
-      <p>Growing together, one beautiful day at a time.</p>
-    </article>
-    <article class="timeline-entry entry-5">
-      <span class="year">2027</span><h3>Forever Begins</h3>
-      <p>And now, the beginning of our next adventure.</p>
-    </article>
-    <div class="timeline-note">Our story, written in little moments.</div>
+  <section class="timeline" id="timeline" aria-label="Wedding day timeline">
+    <div class="timeline__eyebrow" id="timelineEyebrow">THE TIMELINE</div>
+    <h2 class="timeline__title" id="timelineTitle">Our Wedding Day</h2>
+    <div class="timeline-events" id="timelineEvents" aria-live="polite">
+      <article class="timeline-event"><span class="timeline-event__time">6:00 PM</span><span class="timeline-event__title">Wedding Begins</span></article>
+      <article class="timeline-event"><span class="timeline-event__time">6:30 PM</span><span class="timeline-event__title">Guest Arrivals</span></article>
+      <article class="timeline-event"><span class="timeline-event__time">7:30 PM</span><span class="timeline-event__title">Ceremony</span></article>
+      <article class="timeline-event"><span class="timeline-event__time">8:00 PM</span><span class="timeline-event__title">Dinner</span></article>
+      <article class="timeline-event"><span class="timeline-event__time">8:30 PM</span><span class="timeline-event__title">First Dance</span></article>
+    </div>
   </section>
 
   <section class="next-section" aria-label="Next invitation sections placeholder">
@@ -167,21 +164,56 @@
   </section>
 </main>
 <script>
-  // Scroll reveal for timeline entries. The artwork remains baked into the supplied image.
-  const entries = document.querySelectorAll(".timeline-entry");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver((items) => {
-      items.forEach((item) => {
-        if (item.isIntersecting) {
-          item.target.classList.add("is-visible");
-          observer.unobserve(item.target);
-        }
-      });
-    }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
-    entries.forEach((entry) => observer.observe(entry));
-  } else {
-    entries.forEach((entry) => entry.classList.add("is-visible"));
+  const TIMELINE_KEY = "nova_template09_timeline_v1";
+  const defaultTimeline = {
+    eyebrow: "THE TIMELINE",
+    title: "Our Wedding Day",
+    events: [
+      { time: "6:00 PM", title: "Wedding Begins", description: "" },
+      { time: "6:30 PM", title: "Guest Arrivals", description: "" },
+      { time: "7:30 PM", title: "Ceremony", description: "" },
+      { time: "8:00 PM", title: "Dinner", description: "" },
+      { time: "8:30 PM", title: "First Dance", description: "" }
+    ]
+  };
+  function loadTimeline(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(TIMELINE_KEY) || "null");
+      return saved && Array.isArray(saved.events) ? saved : defaultTimeline;
+    } catch(e) { return defaultTimeline; }
   }
+  function renderTimeline(){
+    const data = loadTimeline();
+    const eyebrow = document.getElementById("timelineEyebrow");
+    const title = document.getElementById("timelineTitle");
+    const list = document.getElementById("timelineEvents");
+    if (!eyebrow || !title || !list) return;
+    eyebrow.textContent = data.eyebrow || "";
+    title.textContent = data.title || "";
+    list.innerHTML = "";
+    data.events.forEach((event) => {
+      const card = document.createElement("article");
+      card.className = "timeline-event";
+      const time = document.createElement("span");
+      time.className = "timeline-event__time";
+      time.textContent = event.time || "";
+      const heading = document.createElement("span");
+      heading.className = "timeline-event__title";
+      heading.textContent = event.title || "";
+      card.append(time, heading);
+      if (event.description) {
+        const description = document.createElement("span");
+        description.className = "timeline-event__description";
+        description.textContent = event.description;
+        card.append(description);
+      }
+      list.append(card);
+    });
+  }
+  renderTimeline();
+  window.addEventListener("storage", (event) => {
+    if (event.key === TIMELINE_KEY) renderTimeline();
+  });
 </script>
 </body>
 </html>
