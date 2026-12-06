@@ -393,11 +393,14 @@ const VISIBILITY_KEY="nova_template09_visibility_v1";
 const DEFAULT_VISIBILITY={hero:true,sectionTwo:true,timeline:true,eventDetails:true,gallery:true,rsvp:true};
 function loadVisibility(){try{return {...DEFAULT_VISIBILITY,...JSON.parse(localStorage.getItem(VISIBILITY_KEY)||"{}")}}catch(e){return {...DEFAULT_VISIBILITY}}}
 function collectVisibility(){const data={};document.querySelectorAll("[data-visibility]").forEach(input=>{data[input.dataset.visibility]=input.checked});return {...DEFAULT_VISIBILITY,...data}}
-function previewVisibility(){
+function previewVisibility(event){
+ if(event?.target?.dataset?.visibility){
+  const key=event.target.dataset.visibility;
+  document.querySelectorAll('[data-visibility="'+key+'"]').forEach(other=>{other.checked=event.target.checked});
+ }
  const data=collectVisibility();localStorage.setItem(VISIBILITY_KEY,JSON.stringify(data));
  try{$("preview").contentWindow.postMessage({type:"NOVA_SECTION_VISIBILITY_UPDATE",data},"*")}catch(e){}
  $("visibilityStatus").textContent="تم تحديث إظهار وإخفاء الأقسام في المعاينة.";
- document.querySelectorAll("[data-visibility]").forEach(input=>{const twin=document.querySelectorAll('[data-visibility="'+input.dataset.visibility+'"]');twin.forEach(other=>{if(other!==input)other.checked=input.checked})});
 }
 const visibilitySaved=loadVisibility();
 document.querySelectorAll("[data-visibility]").forEach(input=>{
