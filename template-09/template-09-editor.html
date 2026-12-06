@@ -103,12 +103,11 @@ const DEFAULT_TIMELINE={
   {year:"2020",title:"We Met",description:"A chance encounter that felt like everything."},
   {year:"2021",title:"Our First Trip",description:"New places, deeper conversations and a love for adventure."},
   {year:"2023",title:"We Chose Forever",description:"A moment that changed everything."},
-  {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time."},
-  {year:"2027",title:"Forever Begins",description:"And now, the beginning of our next adventure."}
+  {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time."}
  ]
 };
 let timelineEvents=[];
-function loadTimeline(){try{return {...DEFAULT_TIMELINE,...JSON.parse(localStorage.getItem(TIMELINE_KEY)||"{}")}}catch(e){return {...DEFAULT_TIMELINE}}}
+function loadTimeline(){try{const data={...DEFAULT_TIMELINE,...JSON.parse(localStorage.getItem(TIMELINE_KEY)||"{}")};data.events=(data.events||[]).filter(x=>!(String(x.year)==="2027"&&String(x.title)==="Forever Begins"));return data}catch(e){return {...DEFAULT_TIMELINE}}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderTimelineEditor(){
  const savedTimeline=loadTimeline();
