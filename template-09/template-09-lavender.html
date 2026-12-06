@@ -266,6 +266,8 @@
     (data.events||[]).forEach((item,index)=>{
       const article=document.createElement("article");
       article.className="timeline-entry entry-"+(index+1);
+      const count=(data.events||[]).length;
+      article.style.top=(count>1 ? (16 + index*(68/(count-1))) : 50)+"%";
       const year=document.createElement("span");year.className="year";year.textContent=item.year||"";
       const heading=document.createElement("h3");heading.textContent=item.title||"";
       const desc=document.createElement("p");desc.textContent=item.description||"";
