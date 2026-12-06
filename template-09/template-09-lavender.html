@@ -18,6 +18,31 @@
   html{scroll-behavior:smooth;background:var(--paper)}
   body{margin:0;color:var(--plum);font-family:var(--serif);background:var(--paper);overflow-x:hidden}
   .invitation{width:100%;max-width:520px;margin:0 auto;background:var(--paper);box-shadow:0 0 36px rgba(67,48,55,.12)}
+  body.is-locked{height:100dvh;overflow:hidden}
+  .invitation{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s ease}
+  body.is-open .invitation{opacity:1;visibility:visible}
+  .intro-screen{
+    position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:stretch;
+    background:#f8eee7;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease;
+  }
+  .intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+  .intro-screen__stage{position:relative;width:min(100%,520px);height:100dvh;overflow:hidden;background:#f8eee7;isolation:isolate}
+  .intro-screen__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .intro-screen__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,30,42,.02) 45%,rgba(45,30,42,.18) 100%);pointer-events:none}
+  .intro-screen__open{
+    position:absolute;left:50%;bottom:max(10%,env(safe-area-inset-bottom) + 42px);transform:translateX(-50%);
+    display:flex;align-items:center;gap:13px;white-space:nowrap;border:1px solid rgba(126,96,112,.52);
+    border-radius:999px;padding:15px 25px;background:rgba(255,249,244,.84);color:#59445e;
+    font:600 11px/1 Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;
+    box-shadow:0 8px 28px rgba(73,48,66,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    cursor:pointer;transition:opacity .35s ease,transform .35s ease;
+  }
+  .intro-screen__open::before,.intro-screen__open::after{content:"";width:17px;height:1px;background:#a58c9b}
+  .intro-screen__open:active{transform:translateX(-50%) scale(.97)}
+  .intro-screen.is-playing .intro-screen__open{opacity:0;pointer-events:none;transform:translate(-50%,10px)}
+  @media(min-width:700px){.intro-screen__stage{box-shadow:0 0 40px rgba(67,48,55,.14)}}
+  @media(prefers-reduced-motion:reduce){.intro-screen,.invitation{transition-duration:.01ms}}
+
   .hero{
     position:relative;width:100%;aspect-ratio:768/1344;min-height:620px;margin-bottom:-12px;
     overflow:hidden;isolation:isolate;background:#FBEFE6;
@@ -325,7 +350,16 @@
   }
 </style>
 </head>
-<body>
+<body class="is-locked">
+<div class="intro-screen" id="introScreen" aria-label="Open wedding invitation">
+  <div class="intro-screen__stage">
+    <video class="intro-screen__video" id="introVideo" playsinline webkit-playsinline preload="auto" muted>
+      <source src="assets/lavender-intro.mp4?v=1" type="video/mp4">
+    </video>
+    <div class="intro-screen__shade" aria-hidden="true"></div>
+    <button class="intro-screen__open" id="introOpen" type="button">Tap Here to Open</button>
+  </div>
+</div>
 <main class="invitation">
   <section class="hero" aria-label="Wedding invitation cover">
     <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/lavender-timeline-bg.jpg">
@@ -658,6 +692,46 @@
     if(event.data?.type==="NOVA_GALLERY_UPDATE"&&event.data.data){applyGallery(event.data.data);}
     if(event.data?.type==="NOVA_RSVP_UPDATE"&&event.data.data){applyRsvp(event.data.data);}
   });
+</script>
+<script>
+(()=>{
+  const screen=document.getElementById("introScreen");
+  const video=document.getElementById("introVideo");
+  const button=document.getElementById("introOpen");
+  const previewMode=new URLSearchParams(location.search).has("preview");
+  if(previewMode){
+    document.body.classList.remove("is-locked");
+    document.body.classList.add("is-open");
+    screen?.remove();
+    return;
+  }
+  let opened=false;
+  function revealInvitation(){
+    if(opened)return;
+    opened=true;
+    screen.classList.add("is-leaving");
+    document.body.classList.remove("is-locked");
+    document.body.classList.add("is-open");
+    window.setTimeout(()=>screen.remove(),950);
+  }
+  button.addEventListener("click",async()=>{
+    if(opened)return;
+    screen.classList.add("is-playing");
+    button.disabled=true;
+    try{
+      video.currentTime=0;
+      await video.play();
+    }catch(error){
+      // If playback is blocked, a second direct tap remains the only required user gesture.
+      screen.classList.remove("is-playing");
+      button.disabled=false;
+    }
+  });
+  video.addEventListener("ended",revealInvitation,{once:true});
+  video.addEventListener("error",()=>{
+    if(screen.classList.contains("is-playing"))revealInvitation();
+  },{once:true});
+})();
 </script>
 </body>
 </html>
