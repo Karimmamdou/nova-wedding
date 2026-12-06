@@ -108,12 +108,12 @@
     overflow:hidden;isolation:isolate;color:#59445e;
   }
   .timeline__title{
-    position:absolute;top:3.5%;left:24%;right:5%;text-align:center;
+    position:absolute;top:1.5%;left:24%;right:5%;text-align:center;
     font:italic clamp(30px,8vw,43px)/1.05 var(--script);color:#59445e;
     text-shadow:0 1px rgba(255,255,255,.65);
   }
   .timeline__intro{
-    position:absolute;top:8.5%;left:43%;right:5%;text-align:center;
+    position:absolute;top:6.5%;left:43%;right:5%;text-align:center;
     font:clamp(12px,3.4vw,16px)/1.55 var(--serif);color:#67536a;
   }
   .timeline-entry{
@@ -127,7 +127,7 @@
   .timeline-entry h3{font:italic clamp(23px,6vw,34px)/1.08 var(--script);font-weight:400;margin:0 0 7px}
   .timeline-entry p{font:clamp(11px,3vw,14px)/1.45 var(--serif);margin:0 auto;max-width:240px}
   .timeline-entry:after{content:"";display:block;width:42px;height:1px;background:#9c879d;margin:10px auto 0}
-  .entry-1{top:17%}.entry-2{top:34%}.entry-3{top:51%}.entry-4{top:68%}.entry-5{top:84%}
+  .entry-1{top:17%}.entry-2{top:39%}.entry-3{top:61%}.entry-4{top:83%}
   @media(max-width:380px){
     .timeline-entry{left:46%;right:4%;width:50%}
     .timeline-entry h3{font-size:clamp(21px,5.8vw,27px)}
@@ -197,7 +197,6 @@
       <article class="timeline-entry entry-2"><span class="year">2021</span><h3>Our First Trip</h3><p>New places, deeper conversations and a love for adventure.</p></article>
       <article class="timeline-entry entry-3"><span class="year">2023</span><h3>We Chose Forever</h3><p>A moment that changed everything.</p></article>
       <article class="timeline-entry entry-4"><span class="year">2024</span><h3>A New Chapter</h3><p>Growing together, one beautiful day at a time.</p></article>
-      <article class="timeline-entry entry-5"><span class="year">2027</span><h3>Forever Begins</h3><p>And now, the beginning of our next adventure.</p></article>
     </div>
   </section>
 
@@ -255,11 +254,10 @@
       {year:"2021",title:"Our First Trip",description:"New places, deeper conversations and a love for adventure."},
       {year:"2023",title:"We Chose Forever",description:"A moment that changed everything."},
       {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time."},
-      {year:"2027",title:"Forever Begins",description:"And now, the beginning of our next adventure."}
-    ]
+       ]
   };
   function readTimeline(){
-    try{return {...defaultTimeline,...JSON.parse(localStorage.getItem(TIMELINE_KEY)||"{}")};}
+    try{const data={...defaultTimeline,...JSON.parse(localStorage.getItem(TIMELINE_KEY)||"{}")};data.events=(data.events||[]).filter(x=>!(String(x.year)==="2027"&&String(x.title)==="Forever Begins"));return data;}
     catch(e){return defaultTimeline;}
   }
   function applyTimeline(data){
