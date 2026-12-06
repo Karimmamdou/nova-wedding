@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7eee5"><title>Nova Wedding — Garden Romance</title>
+<style>
+:root{--paper:#f7eee5;--ink:#665044;--gold:#b28a55;--rose:#d8a9a0;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);overflow-x:hidden}
+.invite{width:100%;max-width:520px;margin:auto;background:var(--paper);box-shadow:0 0 34px #6d4d371a}
+.intro{position:fixed;inset:0;z-index:50;background:#f7eee5;display:grid;place-items:center;transition:opacity .8s,visibility .8s}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro video{position:absolute;width:100%;height:100%;object-fit:cover}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#f7eee5aa,transparent 40%)}
+.open{position:absolute;z-index:2;bottom:12%;border:1px solid #b28a55;border-radius:99px;padding:15px 28px;background:#fffaf0df;color:#74583d;letter-spacing:.12em;font:600 12px Arial;backdrop-filter:blur(8px)}
+.hero{height:min(178vw,900px);min-height:650px;position:relative;overflow:hidden;background:#f6e9de}
+.hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--paper))}
+.hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:55%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff}
+.hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-copy h1{font-size:clamp(44px,13vw,68px);font-style:italic;font-weight:400;margin:14px 0 5px}.hero-copy p{font-size:17px;margin:0}
+.content{position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
+.content-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;opacity:.96}
+.section{position:relative;min-height:310px;padding:46px 34px 38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.section:before{content:"";position:absolute;inset:18px 14px;border:1px solid #bd9a6c88;border-radius:42% 42% 8px 8px/12% 12% 8px 8px;pointer-events:none}
+.section h2{font-style:italic;font-size:clamp(29px,8vw,42px);font-weight:400;margin:0 0 12px;color:#805f4d}
+.en{font:9px Arial;letter-spacing:.24em;color:#a27c5d;margin-bottom:16px}
+.section p{font-size:16px;line-height:1.9;max-width:390px;margin:5px auto}
+.verse{min-height:280px}.verse p{font-size:18px;line-height:2.1}
+.date{min-height:270px}.date strong{font-size:26px;font-weight:400}
+.invite-card{min-height:330px}.invite-card .card{border:1px solid #b28a55;padding:22px 18px;width:100%;background:#fffaf044;box-shadow:0 8px 24px #7b57331a}
+.countdown{min-height:280px}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:400px;margin-top:18px;direction:ltr}
+.unit{padding:8px 2px;border-inline-start:1px solid #b28a5577}.unit:first-child{border:0}.num{font-size:30px;font-style:italic}.unit small{display:block;font:9px Arial;letter-spacing:.12em;margin-top:6px}
+.program{min-height:370px}.program-list{display:grid;gap:12px;width:100%;max-width:390px;margin-top:10px}.program-item{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;text-align:right;padding:10px 12px;border-bottom:1px solid #b28a5555;background:#fffaf044}.program-item time{font:12px Arial;color:#a0784e}
+.map{min-height:340px}.mapbox{width:100%;height:145px;border:1px solid #b28a55;background:linear-gradient(135deg,#ead9c7,#f8eee5);display:grid;place-items:center;margin:12px 0}.link{display:inline-block;border:1px solid #a9855b;border-radius:99px;padding:12px 22px;color:#74583d;text-decoration:none;font:11px Arial;letter-spacing:.12em;background:#fffaf077}
+.memories{min-height:390px}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;margin-top:12px}.photo{aspect-ratio:1/1.12;border:5px solid #fffaf0;box-shadow:0 5px 14px #73583a22;background:linear-gradient(145deg,#e6d2c2,#f9eee3);display:grid;place-items:center;color:#a17d5d;font:10px Arial;letter-spacing:.1em}.photo:nth-child(2){transform:rotate(2deg)}.photo:nth-child(3){transform:rotate(-2deg)}
+.rsvp{min-height:420px}.form{width:100%;display:grid;gap:10px;margin-top:12px;text-align:right}.form input,.form select,.form textarea{width:100%;border:1px solid #c8aa8a;border-radius:8px;padding:12px;background:#fffaf0cc;color:#665044;font:14px Arial}.form button{border:1px solid #a9855b;background:#a9855b;color:white;border-radius:99px;padding:14px;font:600 11px Arial;letter-spacing:.15em}
+.footer{padding:30px 15px;text-align:center;font:10px Arial;letter-spacing:.18em;color:#9a795b}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.reveal.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style></head>
+<body>
+<div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
+<main class="invite">
+<section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><h1>ليلة من العمر</h1><p>دعوة لحضور حفل زفافنا</p></div></section>
+<div class="content">
+<img class="content-art" src="assets/invitation-background.png" alt="">
+<section class="section verse reveal"><div class="en">A BLESSING FROM ALLAH</div><h2>آية قرآنية</h2><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
+<section class="section date reveal"><div class="en">SAVE THE DATE</div><h2>موعد فرحنا</h2><strong id="dateText">الجمعة • 22 نوفمبر 2027</strong><p id="timeText">في تمام الساعة 7:00 مساءً</p></section>
+<section class="section invite-card reveal"><div class="en">YOU ARE INVITED</div><div class="card"><h2>بطاقة دعوة</h2><p>بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر.</p><h2 id="coupleNames">اسم العريس & اسم العروسة</h2><p>حضوركم يكمل فرحتنا</p></div></section>
+<section class="section countdown reveal"><div class="en">COUNTING EVERY MOMENT</div><h2>العد التنازلي</h2><div class="clock"><div class="unit"><span class="num" id="days">000</span><small>DAYS</small></div><div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div><div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div><div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div></div></section>
+<section class="section program reveal"><div class="en">THE CELEBRATION</div><h2>برنامج الحفل</h2><div class="program-list"><div class="program-item"><time>07:00 PM</time><span>استقبال الضيوف والترحيب</span></div><div class="program-item"><time>08:00 PM</time><span>دخول العروسين وبداية الاحتفال</span></div><div class="program-item"><time>09:00 PM</time><span>العشاء والاحتفال</span></div><div class="program-item"><time>11:00 PM</time><span>ختام الأمسية</span></div></div></section>
+<section class="section map reveal"><div class="en">FIND THE VENUE</div><h2>موقع الحفل</h2><p id="venueName">اسم القاعة أو الفندق</p><p id="venueAddress">اكتب عنوان مكان الحفل هنا</p><div class="mapbox">موقع الحفل على الخريطة</div><a class="link" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">افتح الموقع على Google Maps</a></section>
+<section class="section memories reveal"><div class="en">OUR MEMORIES</div><h2>بعض الذكريات</h2><p>لحظات صغيرة صنعت حكايتنا</p><div class="gallery"><div class="photo">PHOTO 01</div><div class="photo">PHOTO 02</div><div class="photo">PHOTO 03</div><div class="photo">PHOTO 04</div></div></section>
+<section class="section rsvp reveal"><div class="en">KINDLY REPLY</div><h2>تأكيد الحضور</h2><p>نتشرف بتأكيد حضوركم ومشاركتنا فرحتنا.</p><form class="form" id="rsvpForm"><input id="guestName" placeholder="الاسم بالكامل" required><select id="attendance"><option value="سأحضر بكل سرور">سأحضر بكل سرور</option><option value="أعتذر عن الحضور">أعتذر عن الحضور</option></select><input id="guestCount" type="number" min="1" max="10" value="1" placeholder="عدد الأفراد"><textarea id="guestNote" rows="2" placeholder="رسالة للعروسين (اختياري)"></textarea><button type="submit">إرسال تأكيد الحضور</button></form></section>
+<div class="footer">MADE WITH LOVE · NOVA WEDDING</div>
+</div></main>
+<script>
+const targetDate=new Date('2027-11-22T19:00:00');
+function tick(){let d=Math.max(0,targetDate-Date.now()),s=Math.floor(d/1000);document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('seconds').textContent=String(s%60).padStart(2,'0')}
+tick();setInterval(tick,1000);
+const intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),heroVideo=document.getElementById('heroVideo');
+document.getElementById('openBtn').addEventListener('click',()=>{introVideo.pause();intro.classList.add('hide');heroVideo.play().catch(()=>{});document.body.style.overflow='auto'});
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();alert('تم تسجيل الرد محلياً. اربط رقم واتساب أو خدمة استقبال الردود قبل النشر.');});
+</script></body></html>
