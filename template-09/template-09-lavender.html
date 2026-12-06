@@ -170,6 +170,53 @@
     .event-details__address{font-size:11px}
   }
 
+  /* Section 06 — RSVP */
+  .rsvp-section{
+    position:relative;width:100%;aspect-ratio:864/1536;min-height:850px;
+    background:#FBEFE6 url("assets/section_6.jpg?v=1") center top/100% 100% no-repeat;
+    overflow:hidden;isolation:isolate;color:#59445e;text-align:center;
+  }
+  .rsvp-section__title,.rsvp-section__intro,.rsvp-section__deadline{
+    position:absolute;left:9%;right:9%;text-shadow:0 1px rgba(255,255,255,.58);
+  }
+  .rsvp-section__title{top:5.5%;margin:0;font:italic clamp(38px,10vw,54px)/1.08 var(--script);font-weight:400;color:#59445e}
+  .rsvp-section__intro{top:13.5%;font:clamp(14px,3.8vw,18px)/1.6 var(--serif);color:#67536a}
+  .rsvp-section__deadline{top:21.5%;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.2em;color:#806e82}
+  .rsvp-form{
+    position:absolute;left:10%;right:10%;top:51%;display:grid;gap:13px;
+    padding:18px 16px 16px;border:1px solid rgba(143,119,137,.38);
+    border-radius:18px;background:rgba(255,249,244,.72);
+    box-shadow:0 8px 26px rgba(91,68,86,.08);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    text-align:left;
+  }
+  .rsvp-form__field{display:grid;gap:6px;min-width:0}
+  .rsvp-form__field label{font:600 9px/1.4 Arial,sans-serif;letter-spacing:.16em;color:#78647c;text-transform:uppercase}
+  .rsvp-form__field input,.rsvp-form__field select{
+    width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(137,112,133,.38);
+    border-radius:9px;background:rgba(255,255,255,.78);color:#59445e;
+    font:14px var(--serif);outline:none;
+  }
+  .rsvp-form__field input:focus,.rsvp-form__field select:focus{border-color:#927b98;box-shadow:0 0 0 2px rgba(146,123,152,.12)}
+  .rsvp-form__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rsvp-form__submit{
+    min-height:48px;border:1px solid #8f7b91;border-radius:999px;
+    background:rgba(255,255,255,.62);color:#65516a;
+    font:700 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+    cursor:pointer;transition:transform .2s ease,background .2s ease;
+  }
+  .rsvp-form__submit:active{transform:scale(.985);background:#fff}
+  .rsvp-form__note{min-height:16px;margin:0;text-align:center;font:italic 12px/1.4 var(--serif);color:#76677a}
+  @media(max-width:380px){
+    .rsvp-section{min-height:790px}
+    .rsvp-section__title{top:5%;font-size:clamp(34px,9vw,42px)}
+    .rsvp-section__intro{top:13%;font-size:13px}
+    .rsvp-section__deadline{top:21%;font-size:9px}
+    .rsvp-form{top:49%;left:8%;right:8%;gap:10px;padding:14px 12px}
+    .rsvp-form__field input,.rsvp-form__field select{min-height:40px;font-size:13px}
+    .rsvp-form__submit{min-height:44px}
+  }
+
   /* Section 05 — vertical photo story gallery */
   .photo-gallery{
     position:relative;width:100%;min-height:1160px;aspect-ratio:864/2200;
@@ -333,10 +380,39 @@
     </div>
   </section>
 
-  <section class="next-section" aria-label="Next invitation sections placeholder">
-    <div class="eyebrow">To be continued</div>
-    <h2>More beautiful moments</h2>
-    <p>This prototype intentionally starts with the Hero and Timeline only. Additional invitation sections will be added one by one after visual approval.</p>
+  <section class="rsvp-section" id="rsvpSection" aria-label="Kindly RSVP">
+    <h2 class="rsvp-section__title" id="rsvpTitle">Kindly RSVP</h2>
+    <p class="rsvp-section__intro" id="rsvpIntro">Your presence would mean the world to us. Please let us know if you’ll be joining us as we celebrate our special day.</p>
+    <div class="rsvp-section__deadline" id="rsvpDeadline"></div>
+    <form class="rsvp-form" id="rsvpForm">
+      <div class="rsvp-form__field">
+        <label for="rsvpGuestName" id="rsvpNameLabel">YOUR NAME</label>
+        <input id="rsvpGuestName" name="guestName" type="text" autocomplete="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="rsvp-form__row">
+        <div class="rsvp-form__field">
+          <label for="rsvpAttendance" id="rsvpAttendanceLabel">WILL YOU ATTEND?</label>
+          <select id="rsvpAttendance" name="attendance" required>
+            <option value="yes">Joyfully accepts</option>
+            <option value="no">Regretfully declines</option>
+          </select>
+        </div>
+        <div class="rsvp-form__field">
+          <label for="rsvpGuests" id="rsvpGuestsLabel">GUESTS</label>
+          <select id="rsvpGuests" name="guests">
+            <option value="1">1 Guest</option><option value="2">2 Guests</option>
+            <option value="3">3 Guests</option><option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="rsvp-form__field">
+        <label for="rsvpMessage" id="rsvpMessageLabel">A NOTE FOR THE COUPLE (OPTIONAL)</label>
+        <input id="rsvpMessage" name="message" type="text" placeholder="Write a short message">
+      </div>
+      <button class="rsvp-form__submit" type="submit" id="rsvpSubmitText">SEND RSVP</button>
+      <p class="rsvp-form__note" id="rsvpFormNote" role="status"></p>
+    </form>
   </section>
 </main>
 <script>
@@ -500,11 +576,49 @@
   }
   applyGallery(readGallery());
 
+  const RSVP_KEY="nova_template09_rsvp_v1";
+  const defaultRsvp={
+    title:"Kindly RSVP",
+    intro:"Your presence would mean the world to us. Please let us know if you’ll be joining us as we celebrate our special day.",
+    deadline:"",
+    nameLabel:"YOUR NAME",namePlaceholder:"Enter your full name",
+    attendanceLabel:"WILL YOU ATTEND?",acceptText:"Joyfully accepts",declineText:"Regretfully declines",
+    guestsLabel:"GUESTS",messageLabel:"A NOTE FOR THE COUPLE (OPTIONAL)",messagePlaceholder:"Write a short message",
+    submitText:"SEND RSVP",whatsappNumber:""
+  };
+  function readRsvp(){try{return {...defaultRsvp,...JSON.parse(localStorage.getItem(RSVP_KEY)||"{}")}}catch(e){return {...defaultRsvp}}}
+  function applyRsvp(data){
+    const textFields={rsvpTitle:"title",rsvpIntro:"intro",rsvpNameLabel:"nameLabel",rsvpAttendanceLabel:"attendanceLabel",rsvpGuestsLabel:"guestsLabel",rsvpMessageLabel:"messageLabel",rsvpSubmitText:"submitText"};
+    Object.entries(textFields).forEach(([id,key])=>{const n=document.getElementById(id);if(n)n.textContent=data[key]||"";});
+    const name=document.getElementById("rsvpGuestName");name.placeholder=data.namePlaceholder||"";
+    const message=document.getElementById("rsvpMessage");message.placeholder=data.messagePlaceholder||"";
+    const attendance=document.getElementById("rsvpAttendance");
+    attendance.options[0].text=data.acceptText||"Joyfully accepts";
+    attendance.options[1].text=data.declineText||"Regretfully declines";
+    document.getElementById("rsvpDeadline").textContent=data.deadline?("KINDLY REPLY BY "+data.deadline.toUpperCase()):"";
+  }
+  applyRsvp(readRsvp());
+  document.getElementById("rsvpForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const data=readRsvp();
+    const name=document.getElementById("rsvpGuestName").value.trim();
+    const attendance=document.getElementById("rsvpAttendance").value;
+    const guests=document.getElementById("rsvpGuests").value;
+    const note=document.getElementById("rsvpMessage").value.trim();
+    const status=document.getElementById("rsvpFormNote");
+    const phone=String(data.whatsappNumber||"").replace(/\D/g,"");
+    if(!phone){status.textContent="RSVP contact number will be added soon.";return;}
+    const message=["Wedding RSVP", "Name: "+name, "Attendance: "+(attendance==="yes"?"Joyfully accepts":"Regretfully declines"), "Guests: "+(attendance==="yes"?guests:"0"), note?"Message: "+note:""].filter(Boolean).join("\n");
+    window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");
+    status.textContent="Your RSVP message is ready to send on WhatsApp.";
+  });
+
   window.addEventListener("message",event=>{
     if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){applySectionTwo(event.data.data);}
     if(event.data?.type==="NOVA_TIMELINE_UPDATE"&&event.data.data){applyTimeline(event.data.data);}
     if(event.data?.type==="NOVA_EVENT_DETAILS_UPDATE"&&event.data.data){applyEventDetails(event.data.data);}
     if(event.data?.type==="NOVA_GALLERY_UPDATE"&&event.data.data){applyGallery(event.data.data);}
+    if(event.data?.type==="NOVA_RSVP_UPDATE"&&event.data.data){applyRsvp(event.data.data);}
   });
 </script>
 </body>
