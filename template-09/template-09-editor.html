@@ -79,6 +79,29 @@ textarea{resize:vertical;min-height:90px}
 </section>
 
 <section class="panel" style="grid-column:1">
+  <h1>Section 06 — RSVP Confirmation</h1>
+  <p class="hint">عدّل نصوص تأكيد الحضور ورقم واتساب الذي ستصل إليه الردود. أدخل الرقم بكود الدولة بدون + أو مسافات، مثال: 9665XXXXXXXX.</p>
+  <div class="field"><label for="rsvpTitleInput">عنوان القسم</label><input id="rsvpTitleInput" value="Kindly RSVP"></div>
+  <div class="field"><label for="rsvpIntroInput">رسالة الدعوة لتأكيد الحضور</label><textarea id="rsvpIntroInput">Your presence would mean the world to us. Please let us know if you’ll be joining us as we celebrate our special day.</textarea></div>
+  <div class="field"><label for="rsvpDeadlineInput">آخر موعد للرد (اختياري)</label><input id="rsvpDeadlineInput" placeholder="e.g. 10 November 2027"></div>
+  <div class="field"><label for="rsvpPhoneInput">رقم واتساب لاستقبال التأكيدات</label><input id="rsvpPhoneInput" type="tel" inputmode="numeric" placeholder="9665XXXXXXXX"></div>
+  <div class="field"><label for="rsvpNameLabelInput">عنوان خانة الاسم</label><input id="rsvpNameLabelInput" value="YOUR NAME"></div>
+  <div class="field"><label for="rsvpNamePlaceholderInput">النص داخل خانة الاسم</label><input id="rsvpNamePlaceholderInput" value="Enter your full name"></div>
+  <div class="field"><label for="rsvpAttendanceLabelInput">عنوان اختيار الحضور</label><input id="rsvpAttendanceLabelInput" value="WILL YOU ATTEND?"></div>
+  <div class="field"><label for="rsvpAcceptTextInput">اختيار الحضور</label><input id="rsvpAcceptTextInput" value="Joyfully accepts"></div>
+  <div class="field"><label for="rsvpDeclineTextInput">اختيار الاعتذار</label><input id="rsvpDeclineTextInput" value="Regretfully declines"></div>
+  <div class="field"><label for="rsvpGuestsLabelInput">عنوان عدد الحضور</label><input id="rsvpGuestsLabelInput" value="GUESTS"></div>
+  <div class="field"><label for="rsvpMessageLabelInput">عنوان الرسالة الاختيارية</label><input id="rsvpMessageLabelInput" value="A NOTE FOR THE COUPLE (OPTIONAL)"></div>
+  <div class="field"><label for="rsvpMessagePlaceholderInput">النص داخل الرسالة</label><input id="rsvpMessagePlaceholderInput" value="Write a short message"></div>
+  <div class="field"><label for="rsvpSubmitTextInput">نص زر الإرسال</label><input id="rsvpSubmitTextInput" value="SEND RSVP"></div>
+  <div class="toolbar">
+    <button type="button" onclick="saveRsvp()">حفظ RSVP</button>
+    <button type="button" class="secondary" onclick="resetRsvp()">استعادة النصوص الأصلية</button>
+  </div>
+  <div class="status" id="rsvpStatus" role="status"></div>
+</section>
+
+<section class="panel" style="grid-column:1">
   <h1>Section 04 — Event Details</h1>
   <p class="hint">تحكم في بيانات المناسبة والأزرار. الخلفية والإطار وصندوق الخواتم من ملف Section_4.jpg وتظل ثابتة بدون تعديل.</p>
   <div class="field"><label for="eventEyebrowInput">النص الصغير أعلى العنوان</label><input id="eventEyebrowInput" value="JOIN US TO CELEBRATE"></div>
@@ -291,5 +314,31 @@ function resetGallery(){if(!confirm("استعادة قصص وصور المعرض
 $("galleryTitleInput").addEventListener("input",previewGallery);
 $("galleryIntroInput").addEventListener("input",previewGallery);
 renderGalleryEditor();
+
+/* Section 06 — RSVP editor */
+const RSVP_KEY="nova_template09_rsvp_v1";
+const DEFAULT_RSVP={
+ title:"Kindly RSVP",
+ intro:"Your presence would mean the world to us. Please let us know if you’ll be joining us as we celebrate our special day.",
+ deadline:"",whatsappNumber:"",
+ nameLabel:"YOUR NAME",namePlaceholder:"Enter your full name",
+ attendanceLabel:"WILL YOU ATTEND?",acceptText:"Joyfully accepts",declineText:"Regretfully declines",
+ guestsLabel:"GUESTS",messageLabel:"A NOTE FOR THE COUPLE (OPTIONAL)",messagePlaceholder:"Write a short message",
+ submitText:"SEND RSVP"
+};
+const RSVP_FIELDS={
+ rsvpTitleInput:"title",rsvpIntroInput:"intro",rsvpDeadlineInput:"deadline",rsvpPhoneInput:"whatsappNumber",
+ rsvpNameLabelInput:"nameLabel",rsvpNamePlaceholderInput:"namePlaceholder",rsvpAttendanceLabelInput:"attendanceLabel",
+ rsvpAcceptTextInput:"acceptText",rsvpDeclineTextInput:"declineText",rsvpGuestsLabelInput:"guestsLabel",
+ rsvpMessageLabelInput:"messageLabel",rsvpMessagePlaceholderInput:"messagePlaceholder",rsvpSubmitTextInput:"submitText"
+};
+function loadRsvp(){try{return {...DEFAULT_RSVP,...JSON.parse(localStorage.getItem(RSVP_KEY)||"{}")}}catch(e){return {...DEFAULT_RSVP}}}
+function collectRsvp(){const data={};Object.entries(RSVP_FIELDS).forEach(([id,key])=>data[key]=$(id).value);return data}
+function previewRsvp(){const data=collectRsvp();localStorage.setItem(RSVP_KEY,JSON.stringify(data));try{$("preview").contentWindow.postMessage({type:"NOVA_RSVP_UPDATE",data},"*")}catch(e){}}
+function saveRsvp(){previewRsvp();$("rsvpStatus").textContent="تم حفظ إعدادات RSVP على هذا المتصفح. اختبر زر التأكيد بعد إدخال رقم واتساب بكود الدولة."}
+function resetRsvp(){if(!confirm("استعادة نصوص وإعدادات RSVP الافتراضية؟"))return;Object.entries(RSVP_FIELDS).forEach(([id,key])=>$(id).value=DEFAULT_RSVP[key]);saveRsvp()}
+const savedRsvp=loadRsvp();
+Object.entries(RSVP_FIELDS).forEach(([id,key])=>{$(id).value=savedRsvp[key]??DEFAULT_RSVP[key];$(id).addEventListener("input",previewRsvp)});
+previewRsvp();
 
 </script></body></html>
