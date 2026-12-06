@@ -705,6 +705,8 @@
     screen?.remove();
     return;
   }
+  const heroVideo=document.querySelector(".hero__video");
+  heroVideo?.pause();
   let opened=false;
   function revealInvitation(){
     if(opened)return;
@@ -712,6 +714,9 @@
     screen.classList.add("is-leaving");
     document.body.classList.remove("is-locked");
     document.body.classList.add("is-open");
+    if(heroVideo){
+      try{heroVideo.currentTime=0;const playback=heroVideo.play();if(playback?.catch)playback.catch(()=>{});}catch(error){}
+    }
     window.setTimeout(()=>screen.remove(),950);
   }
   button.addEventListener("click",async()=>{
