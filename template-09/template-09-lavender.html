@@ -127,7 +127,7 @@
   .timeline-entry h3{font:italic clamp(23px,6vw,34px)/1.08 var(--script);font-weight:400;margin:0 0 7px}
   .timeline-entry p{font:clamp(11px,3vw,14px)/1.45 var(--serif);margin:0 auto;max-width:240px}
   .timeline-entry:after{content:"";display:block;width:42px;height:1px;background:#9c879d;margin:10px auto 0}
-  .entry-1{top:17%}.entry-2{top:39%}.entry-3{top:61%}.entry-4{top:83%}
+  .entry-1{top:16%}.entry-2{top:30%}.entry-3{top:44%}.entry-4{top:58%}
   @media(max-width:380px){
     .timeline-entry{left:46%;right:4%;width:50%}
     .timeline-entry h3{font-size:clamp(21px,5.8vw,27px)}
@@ -269,7 +269,7 @@
       const article=document.createElement("article");
       article.className="timeline-entry entry-"+(index+1);
       const count=(data.events||[]).length;
-      article.style.top=(count>1 ? (16 + index*(68/(count-1))) : 50)+"%";
+      article.style.top=(count>1 ? (16 + index*(42/(count-1))) : 16)+"%";
       const year=document.createElement("span");year.className="year";year.textContent=item.year||"";
       const heading=document.createElement("h3");heading.textContent=item.title||"";
       const desc=document.createElement("p");desc.textContent=item.description||"";
