@@ -170,6 +170,58 @@
     .event-details__address{font-size:11px}
   }
 
+  /* Section 05 — vertical photo story gallery */
+  .photo-gallery{
+    position:relative;width:100%;min-height:1160px;aspect-ratio:864/2200;
+    background:#f8eee7 url("assets/section_5.jpg?v=1") center top/100% 100% no-repeat;
+    overflow:hidden;isolation:isolate;color:#59445e;
+  }
+  .photo-gallery__title{
+    position:absolute;top:2.4%;left:8%;right:8%;margin:0;text-align:center;
+    font:italic clamp(42px,11vw,62px)/1.05 var(--script);font-weight:400;color:#59445e;
+    text-shadow:0 1px rgba(255,255,255,.65);
+  }
+  .photo-gallery__intro{
+    position:absolute;top:8.8%;left:15%;right:15%;margin:0;text-align:center;
+    font:clamp(14px,4vw,18px)/1.55 var(--serif);color:#67536a;
+  }
+  .photo-gallery__items{
+    position:absolute;top:18%;left:6%;right:6%;bottom:3%;
+    display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  }
+  .photo-story{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;gap:4%;min-height:205px;flex:1;
+  }
+  .photo-story__image{
+    position:relative;width:100%;aspect-ratio:1.08/1;max-height:205px;
+    overflow:hidden;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 62%,transparent 76%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.85) 66%,transparent 100%);
+    mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.85) 66%,transparent 100%);
+  }
+  .photo-story__image img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+  .photo-story__image img.is-loaded{opacity:1}
+  .photo-story__placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font:600 9px Arial,sans-serif;letter-spacing:.24em;color:rgba(103,83,106,.58)}
+  .photo-story__copy{text-align:center;padding:8px 2px;text-shadow:0 1px rgba(255,255,255,.5)}
+  .photo-story__year{display:block;font:600 10px Arial,sans-serif;letter-spacing:.34em;margin-bottom:10px;color:#59445e}
+  .photo-story__copy h3{font:italic clamp(25px,6.6vw,37px)/1.08 var(--script);font-weight:400;margin:0 0 12px;color:#59445e}
+  .photo-story__copy p{font:clamp(13px,3.5vw,17px)/1.55 var(--serif);margin:0 auto;max-width:220px;color:#67536a}
+  .photo-story.image-right .photo-story__image{grid-column:2;grid-row:1}
+  .photo-story.image-right .photo-story__copy{grid-column:1;grid-row:1}
+  .photo-story.image-left .photo-story__image{grid-column:1;grid-row:1}
+  .photo-story.image-left .photo-story__copy{grid-column:2;grid-row:1}
+  @media(max-width:380px){
+    .photo-gallery{min-height:1080px}
+    .photo-gallery__intro{left:12%;right:12%;font-size:13px}
+    .photo-gallery__items{left:5%;right:5%;top:18%;bottom:3%;gap:12px}
+    .photo-story{min-height:190px;gap:2%}
+    .photo-story__copy h3{font-size:clamp(22px,6vw,27px);margin-bottom:8px}
+    .photo-story__copy p{font-size:12px;line-height:1.45}
+    .photo-story__year{font-size:9px;margin-bottom:7px}
+  }
+
   .next-section{
     min-height:34vh;padding:54px 26px 70px;text-align:center;
     background:linear-gradient(180deg,#eee2d8,#f4eae1);
@@ -255,6 +307,29 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
         <span id="eventCalendarText">ADD TO CALENDAR</span>
       </a>
+    </div>
+  </section>
+
+  <section class="photo-gallery" id="photoGallery" aria-label="Love story photo gallery">
+    <h2 class="photo-gallery__title" id="galleryTitle">Love Story</h2>
+    <p class="photo-gallery__intro" id="galleryIntro">A journey of beautiful moments, unforgettable places and a love that keeps growing.</p>
+    <div class="photo-gallery__items" id="galleryItems">
+      <article class="photo-story image-right">
+        <div class="photo-story__image"><span class="photo-story__placeholder">YOUR PHOTO</span></div>
+        <div class="photo-story__copy"><span class="photo-story__year">2020</span><h3>We Met</h3><p>A chance encounter that felt like everything.</p></div>
+      </article>
+      <article class="photo-story image-left">
+        <div class="photo-story__image"><span class="photo-story__placeholder">YOUR PHOTO</span></div>
+        <div class="photo-story__copy"><span class="photo-story__year">2021</span><h3>Our First Trip</h3><p>New places, deeper conversations and a love for adventure.</p></div>
+      </article>
+      <article class="photo-story image-right">
+        <div class="photo-story__image"><span class="photo-story__placeholder">YOUR PHOTO</span></div>
+        <div class="photo-story__copy"><span class="photo-story__year">2023</span><h3>We Chose Forever</h3><p>A moment that changed everything.</p></div>
+      </article>
+      <article class="photo-story image-left">
+        <div class="photo-story__image"><span class="photo-story__placeholder">YOUR PHOTO</span></div>
+        <div class="photo-story__copy"><span class="photo-story__year">2024</span><h3>A New Chapter</h3><p>Growing together, one beautiful day at a time.</p></div>
+      </article>
     </div>
   </section>
 
@@ -384,10 +459,52 @@
   }
   applyEventDetails(readEventDetails());
 
+  const GALLERY_KEY="nova_template09_gallery_v1";
+  const defaultGallery={
+    title:"Love Story",
+    intro:"A journey of beautiful moments, unforgettable places and a love that keeps growing.",
+    items:[
+      {year:"2020",title:"We Met",description:"A chance encounter that felt like everything.",image:"",side:"right"},
+      {year:"2021",title:"Our First Trip",description:"New places, deeper conversations and a love for adventure.",image:"",side:"left"},
+      {year:"2023",title:"We Chose Forever",description:"A moment that changed everything.",image:"",side:"right"},
+      {year:"2024",title:"A New Chapter",description:"Growing together, one beautiful day at a time.",image:"",side:"left"}
+    ]
+  };
+  function readGallery(){
+    try{return {...defaultGallery,...JSON.parse(localStorage.getItem(GALLERY_KEY)||"{}")};}
+    catch(e){return defaultGallery;}
+  }
+  function applyGallery(data){
+    document.getElementById("galleryTitle").textContent=data.title||"";
+    document.getElementById("galleryIntro").textContent=data.intro||"";
+    const root=document.getElementById("galleryItems");root.innerHTML="";
+    (data.items||[]).forEach(item=>{
+      const article=document.createElement("article");
+      article.className="photo-story "+(item.side==="left"?"image-left":"image-right");
+      const figure=document.createElement("div");figure.className="photo-story__image";
+      const placeholder=document.createElement("span");placeholder.className="photo-story__placeholder";placeholder.textContent="YOUR PHOTO";figure.append(placeholder);
+      if(item.image){
+        const img=document.createElement("img");
+        img.alt=item.alt||item.title||"Wedding memory";img.loading="lazy";
+        img.onload=()=>{img.classList.add("is-loaded");placeholder.hidden=true;};
+        img.onerror=()=>{img.remove();};
+        img.src=item.image.startsWith("assets/")?item.image:"assets/gallery/"+item.image;
+        figure.append(img);
+      }
+      const copy=document.createElement("div");copy.className="photo-story__copy";
+      const year=document.createElement("span");year.className="photo-story__year";year.textContent=item.year||"";
+      const title=document.createElement("h3");title.textContent=item.title||"";
+      const desc=document.createElement("p");desc.textContent=item.description||"";
+      copy.append(year,title,desc);article.append(figure,copy);root.append(article);
+    });
+  }
+  applyGallery(readGallery());
+
   window.addEventListener("message",event=>{
     if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){applySectionTwo(event.data.data);}
     if(event.data?.type==="NOVA_TIMELINE_UPDATE"&&event.data.data){applyTimeline(event.data.data);}
     if(event.data?.type==="NOVA_EVENT_DETAILS_UPDATE"&&event.data.data){applyEventDetails(event.data.data);}
+    if(event.data?.type==="NOVA_GALLERY_UPDATE"&&event.data.data){applyGallery(event.data.data);}
   });
 </script>
 </body>
