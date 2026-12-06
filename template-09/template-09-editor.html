@@ -63,6 +63,29 @@ textarea{resize:vertical;min-height:90px}
   </div>
   <div class="status" id="timelineStatus" role="status"></div>
 </section>
+
+<section class="panel" style="grid-column:1">
+  <h1>Section 04 — Event Details</h1>
+  <p class="hint">تحكم في بيانات المناسبة والأزرار. الخلفية والإطار وصندوق الخواتم من ملف Section_4.jpg وتظل ثابتة بدون تعديل.</p>
+  <div class="field"><label for="eventEyebrowInput">النص الصغير أعلى العنوان</label><input id="eventEyebrowInput" value="JOIN US TO CELEBRATE"></div>
+  <div class="field"><label for="eventTitleInput">عنوان القسم</label><input id="eventTitleInput" value="Event Details"></div>
+  <div class="field"><label for="eventDateLabelInput">التاريخ الظاهر</label><input id="eventDateLabelInput" value="22nd November 2027"></div>
+  <div class="field"><label for="eventKindInput">نوع المناسبة</label><input id="eventKindInput" value="THE CEREMONY"></div>
+  <div class="field"><label for="eventTimeLabelInput">الوقت الظاهر</label><input id="eventTimeLabelInput" value="AT 18:00H"></div>
+  <div class="field"><label for="eventVenueInput">اسم المكان</label><input id="eventVenueInput" value="Willow Crest Estate"></div>
+  <div class="field"><label for="eventAddressInput">العنوان بالتفصيل</label><textarea id="eventAddressInput">1200 Magnolia Lane,\nRosewood Hills, CA 94000, United States</textarea></div>
+  <div class="field"><label for="eventMapTextInput">نص زر Google Maps</label><input id="eventMapTextInput" value="OPEN IN GOOGLE MAPS"></div>
+  <div class="field"><label for="eventMapUrlInput">رابط Google Maps (اختياري — اتركه فارغاً لإنشاء رابط تلقائي)</label><input id="eventMapUrlInput" type="url" placeholder="https://maps.google.com/..."></div>
+  <div class="field"><label for="eventCalendarTextInput">نص زر Add to Calendar</label><input id="eventCalendarTextInput" value="ADD TO CALENDAR"></div>
+  <div class="field"><label for="eventStartDateInput">تاريخ ووقت بداية المناسبة (للتقويم)</label><input id="eventStartDateInput" type="datetime-local" value="2027-11-22T18:00"></div>
+  <div class="field"><label for="eventDurationInput">مدة المناسبة بالساعات</label><input id="eventDurationInput" type="number" min="1" max="24" value="4"></div>
+  <div class="toolbar">
+    <button type="button" onclick="saveEventDetails()">حفظ Event Details</button>
+    <button type="button" class="secondary" onclick="resetEventDetails()">استعادة البيانات الأصلية</button>
+  </div>
+  <div class="status" id="eventDetailsStatus" role="status"></div>
+</section>
+
 <aside class="panel preview-panel"><h2>معاينة مباشرة</h2><p class="hint">التعديلات تظهر في المعاينة أثناء الكتابة، والعداد يعمل بالثواني.</p>
 <iframe id="preview" src="template-09-lavender.html" title="Lavender invitation preview"></iframe></aside>
 </main>
@@ -147,4 +170,58 @@ function resetTimeline(){if(!confirm("استعادة أحداث القصة ال�
 $("timelineTitle").addEventListener("input",previewTimeline);
 $("timelineIntro").addEventListener("input",previewTimeline);
 renderTimelineEditor();
+
+/* Section 04 — Event Details editor */
+const EVENT_DETAILS_KEY="nova_template09_event_details_v1";
+const DEFAULT_EVENT_DETAILS={
+ eyebrow:"JOIN US TO CELEBRATE",
+ title:"Event Details",
+ dateLabel:"22nd November 2027",
+ kind:"THE CEREMONY",
+ timeLabel:"AT 18:00H",
+ venue:"Willow Crest Estate",
+ address:"1200 Magnolia Lane,\\nRosewood Hills, CA 94000, United States",
+ mapText:"OPEN IN GOOGLE MAPS",
+ calendarText:"ADD TO CALENDAR",
+ mapUrl:"",
+ startDate:"2027-11-22T18:00",
+ durationHours:"4"
+};
+const EVENT_FIELDS={
+ eventEyebrowInput:"eyebrow",eventTitleInput:"title",eventDateLabelInput:"dateLabel",
+ eventKindInput:"kind",eventTimeLabelInput:"timeLabel",eventVenueInput:"venue",
+ eventAddressInput:"address",eventMapTextInput:"mapText",eventCalendarTextInput:"calendarText",
+ eventMapUrlInput:"mapUrl",eventStartDateInput:"startDate",eventDurationInput:"durationHours"
+};
+function loadEventDetails(){
+ try{return {...DEFAULT_EVENT_DETAILS,...JSON.parse(localStorage.getItem(EVENT_DETAILS_KEY)||"{}")}}
+ catch(e){return {...DEFAULT_EVENT_DETAILS}}
+}
+function collectEventDetails(){
+ const data={};
+ Object.entries(EVENT_FIELDS).forEach(([id,key])=>data[key]=$(id).value);
+ return data;
+}
+function previewEventDetails(){
+ const data=collectEventDetails();
+ localStorage.setItem(EVENT_DETAILS_KEY,JSON.stringify(data));
+ try{$("preview").contentWindow.postMessage({type:"NOVA_EVENT_DETAILS_UPDATE",data},"*")}catch(e){}
+}
+function saveEventDetails(){
+ previewEventDetails();
+ $("eventDetailsStatus").textContent="تم حفظ بيانات Event Details على هذا المتصفح.";
+ try{$("preview").contentWindow.location.reload()}catch(e){}
+}
+function resetEventDetails(){
+ if(!confirm("استعادة بيانات المناسبة الافتراضية؟"))return;
+ Object.entries(EVENT_FIELDS).forEach(([id,key])=>$(id).value=DEFAULT_EVENT_DETAILS[key]);
+ saveEventDetails();
+}
+const savedEventDetails=loadEventDetails();
+Object.entries(EVENT_FIELDS).forEach(([id,key])=>{
+ $(id).value=savedEventDetails[key]??DEFAULT_EVENT_DETAILS[key];
+ $(id).addEventListener("input",previewEventDetails);
+});
+previewEventDetails();
+
 </script></body></html>
