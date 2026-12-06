@@ -1,23 +1,28 @@
 # Template 09 — Lavender
 
+## Section order
+1. Hero video cover — unchanged.
+2. Invitation message and live countdown — uses assets/lavender-section-02-bg.jpg.
+3. Our Story timeline — uses assets/lavender-timeline-bg.jpg.
+
+The Hero-to-Section-02 Gradient Fade + Soft Blur transition is preserved.
+
 ## Live files
 - template-09-lavender.html — invitation preview
-- template-09-editor.html — timeline content editor
+- template-09-editor.html — editor for Section 02 and Section 03
 - assets/lavender-hero.mp4 — Hero video
-- assets/lavender-timeline-bg.jpg — Timeline artwork
+- assets/lavender-section-02-bg.jpg — Section 02 artwork
+- assets/lavender-timeline-bg.jpg — Section 03 artwork
 
 ## Open
 - Preview: https://karimmamdou.github.io/nova-wedding/template-09/template-09-lavender.html
 - Editor: https://karimmamdou.github.io/nova-wedding/template-09/template-09-editor.html
 
-## Editor capabilities
-- Edit the small eyebrow label and main Timeline heading.
-- Edit every event card's time, title, and optional description.
-- Add and delete event cards.
-- Reorder cards using the up/down controls.
-- Live preview and local browser saving.
+## Editor
+Section 02: edit the verse/quote, invitation message, countdown title, subtitle, and event date/time.
+Section 03: edit the story heading, intro, year, event title, and description. Add, delete, and reorder events.
+Both editors preview changes and save to localStorage in the same browser/device.
 
 ## Important
-The editor stores content in localStorage under nova_template09_timeline_v1. Open the editor and preview on the same browser/device. This is a front-end prototype; changes are not synced to a server or automatically shared with other devices or customers.
-
-The visual artwork and Hero video are separate from editable text. The timeline image remains a background layer, while event content is HTML and editable through the editor.
+This is a front-end prototype. localStorage changes are not cloud-synced and are not shared between devices or customers.
+The section artwork stays as background images; all text and countdown values are HTML and editable.
