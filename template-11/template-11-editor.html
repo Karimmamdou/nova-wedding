@@ -20,7 +20,7 @@
 <div class="grid"><div class="field"><label for="weekday">اليوم</label><input id="weekday" data-field="weekday"></div><div class="field"><label for="day">رقم اليوم</label><input id="day" data-field="day"></div><div class="field"><label for="month">الشهر</label><input id="month" data-field="month"></div><div class="field"><label for="year">السنة</label><input id="year" data-field="year"></div></div>
 <div class="section-title">Typography — الخطوط والأحجام</div>
 <p class="hint">إعدادات أولية مستقلة لاسم العروس والعريس وباقي النصوص. يمكن توصيل مكتبة الخطوط المشتركة بعد اعتماد توزيع النصوص على الكارت.</p>
-<div class="grid"><div class="field"><label for="brideSize">حجم اسم العروس</label><input id="brideSize" type="range" min="22" max="48" value="37"></div><div class="field"><label for="groomSize">حجم اسم العريس</label><input id="groomSize" type="range" min="22" max="48" value="37"></div></div>
+<div class="grid"><div class="field"><label for="brideFont">خط اسم العروس</label><select id="brideFont"><option value="default">الخط الأصلي</option></select></div><div class="field"><label for="groomFont">خط اسم العريس</label><select id="groomFont"><option value="default">الخط الأصلي</option></select></div><div class="field"><label for="bodyFont">خط باقي النصوص</label><select id="bodyFont"><option value="default">الخط الأصلي</option></select></div><div class="field"><label for="brideSize">حجم اسم العروس</label><input id="brideSize" type="range" min="22" max="48" value="37"></div><div class="field"><label for="groomSize">حجم اسم العريس</label><input id="groomSize" type="range" min="22" max="48" value="37"></div></div>
 <div class="toolbar"><button id="save">حفظ التعديلات</button><button class="secondary" id="reset">استعادة النص الأصلي</button><button class="secondary" id="previewBtn">تحديث المعاينة</button></div><div class="status" id="status" role="status"></div>
 </section>
 <aside class="panel preview"><h2>معاينة مباشرة</h2><p class="hint">اضغط على فتح الدعوة لمعاينة تجربة الانترو، أو راجع الكارت في المعاينة التالية بعد فتحه.</p><iframe id="previewFrame" src="template-11-modern.html?preview=1" title="MODERN invitation preview"></iframe></aside>
@@ -29,11 +29,12 @@
 const KEY="nova-modern-template11-v1";
 const defaults={arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",bismillah:"IN THE NAME OF ALLAH,\nTHE MOST GRACIOUS, THE MOST MERCIFUL.",parentsIntro:"MR & MRS HOQUE\nREQUEST THE PLEASURE OF YOUR\nCOMPANY AT THE NIKKAH OF\nTHEIR BELOVED DAUGHTER",bride:"MARYAM HOQUE",with:"with",groom:"YUSUF SALMAN",groomFamily:"SON OF MR & MRS SALMAN",weekday:"SATURDAY",day:"28",year:"2026",month:"DECEMBER"};
 const $=id=>document.getElementById(id);
-function collect(){const data={};document.querySelectorAll("[data-field]").forEach(el=>data[el.dataset.field]=el.value);return data}
-function apply(data){document.querySelectorAll("[data-field]").forEach(el=>el.value=data[el.dataset.field]??defaults[el.dataset.field]??"")}
+function collect(){const data={};document.querySelectorAll("[data-field]").forEach(el=>data[el.dataset.field]=el.value);data.typography={brideFont:$("brideFont").value,groomFont:$("groomFont").value,bodyFont:$("bodyFont").value,brideSize:$("brideSize").value,groomSize:$("groomSize").value};return data}
+function apply(data){document.querySelectorAll("[data-field]").forEach(el=>el.value=data[el.dataset.field]??defaults[el.dataset.field]??"");const t=data.typography||{};["brideFont","groomFont","bodyFont"].forEach(id=>$(id).value=t[id]||"default");$("brideSize").value=t.brideSize||37;$("groomSize").value=t.groomSize||37}
 function save(){const data=collect();localStorage.setItem(KEY,JSON.stringify(data));$("status").textContent="تم حفظ التعديلات. افتح الدعوة في نفس المتصفح لمشاهدة النتيجة.";refresh()}
 function refresh(){const f=$("previewFrame");f.contentWindow.location.reload()}
-apply({...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")});
+async function loadFonts(){try{const res=await fetch("../assets/fonts/fonts-manifest.json");const fonts=await res.json();for(const id of ["brideFont","groomFont","bodyFont"]){const select=$(id);fonts.filter(f=>f.latin).forEach(font=>{const o=document.createElement("option");o.value=font.file;o.textContent=font.family;select.appendChild(o)})}}catch(e){$("status").textContent="تعذر تحميل مكتبة الخطوط المشتركة."}}
+apply({...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")});loadFonts().then(()=>apply({...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}));
 $("save").addEventListener("click",save);$("saveTop").addEventListener("click",save);$("previewBtn").addEventListener("click",refresh);
-$("reset").addEventListener("click",()=>{apply(defaults);localStorage.removeItem(KEY);$("status").textContent="تمت استعادة النصوص الأصلية.";refresh()});
+$("reset").addEventListener("click",()=>{apply({...defaults,typography:{}});localStorage.removeItem(KEY);$("status").textContent="تمت استعادة النصوص الأصلية.";refresh()});
 </script></body></html>
