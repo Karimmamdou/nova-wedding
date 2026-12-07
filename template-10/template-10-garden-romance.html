@@ -259,6 +259,32 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
  .section.seen:not(.verse):not(.rsvp) h2:after{animation:none!important;transform:none}
  .invite{animation:none}
 }
+
+/* NOVA FLORAL GARLAND DIVIDERS */
+.bg-part.part-1{
+  background-color:#f7eee5;
+  background-blend-mode:multiply;
+}
+.floral-divider{
+  position:relative;z-index:4;
+  width:100%;min-height:66px;
+  display:flex;align-items:center;justify-content:center;
+  margin:-5px auto;
+  pointer-events:none;overflow:visible;
+}
+.floral-divider img{
+  display:block;width:min(78%,350px);height:auto;max-height:88px;
+  object-fit:contain;opacity:.88;
+  filter:drop-shadow(0 3px 5px rgba(96,70,48,.12));
+  transform-origin:center;
+  animation:garlandDrift 8s ease-in-out infinite;
+}
+.floral-divider:nth-of-type(2) img{animation-delay:-3.5s}
+@keyframes garlandDrift{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}
+  50%{transform:translate3d(0,-6px,0) rotate(.6deg)}
+}
+@media(prefers-reduced-motion:reduce){.floral-divider img{animation:none}}
 </style></head>
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
@@ -270,10 +296,12 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
 <section class="section date reveal"><div class="en">SAVE THE DATE</div><h2>موعد فرحنا</h2><strong id="dateText">الجمعة • 22 نوفمبر 2027</strong><p id="timeText">في تمام الساعة 7:00 مساءً</p></section>
 <section class="section invite-card reveal"><div class="en">YOU ARE INVITED</div><div class="card"><h2>بطاقة دعوة</h2><p>بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر.</p><h2 id="coupleNames">اسم العريس & اسم العروسة</h2><p>حضوركم يكمل فرحتنا</p></div></section>
 </div>
+<div class="floral-divider" aria-hidden="true"><img src="assets/floral-garland.png" alt=""></div>
 <div class="bg-part part-2">
 <section class="section countdown reveal"><div class="en">COUNTING EVERY MOMENT</div><h2>العد التنازلي</h2><div class="clock"><div class="unit"><span class="num" id="days">000</span><small>DAYS</small></div><div class="unit"><span class="num" id="hours">00</span><small>HOURS</small></div><div class="unit"><span class="num" id="minutes">00</span><small>MINUTES</small></div><div class="unit"><span class="num" id="seconds">00</span><small>SECONDS</small></div></div></section>
 <section class="section program reveal"><div class="en">THE CELEBRATION</div><h2>برنامج الحفل</h2><div class="program-list"><div class="program-item"><time>07:00 PM</time><span>استقبال الضيوف والترحيب</span></div><div class="program-item"><time>08:00 PM</time><span>دخول العروسين وبداية الاحتفال</span></div><div class="program-item"><time>09:00 PM</time><span>العشاء والاحتفال</span></div><div class="program-item"><time>11:00 PM</time><span>ختام الأمسية</span></div></div></section>
 </div>
+<div class="floral-divider" aria-hidden="true"><img src="assets/floral-garland.png" alt=""></div>
 <div class="bg-part part-3">
 <section class="section map reveal"><div class="en">FIND THE VENUE</div><h2>موقع الحفل</h2><p id="venueName">اسم القاعة أو الفندق</p><p id="venueAddress">اكتب عنوان مكان الحفل هنا</p><div class="mapbox">موقع الحفل على الخريطة</div><a class="link" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">افتح الموقع على Google Maps</a></section>
 <section class="section memories reveal"><div class="en">OUR MEMORIES</div><h2>بعض الذكريات</h2><p>لحظات صغيرة صنعت حكايتنا</p><div class="gallery"><div class="photo">PHOTO 01</div><div class="photo">PHOTO 02</div><div class="photo">PHOTO 03</div><div class="photo">PHOTO 04</div></div></section>
