@@ -284,6 +284,53 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
 <script>
 const CFG_KEY='nova-t10-config';
 function applyConfig(){try{const c=JSON.parse(localStorage.getItem(CFG_KEY)||'{}');const set=(id,v)=>{if(v!==undefined&&document.getElementById(id))document.getElementById(id).textContent=v};set('coupleNames',c.names);if(c.names){const pair=String(c.names).split('&');set('heroGroom',(pair[0]||'').trim());set('heroBride',(pair[1]||'').trim());}set('dateText',c.dateText);set('timeText',c.timeText);set('venueName',c.venue);set('venueAddress',c.address);if(c.dateISO){const dt=new Date(c.dateISO+'T'+(c.time24||'19:00')+':00');if(!isNaN(dt))targetDate=dt;}if(c.mapUrl)document.getElementById('mapLink').href=c.mapUrl;if(c.verse)document.querySelector('.verse p').textContent=c.verse;if(c.rsvpPhone)window.NOVA_RSVP_PHONE=c.rsvpPhone;}catch(e){}}
+
+/* NOVA T10 FONT RUNTIME — loads the existing shared assets/fonts library */
+const T10_FONT_KEY="nova_t10_fonts_v1";
+let t10PageFontManifest=[];
+function t10InstallFontFaces(fonts){
+ let css="";
+ fonts.forEach(font=>{
+  if(!font.alias||!font.file)return;
+  const file=encodeURIComponent(font.file);
+  css+='@font-face{font-family:"'+font.alias+'";src:url("../assets/fonts/'+file+'") format("opentype");font-display:swap;font-style:normal;font-weight:100 900}';
+ });
+ let style=document.getElementById("novaT10FontFaces");if(!style){style=document.createElement("style");style.id="novaT10FontFaces";document.head.appendChild(style)}style.textContent=css;
+}
+function t10ApplyPageFontSettings(data){
+ if(!data)return;
+ const root=document.documentElement;
+ const family=(alias,fallback)=>alias&&alias!=="default"?'"'+alias+'",'+fallback:fallback;
+ root.style.setProperty("--t10-script-font",family(data.script,'"Aref Ruqaa",serif'));
+ root.style.setProperty("--t10-body-font",family(data.body,'"Amiri",serif'));
+ root.style.setProperty("--t10-label-font",family(data.label,'Georgia,serif'));
+ root.style.setProperty("--t10-script-scale",String(Number(data.scriptScale)||1));
+ root.style.setProperty("--t10-body-scale",String(Number(data.bodyScale)||1));
+ root.style.setProperty("--t10-label-scale",String(Number(data.labelScale)||1));
+}
+async function t10LoadPageFonts(){
+ try{
+  const res=await fetch("../assets/fonts/fonts-manifest.json",{cache:"force-cache"});
+  if(!res.ok)throw new Error("font manifest unavailable");
+  t10PageFontManifest=await res.json();t10InstallFontFaces(t10PageFontManifest);
+  const saved=JSON.parse(localStorage.getItem(T10_FONT_KEY)||"{}");t10ApplyPageFontSettings(saved);
+ }catch(e){console.warn("Nova shared font library could not be loaded",e)}
+}
+window.addEventListener("message",event=>{
+ if(event.data&&event.data.type==="NOVA_T10_FONT_SETTINGS")t10ApplyPageFontSettings(event.data.data);
+});
+const t10FontStyle=document.createElement("style");
+t10FontStyle.textContent=`
+#heroGroom,#heroBride,.section h2,.invite-card .card h2:last-of-type{font-family:var(--t10-script-font)!important;font-size:calc(clamp(33px,8vw,45px)*var(--t10-script-scale,1))!important}
+#heroGroom,#heroBride{font-size:calc(clamp(43px,12vw,64px)*var(--t10-script-scale,1))!important}
+.section p,.program-item{font-family:var(--t10-body-font)!important;font-size:calc(clamp(18px,4.9vw,21px)*var(--t10-body-scale,1))!important}
+.form input,.form select,.form textarea,.form button{font-family:var(--t10-body-font)!important;font-size:calc(15px*var(--t10-body-scale,1))!important}
+.en,.unit small,.footer,.program-item time{font-family:var(--t10-label-font)!important;font-size:calc(10px*var(--t10-label-scale,1))!important}
+.num{font-family:var(--t10-script-font)!important;font-size:calc(clamp(25px,7vw,32px)*var(--t10-script-scale,1))!important}
+`;
+document.head.appendChild(t10FontStyle);
+t10LoadPageFonts();
+
 applyConfig();
 let targetDate=new Date('2027-11-22T19:00:00');
 function tick(){let d=Math.max(0,targetDate-Date.now()),s=Math.floor(d/1000);document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('seconds').textContent=String(s%60).padStart(2,'0')}
