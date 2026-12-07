@@ -263,8 +263,9 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
 /* NOVA PAPER EDGE FIX + FLORAL GARLAND DIVIDERS */
 .bg-part.part-1{
   position:relative;
-  background-color:#f7eee5;
-  background-blend-mode:multiply;
+  /* Keep invitation-background-01 at its original uploaded color and texture. */
+  background-blend-mode:normal!important;
+  filter:none!important;
 }
 /* Cover the pale/white strip baked into the top of background 01.
    The irregular lower contour recreates a torn beige-paper edge. */
@@ -276,17 +277,22 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
   filter:drop-shadow(0 3px 2px rgba(107,77,51,.18));
 }
 .floral-divider{
-  position:relative;z-index:5;
-  width:100%;height:0;min-height:0;
-  display:block;margin:0;padding:0;
+  position:relative!important;z-index:5;
+  display:block!important;
+  width:100%!important;height:0!important;min-height:0!important;
+  flex:0 0 0!important;
+  margin:0!important;padding:0!important;
+  border:0!important;outline:0!important;
   background:transparent!important;
+  box-shadow:none!important;
   pointer-events:none;overflow:visible;
 }
 .floral-divider img{
-  position:absolute;left:50%;top:0;
+  position:absolute!important;left:50%;top:0;
   display:block;width:min(96%,470px);height:auto;max-height:132px;
   object-fit:contain;opacity:1;
   background:transparent!important;
+  border:0!important;box-shadow:none!important;
   filter:drop-shadow(0 4px 7px rgba(96,70,48,.16));
   transform-origin:center;
   animation:garlandDrift 7s ease-in-out infinite;
