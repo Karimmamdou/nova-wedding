@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding — MODERN Editor</title>
+<style>
+:root{--bg:#efebe3;--paper:#fffdf8;--ink:#51483d;--muted:#887c6b;--line:#e4ddd1;--gold:#9b805b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#fffdf8ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font:italic 21px Georgia,serif;direction:ltr}button{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:white;font-weight:700;cursor:pointer}.secondary{background:#eee8de;color:#5c5144}main{max-width:1180px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 8px 26px #5e503512}h1{font:italic 30px Georgia,serif;margin:0 0 5px;direction:ltr;text-align:left}h2{font-size:17px;margin:0 0 12px}.hint{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 15px}.field{margin:12px 0}label{display:block;font-size:13px;margin-bottom:6px;color:#766957}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink);font:14px Arial}textarea{min-height:65px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preview{position:sticky;top:82px}.preview iframe{width:100%;height:min(80vh,900px);border:1px solid var(--line);border-radius:11px;background:white}.status{min-height:18px;font-size:12px;color:#64764e;margin-top:10px}.section-title{margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}@media(max-width:820px){main{grid-template-columns:1fr}.preview{position:static}.preview iframe{height:720px}}@media(max-width:480px){header{padding:10px}.brand{font-size:17px}main{margin:12px auto}.panel{padding:14px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand">NOVA WEDDING · MODERN</div><div class="toolbar" style="margin:0"><a href="template-11-modern.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a><button type="button" id="saveTop">حفظ</button></div></header>
+<main>
+<section class="panel">
+<h1>MODERN — Invitation Editor</h1><p class="hint">تحكم في بيانات الكارت الزجاجي بشكل منفصل عن فيديو الخلفية. الفيديوهات تظل ثابتة، والنصوص قابلة للتعديل والحفظ محلياً في نفس المتصفح.</p>
+<div class="section-title">Invitation wording — نصوص الدعوة</div>
+<div class="field"><label for="arabic">البسملة بالعربية</label><input id="arabic" data-field="arabic"></div>
+<div class="field"><label for="bismillah">النص الإنجليزي</label><textarea id="bismillah" data-field="bismillah"></textarea></div>
+<div class="field"><label for="parentsIntro">نص دعوة الوالدين</label><textarea id="parentsIntro" data-field="parentsIntro"></textarea></div>
+<div class="grid"><div class="field"><label for="bride">اسم العروس</label><input id="bride" data-field="bride"></div><div class="field"><label for="groom">اسم العريس</label><input id="groom" data-field="groom"></div></div>
+<div class="field"><label for="with">كلمة with</label><input id="with" data-field="with"></div>
+<div class="field"><label for="groomFamily">نص أسفل اسم العريس</label><input id="groomFamily" data-field="groomFamily"></div>
+<div class="section-title">Date — التاريخ</div>
+<div class="grid"><div class="field"><label for="weekday">اليوم</label><input id="weekday" data-field="weekday"></div><div class="field"><label for="day">رقم اليوم</label><input id="day" data-field="day"></div><div class="field"><label for="month">الشهر</label><input id="month" data-field="month"></div><div class="field"><label for="year">السنة</label><input id="year" data-field="year"></div></div>
+<div class="section-title">Typography — الخطوط والأحجام</div>
+<p class="hint">إعدادات أولية مستقلة لاسم العروس والعريس وباقي النصوص. يمكن توصيل مكتبة الخطوط المشتركة بعد اعتماد توزيع النصوص على الكارت.</p>
+<div class="grid"><div class="field"><label for="brideSize">حجم اسم العروس</label><input id="brideSize" type="range" min="22" max="48" value="37"></div><div class="field"><label for="groomSize">حجم اسم العريس</label><input id="groomSize" type="range" min="22" max="48" value="37"></div></div>
+<div class="toolbar"><button id="save">حفظ التعديلات</button><button class="secondary" id="reset">استعادة النص الأصلي</button><button class="secondary" id="previewBtn">تحديث المعاينة</button></div><div class="status" id="status" role="status"></div>
+</section>
+<aside class="panel preview"><h2>معاينة مباشرة</h2><p class="hint">اضغط على فتح الدعوة لمعاينة تجربة الانترو، أو راجع الكارت في المعاينة التالية بعد فتحه.</p><iframe id="previewFrame" src="template-11-modern.html?preview=1" title="MODERN invitation preview"></iframe></aside>
+</main>
+<script>
+const KEY="nova-modern-template11-v1";
+const defaults={arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",bismillah:"IN THE NAME OF ALLAH,\nTHE MOST GRACIOUS, THE MOST MERCIFUL.",parentsIntro:"MR & MRS HOQUE\nREQUEST THE PLEASURE OF YOUR\nCOMPANY AT THE NIKKAH OF\nTHEIR BELOVED DAUGHTER",bride:"MARYAM HOQUE",with:"with",groom:"YUSUF SALMAN",groomFamily:"SON OF MR & MRS SALMAN",weekday:"SATURDAY",day:"28",year:"2026",month:"DECEMBER"};
+const $=id=>document.getElementById(id);
+function collect(){const data={};document.querySelectorAll("[data-field]").forEach(el=>data[el.dataset.field]=el.value);return data}
+function apply(data){document.querySelectorAll("[data-field]").forEach(el=>el.value=data[el.dataset.field]??defaults[el.dataset.field]??"")}
+function save(){const data=collect();localStorage.setItem(KEY,JSON.stringify(data));$("status").textContent="تم حفظ التعديلات. افتح الدعوة في نفس المتصفح لمشاهدة النتيجة.";refresh()}
+function refresh(){const f=$("previewFrame");f.contentWindow.location.reload()}
+apply({...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")});
+$("save").addEventListener("click",save);$("saveTop").addEventListener("click",save);$("previewBtn").addEventListener("click",refresh);
+$("reset").addEventListener("click",()=>{apply(defaults);localStorage.removeItem(KEY);$("status").textContent="تمت استعادة النصوص الأصلية.";refresh()});
+</script></body></html>
