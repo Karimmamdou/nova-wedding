@@ -26,7 +26,20 @@ body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-h
 .date-side{font-size:clamp(9px,2.6vw,12px);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;border-top:1px solid #978873;border-bottom:1px solid #978873;padding:5px 0}
 .date-center{border-left:1px solid #978873;border-right:1px solid #978873;padding:0 11px;display:flex;flex-direction:column;align-items:center}
 .day{font-size:clamp(26px,7vw,37px);line-height:1}.year{font-size:clamp(10px,2.6vw,13px);letter-spacing:.25em;margin-top:5px}
+
+.event-copy{position:absolute;z-index:4;inset:0;left:12%;right:12%;color:#625844;text-align:center;text-shadow:0 1px 1px #fff8;pointer-events:none;font-family:var(--serif)}
+.event-heading{position:absolute;top:20.4%;left:0;right:0;margin:0;font-size:clamp(20px,5.2vw,28px);letter-spacing:.19em;font-weight:600;color:#514838}
+.event-grid{position:absolute;top:34.8%;left:0;right:0;height:29%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:12px;row-gap:9%}
+.event-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16%;min-width:0}
+.event-label{font-size:clamp(11px,3vw,15px);letter-spacing:.15em;margin:0 0 7px;font-weight:600}
+.event-value{font-size:clamp(9px,2.5vw,12px);letter-spacing:.11em;line-height:1.45;text-transform:uppercase;margin:0;white-space:pre-line;max-width:100%}
+.event-rsvp{position:absolute;top:70.7%;left:0;right:0}
+.event-rsvp .event-label{font-size:clamp(11px,3vw,15px);letter-spacing:.13em;line-height:1.5}
+.event-contact{position:absolute;top:78.3%;left:0;right:0;font-size:clamp(9px,2.4vw,11px);letter-spacing:.12em;line-height:1.7;text-transform:uppercase}
+.scene-nav{position:absolute;z-index:7;left:50%;bottom:3.2%;transform:translateX(-50%);border:1px solid #9b896d;border-radius:99px;background:#f8f4ebd9;color:#625642;padding:10px 17px;font:600 9px Arial,sans-serif;letter-spacing:.16em;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px)}
+.scene-nav:active{transform:translateX(-50%) scale(.97)}
 .editable{outline:none}
+
 @media(max-width:380px){.copy{top:15%;left:8%;right:8%;height:66%}.copy .ornament{margin:6px 0 10px}.copy .smallcaps{line-height:1.55}.name{font-size:clamp(23px,7vw,29px)}}
 @media(prefers-reduced-motion:reduce){.scene,.open-btn{transition:none}}
 </style>
@@ -55,16 +68,34 @@ body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-h
 <div class="date-side editable" data-field="month" id="month">DECEMBER</div>
 </div>
 </div>
+<button class="scene-nav" id="detailsBtn" type="button">VIEW EVENT DETAILS ↓</button>
+</section>
+<section class="scene event-scene" id="eventScene" aria-label="Event details">
+<video id="eventVideo" src="assets/modern-section-02.mp4" playsinline muted loop preload="auto"></video>
+<div class="event-copy">
+<h2 class="event-heading editable" data-field="eventHeading" id="eventHeading">EVENT DETAILS</h2>
+<div class="event-grid">
+<div class="event-cell"><p class="event-label editable" data-field="dateLabel" id="dateLabel">DATE</p><p class="event-value editable" data-field="eventDate" id="eventDate">SATURDAY<br>28 JANUARY 2026</p></div>
+<div class="event-cell"><p class="event-label editable" data-field="timeLabel" id="timeLabel">TIME</p><p class="event-value editable" data-field="eventTime" id="eventTime">1:00 PM</p></div>
+<div class="event-cell"><p class="event-label editable" data-field="venueLabel" id="venueLabel">VENUE</p><p class="event-value editable" data-field="venue" id="venue">AL MASJID AN NABAWI<br>MADINAH,<br>SAUDI ARABIA</p></div>
+<div class="event-cell"><p class="event-label editable" data-field="dressLabel" id="dressLabel">DRESS CODE</p><p class="event-value editable" data-field="dressCode" id="dressCode">MODEST ATTIRE<br>IN SHADES OF<br>GREEN AND IVORY</p></div>
+</div>
+<div class="event-rsvp"><p class="event-label editable" data-field="rsvp" id="rsvp">KINDLY RESPOND BY<br>10 JANUARY 2026</p></div>
+<div class="event-contact editable" data-field="contact" id="contact">TO SARA:<br>07867 786 786<br>sara@gmail.com</div>
+</div>
+<button class="scene-nav" id="backToInvite" type="button">↑ BACK TO INVITATION</button>
 </section>
 </main>
 <script>
 const KEY="nova-modern-template11-v1";
-const defaults={arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",bismillah:"IN THE NAME OF ALLAH,\nTHE MOST GRACIOUS, THE MOST MERCIFUL.",parentsIntro:"MR & MRS HOQUE\nREQUEST THE PLEASURE OF YOUR\nCOMPANY AT THE NIKKAH OF\nTHEIR BELOVED DAUGHTER",bride:"MARYAM HOQUE",with:"with",groom:"YUSUF SALMAN",groomFamily:"SON OF MR & MRS SALMAN",weekday:"SATURDAY",day:"28",year:"2026",month:"DECEMBER"};
+const defaults={eventHeading:"EVENT DETAILS",dateLabel:"DATE",eventDate:"SATURDAY\\n28 JANUARY 2026",timeLabel:"TIME",eventTime:"1:00 PM",venueLabel:"VENUE",venue:"AL MASJID AN NABAWI\\nMADINAH,\\nSAUDI ARABIA",dressLabel:"DRESS CODE",dressCode:"MODEST ATTIRE\\nIN SHADES OF\\nGREEN AND IVORY",rsvp:"KINDLY RESPOND BY\\n10 JANUARY 2026",contact:"TO SARA:\\n07867 786 786\\nsara@gmail.com",arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",bismillah:"IN THE NAME OF ALLAH,\nTHE MOST GRACIOUS, THE MOST MERCIFUL.",parentsIntro:"MR & MRS HOQUE\nREQUEST THE PLEASURE OF YOUR\nCOMPANY AT THE NIKKAH OF\nTHEIR BELOVED DAUGHTER",bride:"MARYAM HOQUE",with:"with",groom:"YUSUF SALMAN",groomFamily:"SON OF MR & MRS SALMAN",weekday:"SATURDAY",day:"28",year:"2026",month:"DECEMBER"};
 function applyInvitation(data){Object.entries(defaults).forEach(([key,value])=>{const el=document.querySelector('[data-field="'+key+'"]');if(el)el.innerHTML=(data&&data[key]!=null?data[key]:value).replace(/\n/g,"<br>")});}
 function loadInvitation(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"{}");applyInvitation(saved);applyTypography(saved.typography||{})}catch(e){applyInvitation(defaults)}}
 function applyTypography(t){const style=document.getElementById("customFonts")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"customFonts"}));const rules=[];for(const [key,file] of Object.entries({bride:t.brideFont,groom:t.groomFont,body:t.bodyFont})){if(file&&file!=="default"){const family="Nova11_"+key;rules.push('@font-face{font-family:"'+family+'";src:url("../assets/fonts/'+encodeURIComponent(file)+'");font-display:swap}');document.querySelectorAll(key==="body"?".copy":("#"+key)).forEach(el=>el.style.fontFamily='"'+family+'",Georgia,serif')}}style.textContent=rules.join(" ");if(t.brideSize)document.getElementById("bride").style.fontSize=t.brideSize+"px";if(t.groomSize)document.getElementById("groom").style.fontSize=t.groomSize+"px"}
 loadInvitation();
-const intro=document.getElementById("introScene"),card=document.getElementById("invitationScene"),introVideo=document.getElementById("introVideo"),cardVideo=document.getElementById("cardVideo"),openBtn=document.getElementById("openInvite");
+const intro=document.getElementById("introScene"),card=document.getElementById("invitationScene"),eventScene=document.getElementById("eventScene"),introVideo=document.getElementById("introVideo"),cardVideo=document.getElementById("cardVideo"),eventVideo=document.getElementById("eventVideo"),openBtn=document.getElementById("openInvite");
+document.getElementById("detailsBtn").addEventListener("click",()=>{eventScene.classList.add("active");card.classList.remove("active");eventVideo.play().catch(()=>{});});
+document.getElementById("backToInvite").addEventListener("click",()=>{card.classList.add("active");eventScene.classList.remove("active");eventVideo.pause();});
 introVideo.addEventListener("loadedmetadata",()=>{introVideo.currentTime=0});
 openBtn.addEventListener("click",async()=>{openBtn.disabled=true;openBtn.style.opacity="0";try{introVideo.currentTime=0;await introVideo.play()}catch(e){}});
 introVideo.addEventListener("ended",()=>{card.classList.add("active");intro.classList.add("leaving");cardVideo.currentTime=0;cardVideo.play().catch(()=>{});});
