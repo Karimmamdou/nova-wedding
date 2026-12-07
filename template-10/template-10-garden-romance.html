@@ -13,8 +13,8 @@
 .hero{height:min(178vw,900px);min-height:650px;position:relative;overflow:hidden;background:#f6e9de}
 .hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--paper))}
-.hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:55%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff}
-.hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-copy h1{font-size:clamp(44px,13vw,68px);font-style:italic;font-weight:400;margin:14px 0 5px}.hero-copy p{font-size:17px;margin:0}
+.hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:56%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff;display:flex;flex-direction:column;align-items:center;gap:9px}
+.hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-names{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0 2px}.hero-names .name{font-size:clamp(38px,11vw,58px);line-height:1.12;font-style:italic;font-weight:500}.hero-names .amp{font-size:25px;line-height:1;color:#a97868}.hero-divider{width:min(72%,230px);height:1px;background:linear-gradient(90deg,transparent,#b28a55,transparent);position:relative;margin:8px 0}.hero-divider:after{content:'✿';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f6e9de;padding:0 8px;color:#b28a55;font-size:13px}.hero-copy p{font-size:15px;margin:5px 0 0;color:#946b58}
 .content{position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
 .content-art{display:none}
 .bg-part{position:relative;isolation:isolate;background-color:var(--paper);background-repeat:no-repeat;background-position:top center;background-size:100% auto;aspect-ratio:6 / 19;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}
@@ -43,10 +43,10 @@
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
 <main class="invite">
-<section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><h1>ليلة من العمر</h1><p>دعوة لحضور حفل زفافنا</p></div></section>
+<section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><div class="hero-names"><span class="name" id="heroGroom">اسم العريس</span><span class="amp">&amp;</span><span class="name" id="heroBride">اسم العروسة</span></div><div class="hero-divider"></div><p>وهنا تبدأ الحكاية</p></div></section>
 <div class="content">
 <div class="bg-part part-1">
-<section class="section verse reveal"><div class="en">A BLESSING FROM ALLAH</div><h2>آية قرآنية</h2><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
+<section class="section verse reveal"><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
 <section class="section date reveal"><div class="en">SAVE THE DATE</div><h2>موعد فرحنا</h2><strong id="dateText">الجمعة • 22 نوفمبر 2027</strong><p id="timeText">في تمام الساعة 7:00 مساءً</p></section>
 </div>
 <div class="bg-part part-2">
@@ -65,7 +65,7 @@
 </div></main>
 <script>
 const CFG_KEY='nova-t10-config';
-function applyConfig(){try{const c=JSON.parse(localStorage.getItem(CFG_KEY)||'{}');const set=(id,v)=>{if(v!==undefined&&document.getElementById(id))document.getElementById(id).textContent=v};set('coupleNames',c.names);set('dateText',c.dateText);set('timeText',c.timeText);set('venueName',c.venue);set('venueAddress',c.address);if(c.dateISO){const dt=new Date(c.dateISO+'T'+(c.time24||'19:00')+':00');if(!isNaN(dt))targetDate=dt;}if(c.mapUrl)document.getElementById('mapLink').href=c.mapUrl;if(c.verse)document.querySelector('.verse p').textContent=c.verse;if(c.rsvpPhone)window.NOVA_RSVP_PHONE=c.rsvpPhone;}catch(e){}}
+function applyConfig(){try{const c=JSON.parse(localStorage.getItem(CFG_KEY)||'{}');const set=(id,v)=>{if(v!==undefined&&document.getElementById(id))document.getElementById(id).textContent=v};set('coupleNames',c.names);if(c.names){const pair=String(c.names).split('&');set('heroGroom',(pair[0]||'').trim());set('heroBride',(pair[1]||'').trim());}set('dateText',c.dateText);set('timeText',c.timeText);set('venueName',c.venue);set('venueAddress',c.address);if(c.dateISO){const dt=new Date(c.dateISO+'T'+(c.time24||'19:00')+':00');if(!isNaN(dt))targetDate=dt;}if(c.mapUrl)document.getElementById('mapLink').href=c.mapUrl;if(c.verse)document.querySelector('.verse p').textContent=c.verse;if(c.rsvpPhone)window.NOVA_RSVP_PHONE=c.rsvpPhone;}catch(e){}}
 applyConfig();
 let targetDate=new Date('2027-11-22T19:00:00');
 function tick(){let d=Math.max(0,targetDate-Date.now()),s=Math.floor(d/1000);document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('seconds').textContent=String(s%60).padStart(2,'0')}
