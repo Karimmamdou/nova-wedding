@@ -73,6 +73,8 @@ async function t10LoadFontOptions(){
  try{
   const response=await fetch("../assets/fonts/fonts-manifest.json",{cache:"no-cache"});if(!response.ok)throw new Error("Manifest unavailable");
   t10FontManifest=await response.json();
+  let faceCss="";t10FontManifest.forEach(font=>{if(!font.alias||!font.file)return;const ext=font.file.split(".").pop().toLowerCase();const format=ext==="ttf"?"truetype":"opentype";faceCss+='@font-face{font-family:"'+font.alias+'";src:url("../assets/fonts/'+encodeURIComponent(font.file)+'") format("'+format+'");font-display:swap;font-style:normal;font-weight:100 900}';});
+  let faceStyle=document.getElementById("novaT10EditorFontFaces");if(!faceStyle){faceStyle=document.createElement("style");faceStyle.id="novaT10EditorFontFaces";document.head.appendChild(faceStyle)}faceStyle.textContent=faceCss;
   ["t10FontScript","t10FontBody","t10FontLabel"].forEach(id=>{
    const select=t10$(id);select.innerHTML='<option value="default">الخط الافتراضي للتصميم</option>';
    const grouped={};t10FontManifest.forEach(font=>(grouped[font.category||"Other"]??=[]).push(font));
@@ -82,7 +84,7 @@ async function t10LoadFontOptions(){
   t10$("t10FontScript").value=saved.script;t10$("t10FontBody").value=saved.body;t10$("t10FontLabel").value=saved.label;
   t10$("t10FontScriptScale").value=Math.round(saved.scriptScale*100);t10$("t10FontBodyScale").value=Math.round(saved.bodyScale*100);t10$("t10FontLabelScale").value=Math.round(saved.labelScale*100);
   t10PreviewFontSample(saved);
-  t10$("t10FontStatus").textContent="تم تحميل "+t10FontManifest.length+" خط من المكتبة المشتركة.";
+  t10$("t10FontStatus").textContent="تم تحميل "+t10FontManifest.length+" خط من المكتبة المشتركة. ملاحظة: بيانات المكتبة الحالية تصنّف الخطوط كلها Latin فقط؛ اختبر العينة العربية قبل الاعتماد على الخط."
  }catch(err){t10$("t10FontStatus").textContent="تعذر تحميل مكتبة الخطوط. تأكد من ملف fonts-manifest.json."}
 }
 ["t10FontScript","t10FontBody","t10FontLabel","t10FontScriptScale","t10FontBodyScale","t10FontLabelScale"].forEach(id=>t10$(id).addEventListener("input",()=>t10PreviewFontSample(t10CollectFontSettings())));
