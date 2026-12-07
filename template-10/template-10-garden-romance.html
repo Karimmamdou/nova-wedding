@@ -93,6 +93,103 @@
  .section .en,.section h2,.section p,.section strong,.section .card,.section .clock,.section .program-list,.section .mapbox,.section .link,.section .gallery,.section .form{opacity:1!important;transform:none!important;transition:none!important}
  .section .gallery .photo{animation:none!important}
 }
+
+/* NOVA LETTERPRESS REDESIGN — preserve existing hero video and paper background images */
+:root{--paper:#f7eee5;--ink:#604638;--ink-soft:#806653;--engrave-light:rgba(255,255,255,.82);--engrave-dark:rgba(92,62,43,.24)}
+.content,.bg-part{background-color:var(--paper)}
+/* Remove every glass/card surface: the invitation reads as one continuous letter */
+.section,.section:hover{
+  width:calc(100% - 42px);max-width:470px;
+  padding:25px 18px 27px;margin:0 auto;
+  color:var(--ink);background:transparent!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transform:none;overflow:visible;will-change:opacity,transform;
+}
+.section:before,.section:after{content:none!important;display:none!important}
+.section>*{position:relative;z-index:1}
+/* Letterpress / debossed ink impression */
+.section h2,.section p,.section strong,.section .en,.section .num,.section .program-item,.section .unit small,.section .link{
+  text-shadow:0 1px 0 var(--engrave-light),0 -1px 0 var(--engrave-dark);
+}
+.section h2{
+  color:#72533f;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(29px,7.6vw,40px);font-weight:500;font-style:normal;
+  letter-spacing:0;margin:0 0 13px;
+}
+.section p{color:#705744;font-size:17px;line-height:2.05;max-width:405px;margin:8px auto}
+.section .en{font:10px Georgia,"Times New Roman",serif;letter-spacing:.20em;color:#a18160;margin:0 0 12px;text-transform:uppercase}
+.verse{padding-top:30px;padding-bottom:32px}
+.verse p:first-child{font-size:clamp(18px,4.9vw,22px);line-height:2.1;color:#654a38}
+.verse p:last-child{font-size:15px;color:#96785d;margin-top:13px}
+.date{padding-top:28px;padding-bottom:32px}
+.date strong{display:block;color:#604638;font-size:clamp(23px,6vw,29px);font-weight:500;line-height:1.8;margin:10px auto}
+.date p{font-size:17px}
+.invite-card{padding-top:28px;padding-bottom:34px}
+.invite-card .card{width:100%;padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
+.invite-card .card h2:last-of-type{font-size:clamp(30px,8vw,43px);font-style:italic;color:#754331;margin:19px auto}
+.countdown{padding-top:30px;padding-bottom:34px}
+.clock{max-width:390px;gap:0;margin:17px auto 0;border-top:1px solid rgba(137,103,72,.38);border-bottom:1px solid rgba(137,103,72,.38);padding:13px 0}
+.unit{padding:8px 3px;border:0!important;border-inline-start:1px solid rgba(137,103,72,.28)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.unit:last-child{border-inline-start:0!important}
+.num{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,7vw,32px);font-style:italic;color:#77533d}
+.unit small{color:#987b61;font:9px Georgia,"Times New Roman",serif;letter-spacing:.13em}
+.program{padding-top:30px;padding-bottom:34px}
+.program-list{gap:0;margin-top:15px;border-top:1px solid rgba(137,103,72,.36);width:100%}
+.program-item{
+  display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:center;
+  padding:15px 4px;text-align:right;border:0!important;border-bottom:1px solid rgba(137,103,72,.28)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+  color:#705744;font-size:16px
+}
+.program-item time{font:12px Georgia,"Times New Roman",serif;color:#9b7957}
+.map{padding-top:30px;padding-bottom:34px}
+.mapbox{height:95px;border:1px solid rgba(137,103,72,.38)!important;border-radius:2px!important;background:transparent!important;box-shadow:inset 0 0 0 3px rgba(137,103,72,.06)!important;backdrop-filter:none!important;color:#8a6c51;margin:15px 0}
+.link{display:inline-block;padding:11px 18px;border:1px solid rgba(137,103,72,.55)!important;border-radius:2px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#77553d!important;font:13px Georgia,"Times New Roman",serif;letter-spacing:.03em}
+.memories{padding-top:30px;padding-bottom:36px}
+.gallery{gap:13px;margin-top:18px}
+.photo{
+  aspect-ratio:1/1.15;padding:7px;border:7px solid #f4e9d9!important;border-bottom-width:17px!important;
+  border-radius:1px!important;background:linear-gradient(145deg,#d9c7b1,#eee2d2)!important;
+  box-shadow:0 3px 8px rgba(78,53,35,.18),0 0 0 1px rgba(130,97,67,.30)!important;
+  backdrop-filter:none!important;color:#8b6d51;font:10px Georgia,"Times New Roman",serif;letter-spacing:.13em
+}
+.photo:nth-child(2){transform:rotate(1.5deg)}.photo:nth-child(3){transform:rotate(-1.2deg)}
+.rsvp{padding-top:30px;padding-bottom:38px}
+.form{gap:13px;margin-top:18px}
+.form input,.form select,.form textarea{
+  border:0!important;border-bottom:1px solid rgba(137,103,72,.55)!important;border-radius:0!important;
+  padding:13px 5px;background:rgba(255,255,255,.08)!important;box-shadow:none!important;
+  backdrop-filter:none!important;color:#604638;font:15px Georgia,"Times New Roman",serif
+}
+.form input::placeholder,.form textarea::placeholder{color:#9a8069}
+.form button{
+  border:1px solid #98734e!important;border-radius:2px!important;
+  background:transparent!important;color:#74543a!important;padding:13px;
+  font:15px Georgia,"Times New Roman",serif;letter-spacing:0;box-shadow:none!important
+}
+.footer{font:11px Georgia,"Times New Roman",serif;letter-spacing:.15em;color:#9b8065}
+/* Small ornamental rules make each passage feel like a paragraph in an old letter */
+.section:not(.verse):not(.rsvp) h2:after{
+  content:"";display:block;width:76px;height:1px;margin:13px auto 0;
+  background:linear-gradient(90deg,transparent,rgba(143,105,70,.58),transparent)
+}
+/* The text arrives like an impression emerging from paper, not a UI card reveal */
+.reveal{opacity:0;transform:translateY(13px);filter:blur(1.2px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+.reveal.seen{opacity:1;transform:translateY(0);filter:blur(0)}
+.bg-part .section:nth-child(2).reveal{transition-delay:.12s}
+.bg-part .section:nth-child(3).reveal{transition-delay:.24s}
+.section.seen h2,.section.seen p,.section.seen strong,.section.seen .en,.section.seen .clock,.section.seen .program-list,.section.seen .mapbox,.section.seen .link,.section.seen .gallery,.section.seen .form{
+  animation:letterPressIn .85s both
+}
+.section.seen p:nth-of-type(2){animation-delay:.12s}
+.section.seen p:nth-of-type(3){animation-delay:.2s}
+.section.seen .program-item{animation:letterPressIn .65s both}
+.section.seen .program-item:nth-child(2){animation-delay:.08s}
+.section.seen .program-item:nth-child(3){animation-delay:.16s}
+.section.seen .program-item:nth-child(4){animation-delay:.24s}
+@keyframes letterPressIn{from{opacity:.15;transform:translateY(7px);filter:blur(1.5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.seen{opacity:1;transform:none;filter:none;transition:none}.section.seen h2,.section.seen p,.section.seen strong,.section.seen .en,.section.seen .clock,.section.seen .program-list,.section.seen .mapbox,.section.seen .link,.section.seen .gallery,.section.seen .form,.section.seen .program-item{animation:none!important}}
 </style></head>
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
