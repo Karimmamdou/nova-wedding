@@ -13,37 +13,37 @@
 .hero{height:min(178vw,900px);min-height:650px;position:relative;overflow:hidden;background:#f6e9de}
 .hero video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--paper))}
-.hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:56%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff;display:flex;flex-direction:column;align-items:center;gap:9px}
-.hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-names{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0 2px}.hero-names .name{font-size:clamp(38px,11vw,58px);line-height:1.12;font-style:italic;font-weight:500}.hero-names .amp{font-size:25px;line-height:1;color:#a97868}.hero-divider{width:min(72%,230px);height:1px;background:linear-gradient(90deg,transparent,#b28a55,transparent);position:relative;margin:8px 0}.hero-divider:after{content:'✿';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f6e9de;padding:0 8px;color:#b28a55;font-size:13px}.hero-copy p{font-size:15px;margin:5px 0 0;color:#946b58}
-.content{position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
+.hero-copy{position:absolute;z-index:1;left:8%;right:8%;top:57%;text-align:center;color:#674e42;text-shadow:0 1px 8px #fff;display:flex;flex-direction:column;align-items:center;gap:5px}
+.hero-copy small{letter-spacing:.22em;font:11px Arial}.hero-names{display:flex;flex-direction:column;align-items:center;gap:2px;margin:7px 0}.hero-names .name{font-size:clamp(38px,11vw,58px);line-height:1.12;font-style:italic;font-weight:500}.hero-names .amp{font-size:24px;line-height:1;color:#a97868}
+.content{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);font-family:var(--serif)}
 .content-art{display:none}
-.bg-part{position:relative;isolation:isolate;background-color:var(--paper);background-repeat:no-repeat;background-position:top center;background-size:100% auto;aspect-ratio:6 / 19;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}
+.bg-part{position:relative;isolation:isolate;background-color:var(--paper);background-repeat:no-repeat;background-position:top center;background-size:100% auto;aspect-ratio:6 / 19;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:22px 0 26px;overflow:hidden}
 .bg-part.part-1{background-image:url('assets/invitation-background-01.jpg')}
 .bg-part.part-2{background-image:url('assets/invitation-background-02.jpg')}
 .bg-part.part-3{background-image:url('assets/invitation-background-03.jpg')}
 .bg-part.part-4{background-image:url('assets/invitation-background-04.jpg')}
-.section{position:relative;min-height:270px;padding:44px 30px 38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.section:before{content:none}
-.section h2{font-style:italic;font-size:clamp(29px,8vw,42px);font-weight:400;margin:0 0 12px;color:#805f4d}
-.en{font:9px Arial;letter-spacing:.24em;color:#a27c5d;margin-bottom:16px}
-.section p{font-size:16px;line-height:1.9;max-width:390px;margin:5px auto}
-.verse{min-height:245px}.verse p{font-size:18px;line-height:2.1}
-.date{min-height:230px}.date strong{font-size:26px;font-weight:400}
-.invite-card{min-height:285px}.invite-card .card{border:0;border-top:1px solid #b28a5577;border-bottom:1px solid #b28a5577;padding:24px 14px;width:100%;background:#fffaf044;box-shadow:none}
-.countdown{min-height:230px}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:400px;margin-top:18px;direction:ltr}
-.unit{padding:8px 2px;border-inline-start:1px solid #b28a5577}.unit:first-child{border:0}.num{font-size:30px;font-style:italic}.unit small{display:block;font:9px Arial;letter-spacing:.12em;margin-top:6px}
-.program{min-height:300px}.program-list{display:grid;gap:12px;width:100%;max-width:390px;margin-top:10px}.program-item{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;text-align:right;padding:12px 8px;border-bottom:1px solid #b28a5538;background:transparent}.program-item time{font:12px Arial;color:#a0784e}
-.map{min-height:290px}.mapbox{width:100%;height:145px;border:1px solid #b28a5577;background:#fffaf055;display:grid;place-items:center;margin:12px 0}.link{display:inline-block;border:1px solid #a9855b;border-radius:99px;padding:12px 22px;color:#74583d;text-decoration:none;font:11px Arial;letter-spacing:.12em;background:#fffaf077}
-.memories{min-height:330px}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;margin-top:12px}.photo{aspect-ratio:1/1.12;border:4px solid #fffaf0;box-shadow:0 4px 12px #73583a18;background:linear-gradient(145deg,#e6d2c2,#f9eee3);display:grid;place-items:center;color:#a17d5d;font:10px Arial;letter-spacing:.1em}.photo:nth-child(2){transform:rotate(2deg)}.photo:nth-child(3){transform:rotate(-2deg)}
-.rsvp{min-height:360px}.form{width:100%;display:grid;gap:10px;margin-top:12px;text-align:right}.form input,.form select,.form textarea{width:100%;border:1px solid #c8aa8a;border-radius:8px;padding:12px;background:#fffaf0cc;color:#665044;font:14px Arial}.form button{border:1px solid #a9855b;background:#a9855b;color:white;border-radius:99px;padding:14px;font:600 11px Arial;letter-spacing:.15em}
-.footer{padding:30px 15px;text-align:center;font:10px Arial;letter-spacing:.18em;color:#9a795b}
+.section{position:relative;isolation:isolate;min-height:0;margin:0 13px;padding:28px 22px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#665044;filter:drop-shadow(0 5px 8px #624a3518)}
+.section:before{content:"";position:absolute;z-index:-1;inset:0;background:rgba(255,250,243,.88);border:1px solid #b99a7444;clip-path:polygon(0 1.5%,3% 1%,6% 1.4%,10% .8%,14% 1.3%,18% .7%,22% 1.2%,27% .8%,32% 1.4%,37% .8%,42% 1.2%,47% .7%,52% 1.3%,57% .8%,62% 1.4%,67% .7%,72% 1.2%,77% .8%,82% 1.4%,87% .7%,92% 1.2%,96% .8%,100% 1.5%,99.5% 98%,96% 98.7%,92% 98.1%,88% 99%,83% 98.2%,78% 99%,73% 98.2%,68% 98.8%,63% 98%,58% 98.8%,53% 98.1%,48% 99%,43% 98.2%,38% 98.8%,33% 98%,28% 98.8%,23% 98.1%,18% 99%,13% 98.2%,8% 98.8%,4% 98%,.5% 98.5%)}
+.section h2{font-style:italic;font-size:clamp(27px,7.2vw,38px);font-weight:400;margin:0 0 10px;color:#805f4d}
+.en{font:9px Arial;letter-spacing:.24em;color:#a27c5d;margin-bottom:10px}
+.section p{font-size:16px;line-height:1.85;max-width:390px;margin:5px auto}
+.verse{padding-top:23px;padding-bottom:25px}.verse p{font-size:17px;line-height:2}
+.date{padding-top:25px;padding-bottom:28px}.date strong{font-size:24px;font-weight:400;color:#60483d}
+.invite-card{padding:24px 20px 28px}.invite-card .card{border:0;padding:0;width:100%;background:transparent;box-shadow:none}
+.countdown{padding-top:25px;padding-bottom:28px}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:400px;margin-top:14px;direction:ltr}
+.unit{padding:10px 3px;border:1px solid #c6a77d66;border-radius:8px;background:#fffaf0a8}.unit:first-child{border-inline-start:1px solid #c6a77d66}.num{font-size:27px;font-style:italic;color:#755944}.unit small{display:block;font:9px Arial;letter-spacing:.12em;margin-top:5px}
+.program{padding-top:25px;padding-bottom:28px}.program-list{display:grid;gap:8px;width:100%;max-width:390px;margin-top:8px}.program-item{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;text-align:right;padding:11px 12px;border:1px solid #c6a77d55;border-radius:8px;background:#fffaf09c}.program-item time{font:11px Arial;color:#a0784e}
+.map{padding-top:24px;padding-bottom:27px}.mapbox{width:100%;height:125px;border:1px solid #b28a5577;border-radius:9px;background:linear-gradient(135deg,#ead9c7aa,#f8eee5aa);display:grid;place-items:center;margin:10px 0}.link{display:inline-block;border:1px solid #a9855b;border-radius:99px;padding:11px 20px;color:#74583d;text-decoration:none;font:11px Arial;letter-spacing:.08em;background:#fffaf0c9}
+.memories{padding-top:24px;padding-bottom:28px}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:10px}.photo{aspect-ratio:1/1.12;border:3px solid #fffaf0;border-radius:8px;box-shadow:0 3px 10px #73583a20;background:linear-gradient(145deg,#e6d2c2,#f9eee3);display:grid;place-items:center;color:#a17d5d;font:10px Arial;letter-spacing:.1em}.photo:nth-child(2){transform:rotate(1deg)}.photo:nth-child(3){transform:rotate(-1deg)}
+.rsvp{padding-top:24px;padding-bottom:30px}.form{width:100%;display:grid;gap:9px;margin-top:10px;text-align:right}.form input,.form select,.form textarea{width:100%;border:1px solid #c8aa8a;border-radius:9px;padding:12px;background:#fffaf0e8;color:#665044;font:14px Arial}.form button{border:1px solid #a9855b;background:#a9855b;color:white;border-radius:99px;padding:13px;font:600 11px Arial;letter-spacing:.1em}
+.footer{padding:18px 15px;text-align:center;font:10px Arial;letter-spacing:.18em;color:#9a795b}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.reveal.seen{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style></head>
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
 <main class="invite">
-<section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><div class="hero-names"><span class="name" id="heroGroom">اسم العريس</span><span class="amp">&amp;</span><span class="name" id="heroBride">اسم العروسة</span></div><div class="hero-divider"></div><p>وهنا تبدأ الحكاية</p></div></section>
+<section class="hero"><video id="heroVideo" muted autoplay loop playsinline preload="auto"><source src="assets/hero.mp4" type="video/mp4"></video><div class="hero-copy"><small>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</small><div class="hero-names"><span class="name" id="heroGroom">اسم العريس</span><span class="amp">&amp;</span><span class="name" id="heroBride">اسم العروسة</span></div></div></section>
 <div class="content">
 <div class="bg-part part-1">
 <section class="section verse reveal"><p>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</p><p>سورة الروم — الآية ٢١</p></section>
