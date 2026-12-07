@@ -1,5 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding · Garden Romance Editor</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7eee5;color:#665044;font-family:Arial,sans-serif}header{position:sticky;top:0;background:#fffaf0ed;border-bottom:1px solid #e7d5c0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:4}h1{font:italic 26px Georgia;margin:0}main{max-width:1100px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:16px}.panel{background:#fffaf5;border:1px solid #e4d2bd;border-radius:16px;padding:17px;box-shadow:0 8px 24px #6c4a2910}h2{font-size:17px;margin:0 0 14px}.field{margin:12px 0}label{display:block;font-size:13px;margin-bottom:6px}input,textarea{width:100%;padding:11px;border:1px solid #d9c4aa;border-radius:9px;background:white;color:#665044;font:14px Arial}textarea{min-height:70px;resize:vertical}button{border:0;border-radius:10px;padding:12px 18px;background:#a9855b;color:white;font-weight:700;cursor:pointer}.secondary{background:#efe2d3;color:#74583d}.actions{display:flex;gap:8px;flex-wrap:wrap}.preview{position:sticky;top:76px}.preview iframe{width:100%;height:80vh;border:1px solid #e4d2bd;border-radius:12px;background:white}.hint{font-size:12px;line-height:1.7;color:#92765c}.status{font-size:12px;margin-top:10px;color:#55744d}@media(max-width:800px){main{grid-template-columns:1fr}.preview{position:static}.preview iframe{height:680px}}
+
+.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.font-grid select,.font-grid input[type=range]{width:100%;border:1px solid #d9c4aa;border-radius:9px;padding:9px;background:#fff;color:#665044}
+.font-sample{margin-top:12px;padding:16px;border:1px dashed #d9c4aa;border-radius:12px;background:#fbf4ec;text-align:center;line-height:1.9;color:#604638}
+.sample-script{font-size:29px;margin-bottom:8px}.sample-body{font-size:17px}.sample-label{font:10px Georgia,serif;letter-spacing:.12em;color:#96785d;margin-top:8px}
+@media(max-width:500px){.font-grid{grid-template-columns:1fr}}
 </style></head><body><header><h1>Garden Romance · Editor</h1><div class="actions"><a href="template-10-garden-romance.html" target="_blank"><button class="secondary">فتح الدعوة</button></a><button id="save">حفظ التعديلات</button></div></header><main><section class="panel"><h2>بيانات الدعوة</h2><p class="hint">عدّل البيانات ثم اضغط حفظ. الإعدادات تحفظ على نفس المتصفح وتظهر في المعاينة والدعوة عند فتحها من نفس الجهاز.</p>
 <div class="field"><label>أسماء العروسين</label><input id="names" value="اسم العريس & اسم العروسة"></div>
 <div class="field"><label>الآية القرآنية</label><textarea id="verse">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾</textarea></div>
@@ -10,6 +16,26 @@
 <div class="field"><label>رابط Google Maps</label><input id="mapUrl" type="url" placeholder="https://maps.app.goo.gl/..."></div>
 <div class="field"><label>رقم واتساب لتأكيد الحضور (مع كود الدولة)</label><input id="rsvpPhone" inputmode="tel" placeholder="9665XXXXXXXX"></div>
 <div class="actions"><button id="save2">حفظ ومعاينة</button><button class="secondary" id="reset">استعادة البيانات الافتراضية</button></div><div class="status" id="status"></div>
+
+<hr style="border:0;border-top:1px solid #eadccc;margin:22px 0">
+<h2>تنسيق الخطوط — مكتبة Nova المشتركة</h2>
+<p class="hint">اختار خط منفصل لأسماء العروسين والعناوين، وخط للنصوص، وخط للتفاصيل الصغيرة. الاختيارات تُقرأ مباشرة من assets/fonts الموجودة في المشروع، من غير إنشاء أو نسخ أي ملفات خطوط.</p>
+<div class="font-grid">
+ <div class="field"><label for="t10FontScript">خط الأسماء والعناوين</label><select id="t10FontScript"><option value="default">الخط الافتراضي للتصميم</option></select></div>
+ <div class="field"><label for="t10FontBody">خط النصوص والفقرات</label><select id="t10FontBody"><option value="default">الخط الافتراضي للتصميم</option></select></div>
+ <div class="field"><label for="t10FontLabel">خط التفاصيل الصغيرة والأرقام</label><select id="t10FontLabel"><option value="default">الخط الافتراضي للتصميم</option></select></div>
+ <div class="field"><label for="t10FontScriptScale">حجم الأسماء والعناوين</label><input id="t10FontScriptScale" type="range" min="80" max="130" value="100"><output id="t10FontScriptScaleValue">100%</output></div>
+ <div class="field"><label for="t10FontBodyScale">حجم النصوص</label><input id="t10FontBodyScale" type="range" min="80" max="130" value="100"><output id="t10FontBodyScaleValue">100%</output></div>
+ <div class="field"><label for="t10FontLabelScale">حجم التفاصيل الصغيرة</label><input id="t10FontLabelScale" type="range" min="80" max="130" value="100"><output id="t10FontLabelScaleValue">100%</output></div>
+</div>
+<div class="font-sample" id="t10FontSample">
+ <div class="sample-script">اسم العريس &amp; اسم العروسة</div>
+ <div class="sample-body">بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر</div>
+ <div class="sample-label">WEDDING DETAILS · 22 NOVEMBER 2027</div>
+</div>
+<div class="actions" style="margin-top:12px"><button id="t10FontSave">تطبيق الخطوط على الدعوة</button><button class="secondary" id="t10FontReset">استعادة الخطوط الأصلية</button></div>
+<div class="status" id="t10FontStatus" role="status"></div>
+<p class="hint">ملاحظة: بعض ملفات المكتبة مصنفة Latin فقط؛ قد لا تحتوي على حروف عربية. جرّب عينة المعاينة لاختيار الخط المناسب للعربية.</p>
 <hr style="border:0;border-top:1px solid #eadccc;margin:20px 0"><h2>الأقسام الثمانية</h2><ol style="line-height:2;font-size:14px"><li>الآية القرآنية</li><li>موعد الفرح</li><li>بطاقة الدعوة</li><li>العد التنازلي</li><li>برنامج الحفل</li><li>الموقع على Google Maps</li><li>بعض الذكريات — معرض الصور</li><li>تأكيد الحضور</li></ol>
 <p class="hint">ملاحظة: برنامج الحفل والصور وأرقام واتساب سيتم ربطها في المرحلة التالية. الخلفية والفيديو يحتاجان رفعهما داخل مجلد assets الخاص بالقالب بالأسماء المحددة.</p></section><aside class="panel preview"><h2>المعاينة</h2><iframe id="preview" src="template-10-garden-romance.html?preview=1"></iframe></aside></main>
 <script>
@@ -19,4 +45,48 @@ function save(){const c=collect();localStorage.setItem(key,JSON.stringify(c));$(
 $('save').onclick=save;$('save2').onclick=save;
 $('reset').onclick=()=>{localStorage.removeItem(key);location.reload()};
 try{const c=JSON.parse(localStorage.getItem(key)||'{}');ids.forEach(id=>{if(c[id]!==undefined)$(id).value=c[id]})}catch(e){}
+
+/* NOVA T10 FONT CONTROLS */
+const T10_FONT_KEY="nova_t10_fonts_v1";
+const T10_FONT_DEFAULT={script:"default",body:"default",label:"default",scriptScale:1,bodyScale:1,labelScale:1};
+let t10FontManifest=[];
+const t10$=id=>document.getElementById(id);
+function t10LoadFontSettings(){try{return {...T10_FONT_DEFAULT,...JSON.parse(localStorage.getItem(T10_FONT_KEY)||"{}")}}catch(e){return {...T10_FONT_DEFAULT}}}
+function t10CollectFontSettings(){return {
+ script:t10$("t10FontScript").value,body:t10$("t10FontBody").value,label:t10$("t10FontLabel").value,
+ scriptScale:Number(t10$("t10FontScriptScale").value)/100,
+ bodyScale:Number(t10$("t10FontBodyScale").value)/100,
+ labelScale:Number(t10$("t10FontLabelScale").value)/100
+}}
+function t10PreviewFontSample(data){
+ const sample=t10$("t10FontSample");
+ const roles=[[".sample-script",data.script,29*data.scriptScale],[".sample-body",data.body,17*data.bodyScale],[".sample-label",data.label,10*data.labelScale]];
+ roles.forEach(([sel,alias,size])=>{const el=sample.querySelector(sel);const item=t10FontManifest.find(f=>f.alias===alias);el.style.fontFamily=alias==="default"?"Georgia,serif":'"'+alias+'",Georgia,serif';el.style.fontSize=size+"px";});
+ ["script","body","label"].forEach(role=>t10$("t10Font"+role[0].toUpperCase()+role.slice(1)+"ScaleValue").textContent=Math.round(data[role+"Scale"]*100)+"%");
+}
+function t10ApplyFontSettings(){
+ const data=t10CollectFontSettings();localStorage.setItem(T10_FONT_KEY,JSON.stringify(data));t10PreviewFontSample(data);
+ try{t10$("preview").contentWindow.postMessage({type:"NOVA_T10_FONT_SETTINGS",data},"*")}catch(e){}
+ t10$("t10FontStatus").textContent="تم تطبيق الخطوط وتحديث معاينة الدعوة.";
+}
+async function t10LoadFontOptions(){
+ try{
+  const response=await fetch("../assets/fonts/fonts-manifest.json",{cache:"no-cache"});if(!response.ok)throw new Error("Manifest unavailable");
+  t10FontManifest=await response.json();
+  ["t10FontScript","t10FontBody","t10FontLabel"].forEach(id=>{
+   const select=t10$(id);select.innerHTML='<option value="default">الخط الافتراضي للتصميم</option>';
+   const grouped={};t10FontManifest.forEach(font=>(grouped[font.category||"Other"]??=[]).push(font));
+   Object.entries(grouped).forEach(([category,fonts])=>{const group=document.createElement("optgroup");group.label=category;fonts.forEach(font=>{const option=document.createElement("option");option.value=font.alias;option.textContent=font.family+(font.arabic?" · Arabic":" · Latin");group.appendChild(option)});select.appendChild(group)});
+  });
+  const saved=t10LoadFontSettings();
+  t10$("t10FontScript").value=saved.script;t10$("t10FontBody").value=saved.body;t10$("t10FontLabel").value=saved.label;
+  t10$("t10FontScriptScale").value=Math.round(saved.scriptScale*100);t10$("t10FontBodyScale").value=Math.round(saved.bodyScale*100);t10$("t10FontLabelScale").value=Math.round(saved.labelScale*100);
+  t10PreviewFontSample(saved);
+  t10$("t10FontStatus").textContent="تم تحميل "+t10FontManifest.length+" خط من المكتبة المشتركة.";
+ }catch(err){t10$("t10FontStatus").textContent="تعذر تحميل مكتبة الخطوط. تأكد من ملف fonts-manifest.json."}
+}
+["t10FontScript","t10FontBody","t10FontLabel","t10FontScriptScale","t10FontBodyScale","t10FontLabelScale"].forEach(id=>t10$(id).addEventListener("input",()=>t10PreviewFontSample(t10CollectFontSettings())));
+t10$("t10FontSave").addEventListener("click",t10ApplyFontSettings);
+t10$("t10FontReset").addEventListener("click",()=>{const d={...T10_FONT_DEFAULT};t10$("t10FontScript").value="default";t10$("t10FontBody").value="default";t10$("t10FontLabel").value="default";t10$("t10FontScriptScale").value=100;t10$("t10FontBodyScale").value=100;t10$("t10FontLabelScale").value=100;t10ApplyFontSettings()});
+t10LoadFontOptions();
 </script></body></html>
