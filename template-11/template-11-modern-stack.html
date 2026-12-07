@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#eee9df"><title>Nova Wedding — MODERN · Vertical Stack Preview</title>
 <style>
 :root{--ink:#62584c;--gold:#9a805d;--paper:#eee9df;--serif:"Times New Roman",Georgia,serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#e9e4da;color:var(--ink);font-family:var(--serif)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;width:100%;min-height:100%;background:#e9e4da;color:var(--ink);font-family:var(--serif)}
 body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-height:100svh;margin:0 auto;background:var(--paper);overflow:hidden;box-shadow:0 0 40px #443a2b18}
 .stage{min-height:0;overflow:visible}.scene{position:relative;inset:auto;width:100%;aspect-ratio:4/7;min-height:0;overflow:hidden;opacity:1;visibility:visible;transition:none;display:block}.scene video{object-fit:cover}.stage.stack-locked .invitation,.stage.stack-locked .event-scene,.stage.stack-locked .dua-scene{display:none}.stage.stack-open .intro{display:none}.stage.stack-open .invitation,.stage.stack-open .event-scene,.stage.stack-open .dua-scene{display:block}
 .scene.active{opacity:1;visibility:visible}.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -51,7 +51,7 @@ body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-h
 <button class="open-btn" id="openInvite" type="button">TAP HERE TO OPEN</button>
 </section>
 <section class="scene invitation" id="invitationScene" aria-label="Glass invitation card">
-<video id="cardVideo" src="assets/modern-section-01.mp4" playsinline muted loop preload="auto"></video>
+<video id="cardVideo" src="assets/modern-section-01.mp4" playsinline muted loop preload="metadata"></video>
 <div class="copy" id="invitationCopy">
 <p class="arabic editable" data-field="arabic" id="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <p class="bismillah editable" data-field="bismillah" id="bismillah">IN THE NAME OF ALLAH,<br>THE MOST GRACIOUS, THE MOST MERCIFUL.</p>
@@ -71,7 +71,7 @@ body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-h
 
 </section>
 <section class="scene event-scene" id="eventScene" aria-label="Event details">
-<video id="eventVideo" src="assets/modern-section-02.mp4" playsinline muted loop preload="auto"></video>
+<video id="eventVideo" src="assets/modern-section-02.mp4" playsinline muted loop preload="metadata"></video>
 <div class="event-copy">
 <h2 class="event-heading editable" data-field="eventHeading" id="eventHeading">EVENT DETAILS</h2>
 <div class="event-grid">
@@ -86,7 +86,7 @@ body{overflow-x:hidden}.stage{position:relative;width:100%;max-width:520px;min-h
 
 </section>
 <section class="scene dua-scene" id="duaScene" aria-label="Special dua and closing">
-<video id="duaVideo" src="assets/modern-section-03.mp4" playsinline muted loop preload="auto"></video>
+<video id="duaVideo" src="assets/modern-section-03.mp4" playsinline muted loop preload="metadata"></video>
 <div class="dua-copy">
 <p class="dua-translit editable" data-field="duaTranslit" id="duaTranslit">RABBANAA HAB LANAA MIN AZWAAJINAA WA<br>DHURRIYYAATINAA QURRATA A'YUNIN<br>WAJ'ALNAA LIL-MUTTAQEENA IMAAMAA.</p>
 <p class="dua-translation editable" data-field="duaTranslation" id="duaTranslation">OUR LORD, GRANT US FROM AMONG OUR<br>SPOUSES AND OFFSPRING COMFORT TO OUR<br>EYES AND MAKE US AN EXAMPLE FOR THE RIGHTEOUS</p>
@@ -109,7 +109,9 @@ const stage=document.getElementById("stage"),duaVideo=document.getElementById("d
 
 introVideo.addEventListener("loadedmetadata",()=>{introVideo.currentTime=0});
 openBtn.addEventListener("click",async()=>{openBtn.disabled=true;openBtn.style.opacity="0";try{introVideo.currentTime=0;await introVideo.play()}catch(e){}});
-introVideo.addEventListener("ended",()=>{stage.classList.remove("stack-locked");stage.classList.add("stack-open");cardVideo.play().catch(()=>{});eventVideo.play().catch(()=>{});duaVideo.play().catch(()=>{});});
+const scrollVideos=[{scene:card,video:cardVideo},{scene:eventScene,video:eventVideo},{scene:document.getElementById("duaScene"),video:duaVideo}];
+const videoObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const item=scrollVideos.find(x=>x.scene===entry.target);if(!item)return;if(entry.isIntersecting&&entry.intersectionRatio>.3){item.video.play().catch(()=>{});}else{item.video.pause();}});},{threshold:[0,.3,.6],rootMargin:"80px 0px"});
+introVideo.addEventListener("ended",()=>{stage.classList.remove("stack-locked");stage.classList.add("stack-open");scrollVideos.forEach(item=>videoObserver.observe(item.scene));});
 introVideo.addEventListener("error",()=>{openBtn.disabled=false;openBtn.style.opacity="1";});
 </script>
 </body></html>
