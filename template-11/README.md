@@ -26,3 +26,11 @@ After uploading both MP4 files:
 - Editor: `https://karimmamdou.github.io/nova-wedding/template-11/template-11-editor.html`
 
 Note: the editor currently saves to the same browser's localStorage; it is a local preview/editor workflow, not a cloud customer database.
+
+
+## Experimental vertical-scroll layout
+A separate test version is available without replacing the original click-between-scenes experience:
+- `template-11-modern-stack.html` — one long invitation; after the visitor opens the intro once, sections 01, 02, and 03 are stacked vertically and navigated by normal scrolling.
+- `template-11-editor-stack.html` — editor and preview for the stacked version, including the closing dua text.
+- The three section videos are loaded lazily and play/pause as each section enters/leaves the viewport.
+- The original `template-11-modern.html` and `template-11-editor.html` remain unchanged as the rollback version.
