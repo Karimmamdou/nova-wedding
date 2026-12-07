@@ -193,6 +193,72 @@
 .section.seen .program-item:nth-child(4){animation-delay:.24s}
 @keyframes letterPressIn{from{opacity:.15;transform:translateY(7px);filter:blur(1.5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.seen{opacity:1;transform:none;filter:none;transition:none}.section.seen h2,.section.seen p,.section.seen strong,.section.seen .en,.section.seen .clock,.section.seen .program-list,.section.seen .mapbox,.section.seen .link,.section.seen .gallery,.section.seen .form,.section.seen .program-item{animation:none!important}}
+
+/* NOVA INK SCRIPT ANIMATION — decorative Arabic handwriting + letterpress motion */
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap');
+:root{--letter-display:"Aref Ruqaa",serif;--letter-body:"Amiri",serif}
+body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form input,.form select,.form textarea,.form button,.link,.footer{
+  font-family:var(--letter-body)!important;
+}
+.section h2,.hero-names .name,.num,.invite-card .card h2:last-of-type{
+  font-family:var(--letter-display)!important;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.section h2{font-size:clamp(33px,8vw,45px);line-height:1.5;color:#704c3b}
+.hero-names .name{font-size:clamp(43px,12vw,64px)}
+.section p{font-size:clamp(18px,4.9vw,21px);line-height:2.15}
+.en,.unit small{font-family:Georgia,serif!important}
+/* Ink appears from right to left, like a nib writing on textured paper */
+.section.seen h2,.section.seen .hero-names .name{
+  animation:inkWrite 1.35s cubic-bezier(.2,.65,.25,1) both!important;
+}
+.section.seen p,.section.seen strong,.section.seen .en{
+  animation:inkWrite 1.05s ease-out both!important;
+}
+.section.seen p:nth-of-type(2){animation-delay:.22s!important}
+.section.seen p:nth-of-type(3){animation-delay:.38s!important}
+.section.seen .date strong{animation-delay:.24s!important}
+@keyframes inkWrite{
+  0%{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(2px);transform:translateY(4px)}
+  18%{opacity:.55}
+  100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0);transform:translateY(0)}
+}
+/* Hairline ornaments draw themselves after the heading */
+.section:not(.verse):not(.rsvp) h2:after{
+  transform:scaleX(0);transform-origin:right;
+  animation:none;
+}
+.section.seen:not(.verse):not(.rsvp) h2:after{
+  animation:ornamentDraw .95s .48s ease-out forwards;
+}
+@keyframes ornamentDraw{to{transform:scaleX(1)}}
+/* Stagger the letter's program and countdown like separately written lines */
+.section.seen .program-item{animation:inkWrite .9s ease-out both!important}
+.section.seen .program-item:nth-child(2){animation-delay:.12s!important}
+.section.seen .program-item:nth-child(3){animation-delay:.24s!important}
+.section.seen .program-item:nth-child(4){animation-delay:.36s!important}
+.section.seen .unit{animation:inkWrite .8s ease-out both!important}
+.section.seen .unit:nth-child(2){animation-delay:.1s!important}
+.section.seen .unit:nth-child(3){animation-delay:.2s!important}
+.section.seen .unit:nth-child(4){animation-delay:.3s!important}
+/* Photos settle onto the paper like keepsakes; RSVP button becomes a pressed wax seal */
+.section.seen .photo{animation:keepsakeSettle .9s cubic-bezier(.2,.8,.2,1) both!important}
+.section.seen .photo:nth-child(2){animation-delay:.12s!important}
+.section.seen .photo:nth-child(3){animation-delay:.24s!important}
+.section.seen .photo:nth-child(4){animation-delay:.36s!important}
+@keyframes keepsakeSettle{0%{opacity:0;transform:translateY(18px) rotate(-2deg) scale(.97)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.form button{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.form button:before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:9px;border-radius:50%;background:#9e684e;box-shadow:0 0 0 3px rgba(158,104,78,.13),inset 0 1px 1px rgba(255,255,255,.7);vertical-align:middle}
+.form button:active{transform:translateY(2px) scale(.985);box-shadow:inset 0 2px 4px rgba(70,43,28,.2)}
+/* A soft page-opening reveal after the hero video is dismissed */
+.invite{animation:letterPageOpen 1.1s cubic-bezier(.2,.7,.2,1) both;transform-origin:top center}
+@keyframes letterPageOpen{0%{opacity:.65;transform:perspective(1100px) rotateX(2deg) translateY(12px)}100%{opacity:1;transform:perspective(1100px) rotateX(0) translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .section.seen h2,.section.seen p,.section.seen strong,.section.seen .en,.section.seen .program-item,.section.seen .unit,.section.seen .photo{animation:none!important;clip-path:none!important;filter:none!important}
+ .section.seen:not(.verse):not(.rsvp) h2:after{animation:none!important;transform:none}
+ .invite{animation:none}
+}
 </style></head>
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
