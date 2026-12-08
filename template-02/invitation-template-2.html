@@ -41,9 +41,9 @@
 .timeline{position:relative}
 .timeline:before,.timeline:after{content:"";position:absolute;left:107px;top:8px;bottom:8px;width:1px;pointer-events:none}
 .timeline:before{background:#d9c8a8;opacity:.8}
-.timeline:after{background:linear-gradient(180deg,#b38a4d,#e1c994);transform:scaleY(0);transform-origin:top}
+.timeline:after{background:linear-gradient(180deg,#b38a4d,#e1c994);transform:scaleY(var(--line-progress,0));transform-origin:top}
 .timeItem{position:relative;z-index:1}
-.timeItem:before{content:"";position:absolute;left:101px;top:25px;width:11px;height:11px;border-radius:50%;background:#f7f1e5;border:1px solid #b38a4d;box-shadow:0 0 0 4px #f7f1e5;transform:scale(.65);opacity:.55}
+.timeItem:before{content:"";position:absolute;left:101px;top:25px;width:11px;height:11px;border-radius:50%;background:#f7f1e5;border:1px solid #b38a4d;box-shadow:0 0 0 4px #f7f1e5;transform:scale(var(--event-dot-scale,.65));opacity:var(--event-dot-opacity,.55)}
 @media(prefers-reduced-motion:reduce){.motion-reveal{opacity:1!important;transform:none!important;transition:none!important}.timeline:after{transform:scaleY(1)!important}.timeItem:before{transform:none!important;opacity:1!important}}
 
 @media(prefers-reduced-motion:reduce){.heroImg,.heroGlow,.envelope:after,.seal{animation:none!important}.flap,.seal,.envelope{transition:none!important}}
@@ -103,23 +103,26 @@ if('IntersectionObserver' in window){
  motionTargets.forEach(el=>revealObserver.observe(el));
 }else{motionTargets.forEach(el=>el.classList.add('is-visible'))}
 
-/* GSAP timeline: draw the gold spine on scroll, then reveal each event and its marker. */
+/* GSAP + ScrollTrigger: draw the timeline spine and reveal each event in sequence. */
 if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  gsap.registerPlugin(ScrollTrigger);
- gsap.set(timeline,{'--timeline-progress':0});
- gsap.set(timelineItems,{opacity:0,x:24});
- gsap.set(timelineItems.map(el=>el.querySelector(':before')),{clearProps:'all'});
- gsap.set(timelineItems,{'--event-dot-scale':.55});
- const line=gsap.timeline({scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8}});
- line.fromTo(timeline,{},{duration:1});
- gsap.fromTo(timelineItems,{opacity:0,x:24},{opacity:1,x:0,duration:.65,stagger:.28,ease:'power2.out',scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8}});
- gsap.fromTo(timelineItems,{},{scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8},duration:1});
- gsap.to(timeline,{scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8},onUpdate:function(){timeline.style.setProperty('--line-progress',this.progress())}});
- const draw=gsap.to(timeline,{scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8},duration:1,ease:'none',onUpdate:function(){timeline.style.setProperty('--line-progress',this.progress())}});
- gsap.fromTo(timelineItems,{},{scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8},duration:1});
- gsap.fromTo(timelineItems,{},{});
- gsap.to(timelineItems,{'--event-dot-scale':1,stagger:.28,ease:'none',scrollTrigger:{trigger:timeline,start:'top 76%',end:'bottom 58%',scrub:.8}});
-}else{
+ gsap.set(timelineItems,{opacity:0,x:22,'--event-dot-scale':.55,'--event-dot-opacity':.55});
+ const timelineMotion=gsap.timeline({
+  scrollTrigger:{
+   trigger:timeline,
+   start:'top 78%',
+   end:'bottom 52%',
+   scrub:.75,
+   invalidateOnRefresh:true
+  }
+ });
+ timelineMotion.to(timeline,{'--line-progress':1,duration:1,ease:'none'},0);
+ timelineItems.forEach((item,i)=>{
+  const at=i*.22;
+  timelineMotion.to(item,{opacity:1,x:0,duration:.24,ease:'power2.out'},at);
+  timelineMotion.to(item,{'--event-dot-scale':1,'--event-dot-opacity':1,duration:.18,ease:'back.out(1.7)'},at+.06);
+ });
+}else{}else{
  timelineItems.forEach((el,i)=>{el.classList.add('motion-reveal');el.style.setProperty('--reveal-delay',`${i*130}ms`)});
  if('IntersectionObserver' in window){
   const fallbackTimeline=new IntersectionObserver(entries=>entries.forEach(entry=>{
