@@ -205,28 +205,55 @@ if(window.gsap && window.ScrollTrigger){
         }
       }
     }
-    // Phase 5 — elegant section transitions: a soft color-matched curtain lifts as each layer enters.
-    gsap.utils.toArray('main .layer').forEach(section=>{
-      if(section.classList.contains('hidden-section')) return;
-      const curtain=document.createElement('div');
-      curtain.setAttribute('aria-hidden','true');
-      curtain.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;transform-origin:top center;border-radius:inherit;';
-      curtain.style.backgroundColor=getComputedStyle(section).backgroundColor;
-      section.insertBefore(curtain,section.firstChild);
-      gsap.fromTo(curtain,{scaleY:1},{scaleY:0,duration:1.8,ease:'power2.inOut',
-        scrollTrigger:{trigger:section,start:mobile?'top 92%':'top 88%',once:true,invalidateOnRefresh:true},
-        onComplete:()=>curtain.remove()
-      });
-    });
-    // Keep the existing section reveal, without changing section layout or editor data.
-    gsap.utils.toArray('.layer').forEach(section=>{
-      if(section.classList.contains('hidden-section')) return;
+    // Unified section transition system — one timeline per section.
+    // Soft Layer Reveal + subtle depth plane + continuous handoff from the previous section.
+    const layers=gsap.utils.toArray('main .layer').filter(section=>!section.classList.contains('hidden-section'));
+    layers.forEach((section,index)=>{
       const inner=section.querySelector('.layer-inner');
       if(!inner) return;
-      const items=Array.from(inner.children).filter(el=>!el.matches('.hidden-section'));
-      if(!items.length) return;
-      gsap.fromTo(items,{autoAlpha:0,y:mobile?18:26},{autoAlpha:1,y:0,duration:1.3,stagger:0.2,ease:'power2.inOut',
-        scrollTrigger:{trigger:section,start:mobile?'top 88%':'top 82%',once:true,invalidateOnRefresh:true}
+
+      const depthPlane=document.createElement('div');
+      depthPlane.className='gsap-depth-plane';
+      depthPlane.setAttribute('aria-hidden','true');
+      depthPlane.style.cssText='position:absolute;inset:-9% 0;z-index:0;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.34),transparent 68%);will-change:transform;';
+      section.insertBefore(depthPlane,section.firstChild);
+
+      const curtain=document.createElement('div');
+      curtain.className='gsap-section-curtain';
+      curtain.setAttribute('aria-hidden','true');
+      curtain.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;transform:translateY(0);border-radius:inherit;';
+      curtain.style.backgroundColor=getComputedStyle(section).backgroundColor;
+      section.appendChild(curtain);
+
+      const sectionTl=gsap.timeline({
+        defaults:{ease:'power2.inOut'},
+        scrollTrigger:{
+          trigger:section,
+          start:mobile?'top 94%':'top 90%',
+          end:mobile?'top 48%':'top 48%',
+          scrub:0.85,
+          invalidateOnRefresh:true
+        }
+      });
+      sectionTl.fromTo(curtain,{yPercent:0},{yPercent:-101,duration:1},0)
+        .fromTo(depthPlane,{yPercent:7,scale:1.035},{yPercent:-7,scale:1,duration:1},0)
+        .fromTo(inner,{y:mobile?20:30,autoAlpha:.82},{y:0,autoAlpha:1,duration:1},0.08);
+
+      // The outgoing section eases back slightly as the next one takes over.
+      const previous=layers[index-1];
+      if(previous){
+        const previousInner=previous.querySelector('.layer-inner');
+        if(previousInner){
+          gsap.to(previousInner,{y:mobile?-7:-11,ease:'none',
+            scrollTrigger:{trigger:section,start:mobile?'top 92%':'top 88%',end:mobile?'top 38%':'top 42%',scrub:0.85,invalidateOnRefresh:true}
+          });
+        }
+      }
+      ScrollTrigger.create({
+        trigger:section,
+        start:mobile?'top 94%':'top 90%',
+        onLeave:()=>{gsap.set(curtain,{yPercent:-101});},
+        once:true
       });
     });
     requestAnimationFrame(()=>ScrollTrigger.refresh());
