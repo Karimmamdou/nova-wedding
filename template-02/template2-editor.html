@@ -114,12 +114,21 @@ async function publishInvitation(){
    const file=document.getElementById(id).files[0];if(file)d[key]=await toData(file);
   }
   const slug=makeSlug(d);d.publishSlug=slug;
+  // Create/claim the invitation row first so Storage RLS can verify its owner before uploads.
+  const staged={...d};
+  for(const key of ['heroImage','storyImage','stayImage','closingImage','musicData']){
+   if(typeof staged[key]==='string'&&staged[key].startsWith('data:'))staged[key]=null;
+  }
+  const {error:stageError}=await sbClient.from('invitations').upsert({
+   slug,template_id:'template-02',data:staged,status:'published',updated_at:new Date().toISOString()
+  },{onConflict:'slug'});
+  if(stageError)throw stageError;
   for(const key of ['heroImage','storyImage','stayImage','closingImage','musicData'])await uploadMediaIfNeeded(d,slug,key);
-  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(storageError){console.warn('Local preview storage is full; invitation is still published remotely.',storageError)}
-  const {error}=await sbClient.from('invitations').upsert({
+  const {error:finalError}=await sbClient.from('invitations').upsert({
    slug,template_id:'template-02',data:d,status:'published',updated_at:new Date().toISOString()
   },{onConflict:'slug'});
-  if(error)throw error;
+  if(finalError)throw finalError;
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(storageError){console.warn('Local preview storage is full; invitation is still published remotely.',storageError)}
   const link=new URL('invitation-template-2.html',location.href);link.searchParams.set('invite',slug);
   document.getElementById('publishedLink').value=link.href;
   setPublishStatus('تم نشر الدعوة بنجاح. الرابط أصبح عاماً ويمكن إرساله للمعازيم.')
