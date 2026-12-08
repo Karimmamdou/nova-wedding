@@ -205,8 +205,8 @@ if(window.gsap && window.ScrollTrigger){
         }
       }
     }
-    // Unified section transition system — one timeline per section.
-    // Soft Layer Reveal + subtle depth plane + continuous handoff from the previous section.
+    // Refined unified section transitions — slower, softer and scroll-smoothed.
+    // One coordinated timeline per layer: reveal, depth and outgoing-section handoff.
     const layers=gsap.utils.toArray('main .layer').filter(section=>!section.classList.contains('hidden-section'));
     layers.forEach((section,index)=>{
       const inner=section.querySelector('.layer-inner');
@@ -215,37 +215,43 @@ if(window.gsap && window.ScrollTrigger){
       const depthPlane=document.createElement('div');
       depthPlane.className='gsap-depth-plane';
       depthPlane.setAttribute('aria-hidden','true');
-      depthPlane.style.cssText='position:absolute;inset:-9% 0;z-index:0;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.34),transparent 68%);will-change:transform;';
+      depthPlane.style.cssText='position:absolute;inset:-10% 0;z-index:0;pointer-events:none;opacity:.24;background:radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.28),transparent 70%);will-change:transform;';
       section.insertBefore(depthPlane,section.firstChild);
 
       const curtain=document.createElement('div');
       curtain.className='gsap-section-curtain';
       curtain.setAttribute('aria-hidden','true');
-      curtain.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;transform:translateY(0);border-radius:inherit;';
+      curtain.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;transform:translateY(0);border-radius:inherit;will-change:transform;';
       curtain.style.backgroundColor=getComputedStyle(section).backgroundColor;
       section.appendChild(curtain);
 
       const sectionTl=gsap.timeline({
-        defaults:{ease:'power2.inOut'},
+        defaults:{ease:'power3.inOut'},
         scrollTrigger:{
           trigger:section,
-          start:mobile?'top 94%':'top 90%',
-          end:mobile?'top 48%':'top 48%',
-          scrub:0.85,
+          start:mobile?'top 98%':'top 96%',
+          end:mobile?'top 30%':'top 32%',
+          scrub:1.5,
           invalidateOnRefresh:true
         }
       });
       sectionTl.fromTo(curtain,{yPercent:0},{yPercent:-101,duration:1},0)
-        .fromTo(depthPlane,{yPercent:7,scale:1.035},{yPercent:-7,scale:1,duration:1},0)
-        .fromTo(inner,{y:mobile?20:30,autoAlpha:.82},{y:0,autoAlpha:1,duration:1},0.08);
+        .fromTo(depthPlane,{yPercent:5,scale:1.02},{yPercent:-5,scale:1,duration:1},0)
+        .fromTo(inner,{y:mobile?14:20,autoAlpha:.9},{y:0,autoAlpha:1,duration:1},0.06);
 
-      // The outgoing section eases back slightly as the next one takes over.
+      // A restrained outgoing drift creates continuity without pulling the page.
       const previous=layers[index-1];
       if(previous){
         const previousInner=previous.querySelector('.layer-inner');
         if(previousInner){
-          gsap.to(previousInner,{y:mobile?-7:-11,ease:'none',
-            scrollTrigger:{trigger:section,start:mobile?'top 92%':'top 88%',end:mobile?'top 38%':'top 42%',scrub:0.85,invalidateOnRefresh:true}
+          gsap.to(previousInner,{y:mobile?-4:-7,ease:'power2.inOut',
+            scrollTrigger:{
+              trigger:section,
+              start:mobile?'top 96%':'top 94%',
+              end:mobile?'top 34%':'top 36%',
+              scrub:1.5,
+              invalidateOnRefresh:true
+            }
           });
         }
       }
