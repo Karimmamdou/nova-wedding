@@ -249,12 +249,6 @@ if(window.gsap && window.ScrollTrigger){
           });
         }
       }
-      ScrollTrigger.create({
-        trigger:section,
-        start:mobile?'top 94%':'top 90%',
-        onLeave:()=>{gsap.set(curtain,{yPercent:-101});},
-        once:true
-      });
     });
     requestAnimationFrame(()=>ScrollTrigger.refresh());
     window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
