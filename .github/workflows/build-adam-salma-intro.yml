@@ -26,12 +26,12 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('/tmp/adam-salma-original.html', 'utf8');
-          const match = html.match(/const frames=(\\[[\\s\\S]*?\\]);\\s*const canvas=/);
+          const match = html.match(/const frames=(\[[\s\S]*?\]);\s*const canvas=/);
           if (!match) throw new Error('Could not locate the original intro frame array');
           const frames = JSON.parse(match[1]);
           if (frames.length !== 80) throw new Error('Expected 80 intro frames, found ' + frames.length);
           frames.forEach((data, i) => {
-            const base64 = data.replace(/^data:image\\/jpeg;base64,/, '');
+            const base64 = data.replace(/^data:image\/jpeg;base64,/, '');
             fs.writeFileSync('/tmp/adam-salma-frames/frame-' + String(i + 1).padStart(3, '0') + '.jpg', Buffer.from(base64, 'base64'));
           });
           console.log('Extracted ' + frames.length + ' frames');
