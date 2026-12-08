@@ -24,7 +24,8 @@ header{height:64px;background:white;border-bottom:1px solid var(--line);display:
 </form></section>
 <aside class="side"><h3>إجراءات المشروع</h3><p>احفظ بيانات العميل أولاً، ثم افتح المعاينة في صفحة مستقلة لمراجعة الدعوة على شاشة كاملة.</p>
 <button class="btn" onclick="saveProject()">حفظ التعديلات</button><button class="btn light" onclick="saveAndPreview()">حفظ وفتح المعاينة</button><button class="btn light" onclick="openPreview()">معاينة بدون حفظ</button>
-<div class="note">V1 تحفظ المشاريع داخل هذا المتصفح باستخدام Local Storage. النشر العام والمزامنة السحابية وربط RSVP بقاعدة البيانات ستكون في المرحلة التالية.</div></aside></main>
+<div class="note">الحفظ المحلي يظل متاحاً. سجّل دخول الإدارة لنشر الدعوة على Supabase وإصدار رابط عام يعمل على أي جهاز.</div><div class="group" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><h3>النشر السحابي — Supabase</h3><div class="field"><label>بريد الإدارة</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password"></div><button class="btn light" onclick="loginAdmin()">تسجيل دخول الإدارة</button><button class="btn" onclick="publishInvitation()">نشر / تحديث الدعوة</button><p class="note" id="cloudStatus">لم يتم تسجيل الدخول بعد.</p><div class="field"><label>رابط الدعوة المنشورة</label><input id="publishedLink" readonly placeholder="سيظهر بعد النشر"></div><button class="btn light" onclick="copyPublishedLink()">نسخ الرابط</button></div></aside></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="template-02/supabase-config.js"></script>
 <script>
 const KEY='nova_wedding_projects_v1',id=new URLSearchParams(location.search).get('id');
 function all(){return JSON.parse(localStorage.getItem(KEY)||'[]')}
@@ -36,12 +37,51 @@ function populate(){
  document.getElementById('template').value=p.template||'cinematic';
  const status=document.querySelector(`input[name="status"][value="${p.status||'draft'}"]`);if(status)status.checked=true;
 }
-function saveProject(){
- p.data={groom:val('groom'),bride:val('bride'),dateISO:val('dateISO'),time24:val('time24'),dateLabel:val('dateLabel'),time:val('time'),venue:val('venue'),city:val('city')};
+function saveProject(showMessage=true){
+ p.data={...(p.data||{}),groom:val('groom'),bride:val('bride'),dateISO:val('dateISO'),time24:val('time24'),dateLabel:val('dateLabel'),time:val('time'),venue:val('venue'),city:val('city')};
  p.title=`${p.data.groom} & ${p.data.bride}`;p.template=val('template');p.status=document.querySelector('input[name="status"]:checked')?.value||'draft';p.updated=new Date().toISOString();
- localStorage.setItem(KEY,JSON.stringify(projects));alert('تم حفظ بيانات الدعوة في هذا المتصفح.');
+ localStorage.setItem(KEY,JSON.stringify(projects));if(showMessage)alert('تم حفظ بيانات الدعوة محلياً.');
 }
 function saveAndPreview(){saveProject();openPreview()}
 function openPreview(){window.open('preview.html?id='+encodeURIComponent(id),'_blank')}
+const cfg=window.NOVA_SUPABASE_CONFIG||{};
+const sbReady=!!(window.supabase?.createClient&&cfg.url&&cfg.anonKey);
+const sb=sbReady?window.supabase.createClient(cfg.url,cfg.anonKey):null;
+function cloudStatus(t,error=false){const el=document.getElementById('cloudStatus');el.textContent=t;el.style.color=error?'#a33':'#718064'}
+async function loginAdmin(){
+ if(!sb){cloudStatus('تعذر تحميل إعدادات Supabase.',true);return}
+ const email=val('adminEmail').trim(),password=document.getElementById('adminPassword').value;
+ if(!email||!password){cloudStatus('أدخل البريد وكلمة المرور.',true);return}
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){cloudStatus('فشل تسجيل الدخول: '+error.message,true);return}
+ cloudStatus('تم تسجيل الدخول. يمكنك نشر الدعوة الآن.')
+}
+function slugPart(v){return String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)}
+function makeSlug(){
+ if(p.publishSlug)return p.publishSlug;
+ const names=[slugPart(p.data.groom),slugPart(p.data.bride)].filter(Boolean).join('-')||'wedding';
+ return (names+'-'+Math.random().toString(36).slice(2,7)).slice(0,64)
+}
+async function publishInvitation(){
+ if(!sb){cloudStatus('Supabase غير جاهز. تأكد من تحميل الإعدادات.',true);return}
+ try{
+  saveProject(false);
+  const {data:sessionData}=await sb.auth.getSession();
+  if(!sessionData.session){cloudStatus('سجّل دخول الإدارة أولاً.',true);return}
+  cloudStatus('جارٍ نشر الدعوة...');
+  const slug=makeSlug();p.publishSlug=slug;
+  const d={...p.data,theme:p.template,projectTitle:p.title};
+  const {error}=await sb.from('invitations').upsert({slug,template_id:'template-01',data:d,status:'published',updated_at:new Date().toISOString()},{onConflict:'slug'});
+  if(error)throw error;
+  localStorage.setItem(KEY,JSON.stringify(projects));
+  const link=new URL('preview.html',location.href);link.searchParams.set('invite',slug);link.searchParams.set('v','1');
+  document.getElementById('publishedLink').value=link.href;
+  cloudStatus('تم النشر بنجاح. الرابط العام جاهز للمشاركة.')
+ }catch(e){cloudStatus('تعذر النشر: '+(e.message||String(e)),true)}
+}
+async function copyPublishedLink(){
+ const v=document.getElementById('publishedLink').value;if(!v){cloudStatus('انشر الدعوة أولاً.',true);return}
+ try{await navigator.clipboard.writeText(v);cloudStatus('تم نسخ رابط الدعوة.')}catch(e){document.getElementById('publishedLink').select();document.execCommand('copy');cloudStatus('تم نسخ الرابط.')}
+}
 populate();
 </script></body></html>
