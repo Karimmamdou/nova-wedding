@@ -1,0 +1,51 @@
+name: Build Adam and Salma intro MP4
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'preview.html'
+      - '.github/workflows/build-adam-salma-intro.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-intro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Extract the original 80 intro frames and encode MP4
+        run: |
+          mkdir -p /tmp/adam-salma-frames assets
+          curl -L --fail --silent --show-error \
+            https://raw.githubusercontent.com/Karimmamdou/nova-wedding/d83fecf864480e4b3e35cc654599991ccaf5fd04/preview.html \
+            -o /tmp/adam-salma-original.html
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('/tmp/adam-salma-original.html', 'utf8');
+          const match = html.match(/const frames=(\\[[\\s\\S]*?\\]);\\s*const canvas=/);
+          if (!match) throw new Error('Could not locate the original intro frame array');
+          const frames = JSON.parse(match[1]);
+          if (frames.length !== 80) throw new Error('Expected 80 intro frames, found ' + frames.length);
+          frames.forEach((data, i) => {
+            const base64 = data.replace(/^data:image\\/jpeg;base64,/, '');
+            fs.writeFileSync('/tmp/adam-salma-frames/frame-' + String(i + 1).padStart(3, '0') + '.jpg', Buffer.from(base64, 'base64'));
+          });
+          console.log('Extracted ' + frames.length + ' frames');
+          NODE
+          cp /tmp/adam-salma-frames/frame-001.jpg assets/adam-salma-intro-poster.jpg
+          ffmpeg -y -framerate 24 -i /tmp/adam-salma-frames/frame-%03d.jpg \
+            -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p" \
+            -c:v libx264 -preset medium -crf 27 -movflags +faststart -an \
+            assets/adam-salma-intro.mp4
+          ls -lh assets/adam-salma-intro.mp4 assets/adam-salma-intro-poster.jpg
+      - name: Commit generated intro video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/adam-salma-intro.mp4 assets/adam-salma-intro-poster.jpg
+          git commit -m "Add optimized Adam and Salma MP4 intro" || exit 0
+          git push
