@@ -44,16 +44,90 @@
 <div class="field"><label>السؤال الأول</label><input id="faq1q" value="Will food be served?"></div><div class="field"><label>الإجابة الأولى</label><input id="faq1a" value="Yes, dinner and refreshments will be served."></div>
 <div class="field"><label>السؤال الثاني</label><input id="faq2q" value="Is parking available?"></div><div class="field"><label>الإجابة الثانية</label><input id="faq2a" value="Complimentary valet parking will be available."></div>
 </div></section>
-<section class="panel"><div class="notice">الحفظ يعمل في نفس المتصفح والجهاز عبر GitHub Pages. ملفات الخلفية والانترو موجودة داخل assets. عند استبدال فيديو النافورة، ارفع الملف إلى assets ثم حدّث مساره هنا. لا ترفع فيديو كبيراً كبيانات داخل المتصفح.</div><br><div class="actions"><button class="btn" onclick="saveData()">حفظ التعديلات</button><button class="btn alt" onclick="saveAndPreview()">حفظ ومعاينة الدعوة</button></div><div class="status" id="status">لم يتم حفظ تغييرات جديدة بعد.</div></section>
+<section class="panel"><div class="notice">الحفظ المحلي يظل للمعاينة على جهازك. استخدم «نشر الدعوة» لإنشاء رابط عام يقرأ بيانات العروسين من قاعدة البيانات ويعمل على أجهزة المعازيم. ملفات الوسائط المرفوعة تُنقل إلى Storage عند النشر.</div><br><div class="actions"><button class="btn" onclick="saveData()">حفظ محلي</button><button class="btn alt" onclick="saveAndPreview()">حفظ ومعاينة محلية</button></div><div class="status" id="status">لم يتم حفظ تغييرات جديدة بعد.</div></section>
+<section class="panel"><h2>نشر الدعوة ومشاركة الرابط</h2><p class="hint">سجّل دخول حساب إدارة Nova Wedding، ثم انشر الدعوة. رابط النشر يعمل على أي جهاز. لا تفعّل التسجيل العام للمستخدمين في Supabase؛ أنشئ حساب الإدارة من لوحة Supabase فقط.</p><div class="grid"><div class="field"><label>بريد حساب الإدارة</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label>كلمة مرور حساب الإدارة</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div></div><div class="actions" style="margin-top:12px"><button class="btn alt" onclick="loginAdmin()">تسجيل دخول الإدارة</button><button class="btn" onclick="publishInvitation()">نشر / تحديث الدعوة</button></div><div class="status" id="publishStatus">لم يتم تسجيل الدخول أو نشر دعوة بعد.</div><div class="field" style="margin-top:12px"><label>رابط مشاركة الدعوة المنشورة</label><input id="publishedLink" readonly placeholder="سيظهر الرابط بعد النشر"></div><div class="actions"><button class="btn alt" onclick="copyPublishedLink()">نسخ رابط الدعوة</button></div></section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
 const KEY='nova_fountain_invitation_v1';
 const ids=['groom','bride','dateDisplay','dateISO','time','venue','address','mapUrl','welcome','story','storyTitle','eventsTitle','accommodation','gifts','introMode','introButtonText','introSequenceURL','heroMediaMode','heroVideoURL','musicUrl','petalsEnabled','petalsAmount','petalsSpeed','petalsOpacity','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a'];
+const sbConfig=window.NOVA_SUPABASE_CONFIG||{};
+const sbReady=!!(window.supabase?.createClient&&sbConfig.url&&sbConfig.anonKey&&!sbConfig.url.includes('YOUR_PROJECT_REF')&&!sbConfig.anonKey.includes('YOUR_SUPABASE'));
+const sbClient=sbReady?window.supabase.createClient(sbConfig.url,sbConfig.anonKey):null;
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 async function toData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-async function saveData(){let d=read();ids.forEach(id=>{let el=document.getElementById(id);d[id]=el.type==='checkbox'?el.checked:el.value});
-for(let [id,key] of [['heroFile','heroImage'],['storyFile','storyImage'],['stayFile','stayImage'],['closingFile','closingImage'],['musicFile','musicData']]){let f=document.getElementById(id).files[0];if(f)d[key]=await toData(f)}
-try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ بنجاح — افتح المعاينة من نفس المتصفح.'}catch(err){document.getElementById('status').textContent='تعذر الحفظ بسبب مساحة المتصفح. استخدم روابط ملفات الوسائط بدلاً من رفع ملفات كبيرة.'}}
+async function saveData(){
+ let d=read();
+ ids.forEach(id=>{let el=document.getElementById(id);d[id]=el.type==='checkbox'?el.checked:el.value});
+ for(let [id,key] of [['heroFile','heroImage'],['storyFile','storyImage'],['stayFile','stayImage'],['closingFile','closingImage'],['musicFile','musicData']]){
+  let f=document.getElementById(id).files[0];if(f)d[key]=await toData(f)
+ }
+ try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='تم الحفظ محلياً بنجاح.';return d}
+ catch(err){document.getElementById('status').textContent='تعذر الحفظ المحلي. استخدم روابط ملفات الوسائط بدلاً من رفع ملفات كبيرة.';throw err}
+}
 function saveAndPreview(){saveData().then(()=>window.open('invitation-template-2.html','_blank'))}
-let old=read();if(old.introMode&&!['sequence','instant'].includes(old.introMode))old.introMode='sequence';ids.forEach(id=>{if(old[id]!==undefined){let el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+function setPublishStatus(message,isError=false){const el=document.getElementById('publishStatus');el.textContent=message;el.style.color=isError?'#a33':'#718064'}
+async function loginAdmin(){
+ if(!sbClient){setPublishStatus('إعداد Supabase غير مكتمل. أضف Project URL وPublishable/anon key في supabase-config.js.',true);return}
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;
+ if(!email||!password){setPublishStatus('أدخل البريد الإلكتروني وكلمة المرور.',true);return}
+ const {error}=await sbClient.auth.signInWithPassword({email,password});
+ if(error){setPublishStatus('تعذر تسجيل الدخول: '+error.message,true);return}
+ setPublishStatus('تم تسجيل الدخول. يمكنك الآن نشر الدعوة أو تحديثها.')
+}
+function slugPart(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)}
+function makeSlug(d){
+ const existing=d.publishSlug;
+ if(existing)return existing;
+ const names=[slugPart(d.groom),slugPart(d.bride)].filter(Boolean).join('-')||'wedding';
+ const suffix=Math.random().toString(36).slice(2,7);
+ return (names+'-'+suffix).slice(0,64)
+}
+function dataUriToBlob(uri){
+ const match=String(uri).match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
+ if(!match)throw new Error('ملف وسائط غير صالح');
+ const mime=match[1]||'application/octet-stream';
+ const bytes=match[2]?Uint8Array.from(atob(match[3]),c=>c.charCodeAt(0)):new TextEncoder().encode(decodeURIComponent(match[3]));
+ return {blob:new Blob([bytes],{type:mime}),mime};
+}
+async function uploadMediaIfNeeded(d,slug,key){
+ const value=d[key];
+ if(typeof value!=='string'||!value.startsWith('data:'))return;
+ const {blob,mime}=dataUriToBlob(value);
+ const ext=(mime.split('/')[1]||'bin').replace('jpeg','jpg').replace('mpeg','mp3').split('+')[0];
+ const path=slug+'/'+key+'.'+ext;
+ const {error}=await sbClient.storage.from('invitation-media').upload(path,blob,{upsert:true,contentType:mime,cacheControl:'3600'});
+ if(error)throw error;
+ const {data}=sbClient.storage.from('invitation-media').getPublicUrl(path);
+ d[key]=data.publicUrl;
+}
+async function publishInvitation(){
+ if(!sbClient){setPublishStatus('Supabase non configuré : renseignez les clés dans supabase-config.js.',true);return}
+ try{
+  const {data:sessionData}=await sbClient.auth.getSession();
+  if(!sessionData.session){setPublishStatus('سجّل دخول حساب الإدارة أولاً.',true);return}
+  setPublishStatus('جارٍ تجهيز بيانات الدعوة ورفع الوسائط...');
+  let d=await saveData();
+  const slug=makeSlug(d);d.publishSlug=slug;
+  for(const key of ['heroImage','storyImage','stayImage','closingImage','musicData'])await uploadMediaIfNeeded(d,slug,key);
+  localStorage.setItem(KEY,JSON.stringify(d));
+  const {error}=await sbClient.from('invitations').upsert({
+   slug,template_id:'template-02',data:d,status:'published',updated_at:new Date().toISOString()
+  },{onConflict:'slug'});
+  if(error)throw error;
+  const link=new URL('invitation-template-2.html',location.href);link.searchParams.set('invite',slug);
+  document.getElementById('publishedLink').value=link.href;
+  setPublishStatus('تم نشر الدعوة بنجاح. الرابط أصبح عاماً ويمكن إرساله للمعازيم.')
+ }catch(error){setPublishStatus('فشل النشر: '+(error.message||String(error)),true)}
+}
+async function copyPublishedLink(){
+ const value=document.getElementById('publishedLink').value;
+ if(!value){setPublishStatus('انشر الدعوة أولاً لإنشاء الرابط.',true);return}
+ try{await navigator.clipboard.writeText(value);setPublishStatus('تم نسخ رابط الدعوة.')}
+ catch(e){document.getElementById('publishedLink').select();document.execCommand('copy');setPublishStatus('تم نسخ الرابط.')}
+}
+let old=read();if(old.introMode&&!['sequence','instant'].includes(old.introMode))old.introMode='sequence';
+ids.forEach(id=>{if(old[id]!==undefined){let el=document.getElementById(id);if(el.type==='checkbox')el.checked=old[id];else el.value=old[id]}});
+if(!sbReady)setPublishStatus('بانتظار إعداد مشروع Supabase. الحفظ المحلي والمعاينة ما زالا يعملان.');
 </script></body></html>
