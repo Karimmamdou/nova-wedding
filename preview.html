@@ -140,7 +140,7 @@ main > section.content:first-of-type{
  <footer>صُنعت هذه الدعوة بكل حب ♡<br><br><span id="coupleNames">آدم &amp; سلمى</span> · 2026</footer>
  <div class="stickyActions"><a href="#rsvp" class="primary">تأكيد الحضور</a><a href="#home">بداية الدعوة ↑</a></div>
 </main><canvas id="petalCanvas" aria-hidden="true"></canvas><div id="toast"></div>
-<script>
+<script src="template-02/supabase-config.js"></script><script>
 
 // Scroll-reactive falling petals and soft gold floral motes across the whole page.
 (() => {
@@ -206,40 +206,47 @@ const STORAGE_KEY = 'nova_wedding_projects_v1';
 const params = new URLSearchParams(location.search);
 const projectId = params.get('id') || 'demo';
 function readProject(){
-  try {
-    const projects = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    return projects.find(p => p.id === projectId) || null;
-  } catch(e) { return null; }
+ try {const projects=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return projects.find(p=>p.id===projectId)||null;}
+ catch(e){return null;}
 }
-const project = readProject();
-if (project) {
-  const d = project.data || {};
-  const setText=(id,value)=>{const el=document.getElementById(id);if(el && value)el.textContent=value;};
-  setText('coupleNames', `${d.groom || 'آدم'} & ${d.bride || 'سلمى'}`);
-  setText('heroGroom', d.groom || 'آدم');
-  setText('heroBride', d.bride || 'سلمى');
-  setText('heroDateLabel', d.dateLabel || 'يوم الجمعة، 20 تشرين الثاني 2026');
-  setText('heroVenue', `${d.venue || 'فندق الريتز'} - ${d.city || 'الرياض'}`);
-  setText('eventDateLabel', d.dateLabel || 'الجمعة · 20 نوفمبر 2026');
-  setText('eventDateText', d.dateLabel || '20 نوفمبر 2026');
-  setText('venueName', d.venue || 'قاعة ...');
-  setText('venueCity', d.city || 'الرياض، المملكة العربية السعودية');
-  setText('eventTime', d.time || 'من 8:00 مساءً حتى 12:00');
-  document.title = `دعوة زفاف | ${d.groom || 'العريس'} & ${d.bride || 'العروس'}`;
-  if (project.template === 'floral') document.body.classList.add('theme-floral');
-  if (project.template === 'classic') document.body.classList.add('theme-classic');
-  const target = d.dateISO ? new Date(`${d.dateISO}T${d.time24 || '20:00'}:00+03:00`).getTime() : null;
-  if (target && !Number.isNaN(target)) {
-    const updateCountdown = () => {
-      let diff=Math.max(0,target-Date.now());
-      for(const [id,v] of Object.entries({days:86400000,hours:3600000,minutes:60000,seconds:1000})){
-        let n=id==='days'?Math.floor(diff/v):Math.floor(diff/v)%(id==='hours'?24:60);
-        const el=document.getElementById(id); if(el)el.textContent=String(n).padStart(2,'0');
-      }
-    };
-    updateCountdown(); setInterval(updateCountdown,1000);
-  }
+function applyProject(project){
+ if(!project)return;
+ const d=project.data||{};
+ const setText=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value;};
+ setText('coupleNames',`${d.groom||'آدم'} & ${d.bride||'سلمى'}`);
+ setText('heroGroom',d.groom||'آدم');setText('heroBride',d.bride||'سلمى');
+ setText('heroDateLabel',d.dateLabel||'يوم الجمعة، 20 تشرين الثاني 2026');
+ setText('heroVenue',`${d.venue||'فندق الريتز'} - ${d.city||'الرياض'}`);
+ setText('eventDateLabel',d.dateLabel||'الجمعة · 20 نوفمبر 2026');
+ setText('eventDateText',d.dateLabel||'20 نوفمبر 2026');
+ setText('venueName',d.venue||'قاعة ...');setText('venueCity',d.city||'الرياض، المملكة العربية السعودية');
+ setText('eventTime',d.time||'من 8:00 مساءً حتى 12:00');
+ document.title=`دعوة زفاف | ${d.groom||'العريس'} & ${d.bride||'العروس'}`;
+ if(d.theme==='floral'||project.template==='floral')document.body.classList.add('theme-floral');
+ if(d.theme==='classic'||project.template==='classic')document.body.classList.add('theme-classic');
+ const target=d.dateISO?new Date(`${d.dateISO}T${d.time24||'20:00'}:00+03:00`).getTime():null;
+ if(target&&!Number.isNaN(target)){
+  const update=()=>{let diff=Math.max(0,target-Date.now());for(const [id,v] of Object.entries({days:86400000,hours:3600000,minutes:60000,seconds:1000})){let n=id==='days'?Math.floor(diff/v):Math.floor(diff/v)%(id==='hours'?24:60);const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')}};
+  update();setInterval(update,1000);
+ }
 }
+let project=readProject();
+const inviteSlug=params.get('invite');
+async function loadPublishedInvitation(){
+ if(!inviteSlug)return;
+ try{
+  const cfg=window.NOVA_SUPABASE_CONFIG||{};
+  if(!cfg.url||!cfg.anonKey)throw new Error('إعدادات قاعدة البيانات غير متاحة');
+  const url=cfg.url.replace(/\\/$/,'')+'/rest/v1/invitations?select=slug,template_id,data,status&slug=eq.'+encodeURIComponent(inviteSlug)+'&status=eq.published&limit=1';
+  const response=await fetch(url,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey}});
+  if(!response.ok)throw new Error('تعذر تحميل الدعوة المنشورة ('+response.status+')');
+  const rows=await response.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود أو غير منشور');
+  project={data:rows[0].data||{},template:rows[0].data?.theme||'cinematic'};
+  applyProject(project);
+ }catch(e){console.error(e);const el=document.getElementById('playStatus');if(el)el.textContent=e.message||'تعذر تحميل الدعوة'}
+}
+if(inviteSlug){document.getElementById('introCard').querySelector('h1').textContent='دعوة زفاف';loadPublishedInvitation()}
+else applyProject(project);
 
 // Restore the original Adam & Salma envelope-opening intro from its last
 // working revision. The intro frames are kept in Git history, separate from
