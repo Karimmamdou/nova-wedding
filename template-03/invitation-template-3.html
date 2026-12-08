@@ -173,6 +173,23 @@ if(window.gsap && window.ScrollTrigger){
         }});
       }
     }
+    // RSVP form micro-interactions: stagger the fields after the section enters view.
+    const rsvpSection=document.getElementById('rsvpSection');
+    const rsvpForm=rsvpSection && rsvpSection.querySelector('.rsvp-form');
+    if(rsvpForm && !rsvpSection.classList.contains('hidden-section')){
+      const formFields=Array.from(rsvpForm.querySelectorAll('input,select,textarea,button'));
+      if(formFields.length){
+        gsap.fromTo(formFields,{autoAlpha:0,y:mobile?12:18},{autoAlpha:1,y:0,duration:0.65,stagger:0.11,ease:'power2.out',
+          scrollTrigger:{trigger:rsvpForm,start:mobile?'top 88%':'top 84%',once:true,invalidateOnRefresh:true}
+        });
+        const submit=rsvpForm.querySelector('button[type="submit"]');
+        if(submit){
+          gsap.fromTo(submit,{scale:0.97},{scale:1,duration:0.55,ease:'back.out(1.7)',
+            scrollTrigger:{trigger:submit,start:'top 92%',once:true,invalidateOnRefresh:true}
+          });
+        }
+      }
+    }
     // Keep the existing section reveal, without changing section layout or editor data.
     gsap.utils.toArray('.layer').forEach(section=>{
       if(section.classList.contains('hidden-section')) return;
