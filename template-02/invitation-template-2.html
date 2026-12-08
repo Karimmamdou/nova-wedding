@@ -74,10 +74,28 @@
 <footer class="closing"><img id="closingImage" src="assets/royal-hero-garden.png"><div class="couple" id="closingNames">Adam &amp; Maria</div><div id="closingDate">22nd November 2026</div><p class="footnote">MADE WITH LOVE · NOVA WEDDING</p></footer>
 <button class="sound" id="soundBtn" aria-label="Toggle music">♫</button>
 <audio id="music" loop></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-const KEY='nova_fountain_invitation_v1';let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const invitationSlug=params.get('invite');
+ let publishedInvitationData=null;
+ const sbConfig=window.NOVA_SUPABASE_CONFIG||{};
+ if(invitationSlug && window.supabase?.createClient && sbConfig.url && sbConfig.anonKey &&
+    !sbConfig.url.includes('YOUR_PROJECT_REF') && !sbConfig.anonKey.includes('YOUR_SUPABASE')){
+  try{
+   const publicClient=window.supabase.createClient(sbConfig.url,sbConfig.anonKey);
+   const {data,error}=await publicClient.from('invitations').select('data,status').eq('slug',invitationSlug).eq('status','published').maybeSingle();
+   if(!error&&data) publishedInvitationData=data.data;
+   else console.warn('Nova invitation could not be loaded:',error?.message||'Not found');
+  }catch(err){console.warn('Nova invitation fetch failed:',err)}
+ }
+ const KEY='nova_fountain_invitation_v1';let d={};
+ try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ if(publishedInvitationData) d=publishedInvitationData;
 const val=(k,f)=>d[k]||f;const setText=(id,k,f)=>document.getElementById(id).textContent=val(k,f);
 const couple=val('groom','Adam')+' & '+val('bride','Maria');
 ['heroNames','closingNames'].forEach(id=>document.getElementById(id).textContent=couple);
@@ -223,4 +241,5 @@ soundBtn.onclick=()=>{
 
 
 document.getElementById('calendarLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(couple)+'&dates='+encodeURIComponent((d.dateISO||'2027-11-22T19:00').replace(/[-:]/g,'').replace('T','T'))+'&details='+encodeURIComponent(val('venue','The Fountain Garden'));
+})();
 </script></body></html>
