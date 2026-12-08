@@ -111,21 +111,23 @@ if('IntersectionObserver' in window){
 /* GSAP + ScrollTrigger: draw the timeline spine and reveal each event in sequence. */
 if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  gsap.registerPlugin(ScrollTrigger);
- gsap.set(timelineItems,{opacity:0,x:22,'--event-dot-scale':.55,'--event-dot-opacity':.55});
+ gsap.set(timelineItems,{opacity:0,x:18,'--event-dot-scale':.72,'--event-dot-opacity':.65});
  const timelineMotion=gsap.timeline({
+  defaults:{ease:'power1.out'},
   scrollTrigger:{
    trigger:timeline,
-   start:'top 78%',
-   end:'bottom 52%',
-   scrub:.75,
+   start:'top 82%',
+   end:'bottom 42%',
+   scrub:1.4,
    invalidateOnRefresh:true
   }
  });
- timelineMotion.to(timeline,{'--line-progress':1,duration:1,ease:'none'},0);
+ // Draw the gold spine gradually, then let each event settle in with a gentle stagger.
+ timelineMotion.to(timeline,{'--line-progress':1,duration:1.8,ease:'none'},0);
  timelineItems.forEach((item,i)=>{
-  const at=i*.22;
-  timelineMotion.to(item,{opacity:1,x:0,duration:.24,ease:'power2.out'},at);
-  timelineMotion.to(item,{'--event-dot-scale':1,'--event-dot-opacity':1,duration:.18,ease:'back.out(1.7)'},at+.06);
+  const at=.18+i*.34;
+  timelineMotion.to(item,{opacity:1,x:0,duration:.42,ease:'power2.out'},at);
+  timelineMotion.to(item,{'--event-dot-scale':1,'--event-dot-opacity':1,duration:.32,ease:'power2.out'},at+.08);
  });
 }else{
  timelineItems.forEach((el,i)=>{el.classList.add('motion-reveal');el.style.setProperty('--reveal-delay',`${i*130}ms`)});
