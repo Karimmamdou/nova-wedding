@@ -10,8 +10,7 @@
 :root{--paper:#f8f1e7;--cream:#fffaf2;--gold:#b58b4c;--ink:#5e4b35;--muted:#9b886f;--line:#e9dcc8;--rose:#d96c83}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:"El Messiri","Noto Naskh Arabic",serif}
 button,input,textarea{font:inherit}.intro{height:100svh;position:relative;background:#090909;display:grid;place-items:center;overflow:hidden;color:white}
-#scene,.introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.introVideo{background:#090909}
+#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .introShade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 55%)}
 .introCard{position:relative;z-index:2;text-align:center;padding:24px;width:min(88%,390px);border:1px solid #d6bd8b88;border-radius:18px;background:#241d16a8;backdrop-filter:blur(12px);box-shadow:0 18px 60px #0006}
 .kicker{font-size:11px;letter-spacing:.25em;color:#e8d4ad}.introCard h1{font-size:clamp(25px,7vw,38px);font-weight:400;margin:13px 0}.introCard p{color:#e9ddcb;font-size:13px}
@@ -94,7 +93,7 @@ main > section.content:first-of-type{
 </style></head>
 <body>
 <div class="intro" id="intro">
- <video id="introVideo" class="introVideo" playsinline preload="metadata" poster="assets/adam-salma-intro-poster.jpg" aria-label="مشهد فتح ظرف الدعوة"><source src="assets/adam-salma-intro.mp4" type="video/mp4"></video><div class="introShade"></div>
+ <canvas id="scene" aria-label="مشهد فتح ظرف الدعوة"></canvas><div class="introShade"></div>
  <div class="introCard" id="introCard">
   <div class="kicker">دعوة زفاف</div><h1>لحظة جميلة تبدأ هنا</h1><p>اضغط لفتح الدعوة واكتشاف تفاصيل يومنا المميز</p>
   <button class="goldBtn" id="openBtn">افتح الدعوة ✦</button><div id="playStatus"><span id="coupleNames">آدم &amp; سلمى</span></div>
@@ -242,22 +241,27 @@ if (project) {
   }
 }
 
-// Lightweight MP4 intro: starts only after the visitor taps the open button.
-const introVideo=document.getElementById('introVideo');
-function finishIntro(){
- const intro=document.getElementById('intro');
- const wedding=document.getElementById('wedding');
- const heroVideo=document.getElementById('heroVideo');
- intro.style.transition='opacity 1s ease';
- intro.style.opacity='0';
- setTimeout(()=>{
-  intro.style.display='none';
-  wedding.style.display='block';
-  wedding.classList.add('page-enter');
-  initInvitationMotion();
-  if(heroVideo){const play=heroVideo.play();if(play&&play.catch)play.catch(()=>{});}
-  window.scrollTo(0,0);
- },1000);
+// Restore the original Adam & Salma envelope-opening intro from its last
+// working revision. The intro frames are kept in Git history, separate from
+// the new Hero MP4, so the two videos never share the same source.
+const introCanvas=document.getElementById('scene');
+const introCtx=introCanvas.getContext('2d');
+const introSource='https://raw.githubusercontent.com/Karimmamdou/nova-wedding/d83fecf864480e4b3e35cc654599991ccaf5fd04/preview.html';
+let introFrames=[],introReady=false,introPlaying=false,introFrame=0,introLast=0;
+function sizeIntroCanvas(){
+ const d=Math.min(window.devicePixelRatio||1,2);
+ introCanvas.width=Math.round(innerWidth*d);
+ introCanvas.height=Math.round(innerHeight*d);
+ if(introReady)drawIntroFrame(Math.min(introFrame,introFrames.length-1));
+}
+function drawIntroFrame(index){
+ const im=introFrames[index];
+ if(!im||!im.complete||!im.naturalWidth)return;
+ const w=introCanvas.width,h=introCanvas.height;
+ introCtx.fillStyle='#090909';introCtx.fillRect(0,0,w,h);
+ const scale=Math.min(w/im.width,h/im.height);
+ const dw=im.width*scale,dh=im.height*scale;
+ introCtx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
 }
 function initInvitationMotion(){
  const sections=[...document.querySelectorAll('main > section.content .sectionInner')];
@@ -274,31 +278,68 @@ function initInvitationMotion(){
  }
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-visible');
+    observer.unobserve(entry.target);
+   }
   });
  },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
  sections.forEach(inner=>observer.observe(inner));
 }
-introVideo.addEventListener('ended',finishIntro);
-introVideo.addEventListener('error',()=>{
- const status=document.getElementById('playStatus');
- if(status)status.textContent='تعذر تشغيل فيديو الانترو — حاول تحديث الصفحة';
-});
-document.getElementById('openBtn').addEventListener('click',async()=>{
- const button=document.getElementById('openBtn');
- if(button.disabled)return;
- button.disabled=true;
- document.getElementById('introCard').style.display='none';
- try{
-  introVideo.currentTime=0;
-  await introVideo.play();
- }catch(error){
-  button.disabled=false;
-  document.getElementById('introCard').style.display='block';
-  const status=document.getElementById('playStatus');
-  if(status)status.textContent='تعذر تشغيل الانترو. اضغط مرة أخرى للمحاولة.';
+function finishIntro(){
+ const intro=document.getElementById('intro');
+ const wedding=document.getElementById('wedding');
+ const heroVideo=document.getElementById('heroVideo');
+ intro.style.transition='opacity 1s ease';
+ intro.style.opacity='0';
+ setTimeout(()=>{
+  intro.style.display='none';
+  wedding.style.display='block';
+  wedding.classList.add('page-enter');
+  initInvitationMotion();
+  if(heroVideo){const play=heroVideo.play();if(play&&play.catch)play.catch(()=>{});}
+  window.scrollTo(0,0);
+ },1000);
+}
+function animateIntro(ts){
+ if(!introPlaying)return;
+ if(ts-introLast>=42){
+  drawIntroFrame(introFrame);
+  introFrame++;
+  introLast=ts;
+  if(introFrame>=introFrames.length){introPlaying=false;finishIntro();return;}
  }
+ requestAnimationFrame(animateIntro);
+}
+async function loadOriginalIntro(){
+ try{
+  const response=await fetch(introSource,{cache:'force-cache'});
+  if(!response.ok)throw new Error('intro source unavailable');
+  const source=await response.text();
+  const match=source.match(/const frames=(\[[\s\S]*?\]);\s*const canvas=/);
+  if(!match)throw new Error('intro frames not found in archived revision');
+  const frameUrls=JSON.parse(match[1]);
+  introFrames=frameUrls.map(url=>{const img=new Image();img.src=url;return img;});
+  await Promise.all(introFrames.map(img=>new Promise((resolve,reject)=>{
+   if(img.complete&&img.naturalWidth)return resolve();
+   img.onload=resolve;img.onerror=reject;
+  })));
+  introReady=true;sizeIntroCanvas();drawIntroFrame(0);
+ }catch(error){
+  console.error('Original intro could not be loaded:',error);
+  const status=document.getElementById('playStatus');
+  if(status)status.textContent='تعذر تحميل مشهد فتح الدعوة — حاول تحديث الصفحة';
+ }
+}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ if(introPlaying||!introReady)return;
+ introPlaying=true;introFrame=0;introLast=0;
+ document.getElementById('introCard').style.display='none';
+ requestAnimationFrame(animateIntro);
 });
+window.addEventListener('resize',sizeIntroCanvas);
+sizeIntroCanvas();
+loadOriginalIntro();
 function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2500)}
 document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();showToast('تم استلام ردك تجريبياً. سيتم ربط قاعدة البيانات في المرحلة التالية.')});
 const target=project?.data?.dateISO ? new Date(`${project.data.dateISO}T${project.data.time24 || '20:00'}:00+03:00`).getTime() : new Date('2026-11-20T20:00:00+03:00').getTime();
