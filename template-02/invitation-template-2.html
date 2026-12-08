@@ -211,15 +211,16 @@ const sequenceURL=/^(?:\.\/)?assets\/intro-sequence\.mp4(?:\?.*)?$/.test(configu
  : configuredSequenceURL;
 const openButton=document.getElementById('openInviteButton');
 if(introMode==='sequence'){
- // Keep the personalized poster visible until the guest taps to open the invitation.
+ // Keep the personalized poster visible while the intro video preloads after invitation data is ready.
  introPoster.style.display='block';
  sequence.removeAttribute('poster');
- // Do not download the intro animation until the guest taps the poster.
- sequence.removeAttribute('src');
  sequence.style.display='none';
  sequence.muted=true;
  sequence.playsInline=true;
- sequence.preload='none';
+ // Warm the intro video in the background so it is ready when the guest taps.
+ sequence.preload='auto';
+ sequence.src=sequenceURL;
+ sequence.load();
 }else{sequence.style.display='none';introPoster.style.display='block'}
 const introButtonText=val('introButtonText','CLICK HERE TO OPEN');openButton.textContent=introButtonText;
 const musicEl=document.getElementById('music');
@@ -244,10 +245,8 @@ function openInvite(){
   if(sequence.readyState>=3){beginPlayback()}
   else{
    sequence.addEventListener('canplay',beginPlayback,{once:true});
-   sequence.src=sequenceURL;
-   sequence.preload='auto';
-   sequence.load();
-   setTimeout(()=>{if(sequence.readyState<3){sequence.removeEventListener('canplay',beginPlayback);finishIntro()}},12000);
+   // The video is already preloading; wait for a playable frame without restarting the request.
+   setTimeout(()=>{if(sequence.readyState<3){sequence.removeEventListener('canplay',beginPlayback);finishIntro()}},20000);
   }
  }else{intro.classList.add('opening');setTimeout(finishIntro,700)}
 }
