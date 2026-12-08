@@ -339,9 +339,14 @@ async function loadOriginalIntro(){
  }
 }
 document.getElementById('openBtn').addEventListener('click',()=>{
- if(introPlaying||!introReady)return;
- introPlaying=true;introFrame=0;introLast=0;
+ if(introPlaying)return;
  document.getElementById('introCard').style.display='none';
+ if(!introReady){
+  // Keep the invitation accessible if the optional cinematic intro is still loading.
+  finishIntro();
+  return;
+ }
+ introPlaying=true;introFrame=0;introLast=0;
  requestAnimationFrame(animateIntro);
 });
 window.addEventListener('resize',sizeIntroCanvas);
