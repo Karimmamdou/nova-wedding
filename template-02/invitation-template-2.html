@@ -89,7 +89,12 @@ if(val('heroMediaMode','video')==='video'&&val('heroVideoURL','assets/fountain-h
  heroVideo.src=val('heroVideoURL','assets/fountain-hero.mp4');heroVideo.style.display='block';heroImage.style.display='none';heroVideo.onerror=()=>{heroVideo.style.display='none';heroImage.style.display='block'};
 }else{heroVideo.style.display='none';heroImage.style.display='block'}
 
-let map=document.getElementById('mapLink');if(d.mapUrl){map.href=d.mapUrl}else map.style.display='none';
+const map=document.getElementById('mapLink');
+const mapQuery=[val('venue','The Fountain Garden'),val('address','Riyadh, Saudi Arabia')].filter(Boolean).join(', ');
+map.href=(d.mapUrl&&d.mapUrl.trim())?d.mapUrl.trim():'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery);
+map.target='_blank';
+map.rel='noopener noreferrer';
+map.style.display='inline-block';
 const ev=[d.event1||'Guest Arrival · 5:30 PM',d.event2||'The Ceremony · 6:30 PM',d.event3||'Dinner · 8:00 PM',d.event4||'First Dance · 9:30 PM'];document.getElementById('timeline').innerHTML=ev.map((s,i)=>{let parts=s.split('·');return `<div class="timeItem"><time>${parts[1]||''}</time><div><h3>${parts[0]}</h3><p>${i===0?'A warm welcome as our story begins.':i===1?'Where two hearts become one.':i===2?'An evening of love and shared meals.':'Our first step together as one.'}</p></div></div>`}).join('');
 /* Scroll reveals for invitation sections; timeline is animated separately with GSAP. */
 const timeline=document.getElementById('timeline');
