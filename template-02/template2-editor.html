@@ -108,10 +108,14 @@ async function publishInvitation(){
   const {data:sessionData}=await sbClient.auth.getSession();
   if(!sessionData.session){setPublishStatus('سجّل دخول حساب الإدارة أولاً.',true);return}
   setPublishStatus('جارٍ تجهيز بيانات الدعوة ورفع الوسائط...');
-  let d=await saveData();
+  let d=read();
+  ids.forEach(id=>{const el=document.getElementById(id);d[id]=el.type==='checkbox'?el.checked:el.value});
+  for(const [id,key] of [['heroFile','heroImage'],['storyFile','storyImage'],['stayFile','stayImage'],['closingFile','closingImage'],['musicFile','musicData']]){
+   const file=document.getElementById(id).files[0];if(file)d[key]=await toData(file);
+  }
   const slug=makeSlug(d);d.publishSlug=slug;
   for(const key of ['heroImage','storyImage','stayImage','closingImage','musicData'])await uploadMediaIfNeeded(d,slug,key);
-  localStorage.setItem(KEY,JSON.stringify(d));
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(storageError){console.warn('Local preview storage is full; invitation is still published remotely.',storageError)}
   const {error}=await sbClient.from('invitations').upsert({
    slug,template_id:'template-02',data:d,status:'published',updated_at:new Date().toISOString()
   },{onConflict:'slug'});
