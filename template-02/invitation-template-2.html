@@ -81,7 +81,12 @@ const ev=[d.event1||'Guest Arrival · 5:30 PM',d.event2||'The Ceremony · 6:30 P
 document.getElementById('faq').innerHTML=[[d.faq1q||'Will food be served?',d.faq1a||'Yes, dinner and refreshments will be served.'],[d.faq2q||'Is parking available?',d.faq2a||'Complimentary valet parking will be available.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
 const dateVal=d.dateISO?new Date(d.dateISO).getTime():new Date('2027-11-22T19:00').getTime();function tick(){let diff=Math.max(0,dateVal-Date.now());for(let [id,n] of [['days',86400000],['hours',3600000],['minutes',60000],['seconds',1000]]){let el=document.getElementById(id);el.textContent=String(Math.floor(diff/n)%(id==='days'?999: id==='hours'?24:60)).padStart(2,'0');diff%=n}}tick();setInterval(tick,1000);
 const intro=document.getElementById('intro'),sequence=document.getElementById('introSequence'),introPoster=document.getElementById('introPoster'),copy=document.getElementById('introCopy');
-const savedIntroMode=val('introMode','sequence'),introMode=savedIntroMode==='instant'?'instant':'sequence',sequenceURL=val('introSequenceURL','assets/intro-sequence.mp4');
+const savedIntroMode=val('introMode','sequence'),introMode=savedIntroMode==='instant'?'instant':'sequence';
+const configuredSequenceURL=val('introSequenceURL','assets/intro-sequence.mp4');
+// Cache-bust the bundled intro MP4 so GitHub Pages/mobile browsers fetch the replaced file.
+const sequenceURL=/^(?:\.\/)?assets\/intro-sequence\.mp4(?:\?.*)?$/.test(configuredSequenceURL)
+ ? configuredSequenceURL.split('?')[0]+'?v=20261208-1'
+ : configuredSequenceURL;
 const openButton=document.getElementById('openInviteButton');
 if(introMode==='sequence'){sequence.src=sequenceURL;sequence.poster='assets/intro-poster.jpg'}
 else{sequence.style.display='none';introPoster.style.display='none'}
