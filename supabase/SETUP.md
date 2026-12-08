@@ -16,7 +16,7 @@ This integration is prepared in the repository, but it is not live until a Supab
 ## 3. Create the owner login
 - In Authentication > Users, create one owner/admin user.
 - Disable public sign-ups in Authentication settings. Do not expose an open registration form.
-- Only the trusted owner account should be able to sign in to the editor. The current RLS policies allow authenticated users to publish, so keep sign-ups disabled.
+- Only the trusted owner account should be able to sign in to the editor. RLS binds every invitation and its media to the authenticated owner's user ID. Keep public sign-ups disabled.
 
 ## 4. Connect the browser client
 Edit `template-02/supabase-config.js` and replace:
@@ -42,5 +42,5 @@ Never put the `service_role` or secret key in this file. Browser code is public.
 
 ## Important limitations for this pilot
 - Template 02 is the first integrated template. Other templates still need their own editor/visitor integration.
-- This is a single-owner publishing workflow, not yet a multi-customer SaaS account system.
+- This pilot uses one trusted administrator account. Each invitation row is still owner-scoped, ready for a later multi-customer account model.
 - Free projects can pause after a week of inactivity and have usage quotas. Monitor usage before commercial launch.
