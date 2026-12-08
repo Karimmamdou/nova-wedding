@@ -45,7 +45,7 @@
 <div class="field"><label>السؤال الثاني</label><input id="faq2q" value="Is parking available?"></div><div class="field"><label>الإجابة الثانية</label><input id="faq2a" value="Complimentary valet parking will be available."></div>
 </div></section>
 <section class="panel"><div class="notice">الحفظ المحلي يظل للمعاينة على جهازك. استخدم «نشر الدعوة» لإنشاء رابط عام يقرأ بيانات العروسين من قاعدة البيانات ويعمل على أجهزة المعازيم. ملفات الوسائط المرفوعة تُنقل إلى Storage عند النشر.</div><br><div class="actions"><button class="btn" onclick="saveData()">حفظ محلي</button><button class="btn alt" onclick="saveAndPreview()">حفظ ومعاينة محلية</button></div><div class="status" id="status">لم يتم حفظ تغييرات جديدة بعد.</div></section>
-<section class="panel"><h2>نشر الدعوة ومشاركة الرابط</h2><p class="hint">سجّل دخول حساب إدارة Nova Wedding، ثم انشر الدعوة. رابط النشر يعمل على أي جهاز. لا تفعّل التسجيل العام للمستخدمين في Supabase؛ أنشئ حساب الإدارة من لوحة Supabase فقط.</p><div class="grid"><div class="field"><label>بريد حساب الإدارة</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label>كلمة مرور حساب الإدارة</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div></div><div class="actions" style="margin-top:12px"><button class="btn alt" onclick="loginAdmin()">تسجيل دخول الإدارة</button><button class="btn" onclick="publishInvitation()">نشر / تحديث الدعوة</button></div><div class="status" id="publishStatus">لم يتم تسجيل الدخول أو نشر دعوة بعد.</div><div class="field" style="margin-top:12px"><label>رابط مشاركة الدعوة المنشورة</label><input id="publishedLink" readonly placeholder="سيظهر الرابط بعد النشر"></div><div class="actions"><button class="btn alt" onclick="copyPublishedLink()">نسخ رابط الدعوة</button></div></section>
+<section class="panel"><h2>نشر الدعوة ومشاركة الرابط</h2><p class="hint">سجّل دخول حساب إدارة Nova Wedding، ثم انشر الدعوة. رابط النشر يعمل على أي جهاز. لا تفعّل التسجيل العام للمستخدمين في Supabase؛ أنشئ حساب الإدارة من لوحة Supabase فقط.</p><div class="grid"><div class="field"><label>بريد حساب الإدارة</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label>كلمة مرور حساب الإدارة</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div></div><div class="actions" style="margin-top:12px"><button class="btn alt" onclick="loginAdmin()">تسجيل دخول الإدارة</button><button class="btn" onclick="publishInvitation()">نشر / تحديث الدعوة</button><button class="btn alt" onclick="startNewInvitation()">إنشاء دعوة جديدة</button></div><div class="status" id="publishStatus">لم يتم تسجيل الدخول أو نشر دعوة بعد.</div><div class="field" style="margin-top:12px"><label>رابط مشاركة الدعوة المنشورة</label><input id="publishedLink" readonly placeholder="سيظهر الرابط بعد النشر"></div><div class="actions"><button class="btn alt" onclick="copyPublishedLink()">نسخ رابط الدعوة</button></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
@@ -124,6 +124,12 @@ async function publishInvitation(){
   document.getElementById('publishedLink').value=link.href;
   setPublishStatus('تم نشر الدعوة بنجاح. الرابط أصبح عاماً ويمكن إرساله للمعازيم.')
  }catch(error){setPublishStatus('فشل النشر: '+(error.message||String(error)),true)}
+}
+function startNewInvitation(){
+ const d=read();delete d.publishSlug;
+ try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ document.getElementById('publishedLink').value='';
+ setPublishStatus('تم بدء دعوة جديدة. احفظ البيانات ثم انشرها للحصول على رابط مستقل.')
 }
 async function copyPublishedLink(){
  const value=document.getElementById('publishedLink').value;
