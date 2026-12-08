@@ -7,7 +7,7 @@
 button,a{font:inherit}.intro{position:fixed;inset:0;z-index:100;background:#f7ece9;display:grid;place-items:center;transition:opacity .9s,visibility .9s;overflow:hidden}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}.intro video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#261a2410 35%,#28172255 100%);pointer-events:none}.intro-cta{position:absolute;z-index:2;bottom:9%;border:1px solid #f8e9e2;border-radius:999px;padding:14px 32px;background:#fff9f1eF;color:#654753;box-shadow:0 12px 35px #2c18252c;font:600 16px "El Messiri";cursor:pointer;letter-spacing:.04em}
 .topnav{position:fixed;z-index:40;top:13px;left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}.topnav a{pointer-events:auto;text-decoration:none;background:#fffaf2df;border:1px solid #e9d9d1;border-radius:30px;padding:7px 15px;color:#765b61;font:11px "El Messiri";box-shadow:0 4px 16px #65414a13;backdrop-filter:blur(8px)}
 .hero{height:100svh;min-height:690px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#f7ece7;color:#684c54}
-.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-video{display:block}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff1 0%,transparent 35%,#fff2 100%);pointer-events:none}
+.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-video{display:block;transform-origin:center center;will-change:transform}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff1 0%,transparent 35%,#fff2 100%);pointer-events:none}
 .hero-floral{display:none}
 .hero-content{position:relative;z-index:2;width:100%;padding:8vh 18px 7vh;transition:none;will-change:opacity,transform;text-shadow:0 1px 12px #fff9}
 .hero-kicker{font:12px "Cormorant Garamond";letter-spacing:.3em;text-transform:uppercase;color:#98757a}.hero-names{display:none;font:clamp(56px,15vw,104px) "Great Vibes";line-height:1.02;margin:16px 0 10px;color:#76535c}.hero-sub{font:italic 18px "Cormorant Garamond";letter-spacing:.06em;color:#80616a}.hero-date{font:11px "Cormorant Garamond";letter-spacing:.25em;text-transform:uppercase;margin-top:22px;color:#8b6d72}
@@ -125,18 +125,33 @@ document.getElementById('faq').innerHTML=[[val('faq1q','Can you bring the kids?'
 const dateVal=new Date(val('dateISO','2026-12-28T17:00')).getTime();
 function tick(){let diff=Math.max(0,dateVal-Date.now());for(const [id,n,mod] of [['days',86400000,999],['hours',3600000,24],['minutes',60000,60],['seconds',1000,60]]){document.getElementById(id).textContent=String(Math.floor(diff/n)%mod).padStart(2,'0');diff%=n}}tick();setInterval(tick,1000);
 document.getElementById('calendarLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(couple)+'&dates='+encodeURIComponent(val('dateISO','2026-12-28T17:00').replace(/[-:]/g,'').replace('T','T'))+'&details='+encodeURIComponent(val('venue','Magnolia Bend Estate'));
-/* GSAP Phase 1 — Hero scroll + layered section reveals.
-   Keep a native fallback in case the CDN is unavailable. */
+/* GSAP Phase 2 — cinematic hero entrance + two-plane parallax.
+   The entrance starts only after the guest opens the invitation. */
+const hero=document.getElementById('hero');
+const heroVideo=document.getElementById('heroVideo');
 const heroContent=document.getElementById('heroContent');
+let playHeroEntrance=()=>{};
 if(window.gsap && window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   const motionMedia=gsap.matchMedia();
   motionMedia.add({reduceMotion:'(prefers-reduced-motion: reduce)',mobile:'(max-width: 600px)'},context=>{
     const {reduceMotion,mobile}=context.conditions;
     if(reduceMotion) return;
-    gsap.fromTo(heroContent,{autoAlpha:1,y:0},{autoAlpha:0,y:-24,ease:'none',
-      scrollTrigger:{trigger:'.hero',start:'top top',end:'28% top',scrub:0.6,invalidateOnRefresh:true}
+    const heroItems=Array.from(heroContent.children);
+    gsap.set(heroVideo,{scale:mobile?1.035:1.07});
+    gsap.set(heroItems,{autoAlpha:0,y:mobile?14:22});
+    const introTl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+    introTl.to(heroVideo,{scale:1,duration:2.4,ease:'power2.out'},0)
+      .to(heroItems,{autoAlpha:1,y:0,duration:1.05,stagger:0.16},0.18);
+    playHeroEntrance=()=>{if(!introTl.isActive() && introTl.progress()===0) introTl.play();};
+    // Background video and foreground typography move at different rates.
+    gsap.to(heroVideo,{yPercent:mobile?7:11,ease:'none',
+      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
     });
+    gsap.to(heroContent,{y:mobile?-18:-34,ease:'none',
+      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
+    });
+    // Keep the existing section reveal, without changing section layout or editor data.
     gsap.utils.toArray('.layer').forEach(section=>{
       if(section.classList.contains('hidden-section')) return;
       const inner=section.querySelector('.layer-inner');
@@ -148,24 +163,27 @@ if(window.gsap && window.ScrollTrigger){
       });
     });
     requestAnimationFrame(()=>ScrollTrigger.refresh());
+    window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
   });
-  window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
 }else{
-  // Graceful fallback preserves the original behaviour if GSAP cannot load.
-  function fadeHeroNames(){
-    const amount=Math.min(1,Math.max(0,window.scrollY/(window.innerHeight*.28)));
-    heroContent.style.opacity=String(1-amount);
-    heroContent.style.transform=`translateY(${-amount*24}px)`;
-  }
-  window.addEventListener('scroll',fadeHeroNames,{passive:true});
-  fadeHeroNames();
+  // Graceful fallback: reveal hero copy after the intro, without GSAP.
+  playHeroEntrance=()=>{
+    heroContent.style.opacity='1';
+    heroContent.style.transform='translateY(0)';
+    heroContent.querySelectorAll(':scope > *').forEach((el,i)=>{
+      el.style.opacity='0';
+      el.style.transition='opacity .7s ease, transform .7s ease';
+      el.style.transform='translateY(14px)';
+      setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},120*i);
+    });
+  };
 }
 /* Envelope intro plays only after the guest presses the invitation button. */
 const intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),openBtn=document.getElementById('openInvite'),heroVideo=document.getElementById('heroVideo');
 const music=document.getElementById('music'),soundBtn=document.getElementById('soundBtn');let playing=false;
 const musicSource=val('musicUrl','');if(musicSource){music.src=musicSource;soundBtn.style.display='none'}else soundBtn.style.display='none';
 function startMusic(){if(!music.src)return;music.play().then(()=>{playing=true;soundBtn.textContent='♫'}).catch(()=>{})}
-function closeIntro(){intro.classList.add('hidden');heroVideo.play().catch(()=>{});document.querySelector('.hero').scrollIntoView({behavior:'instant'});}
+function closeIntro(){intro.classList.add('hidden');heroVideo.play().catch(()=>{});document.querySelector('.hero').scrollIntoView({behavior:'instant'});requestAnimationFrame(()=>playHeroEntrance());}
 openBtn.addEventListener('click',()=>{openBtn.disabled=true;startMusic();introVideo.currentTime=0;introVideo.play().then(()=>{introVideo.onended=closeIntro}).catch(()=>closeIntro())});
 soundBtn.addEventListener('click',()=>{if(!music.src)return;if(playing){music.pause();playing=false;soundBtn.textContent='♪'}else music.play().then(()=>{playing=true;soundBtn.textContent='♫'}).catch(()=>{})});
 /* Soft, sparse falling petals. */
