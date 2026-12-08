@@ -151,6 +151,21 @@ if(window.gsap && window.ScrollTrigger){
     gsap.to(heroContent,{y:mobile?-18:-34,ease:'none',
       scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
     });
+    // Phase 4 — cinematic gallery reveal: staggered image masks with a gentle settle.
+    const gallerySection=document.getElementById('gallerySection');
+    const galleryGrid=gallerySection && gallerySection.querySelector('.gallery');
+    if(galleryGrid && !gallerySection.classList.contains('hidden-section')){
+      const galleryImages=Array.from(galleryGrid.querySelectorAll('img'));
+      if(galleryImages.length){
+        gsap.fromTo(galleryImages,
+          {autoAlpha:0,clipPath:'inset(0 0 100% 0)',scale:1.045,y:mobile?18:26},
+          {autoAlpha:1,clipPath:'inset(0 0 0% 0)',scale:1,y:0,duration:1.05,stagger:0.2,ease:'power3.out',
+            clearProps:'clipPath,transform',
+            scrollTrigger:{trigger:galleryGrid,start:mobile?'top 88%':'top 82%',once:true,invalidateOnRefresh:true}
+          }
+        );
+      }
+    }
     // Phase 3 — animated timeline: draw the guide and reveal each milestone.
     const timeline=document.getElementById('timeline');
     const timelineSection=document.getElementById('timelineSection');
