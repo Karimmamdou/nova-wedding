@@ -95,7 +95,7 @@
  async function fetchPublishedInvitation(){
   if(!invitationSlug) return null;
   if(!sbConfig.url||!sbConfig.anonKey) throw new Error('Invitation service is not configured');
-  const endpoint=sbConfig.url.replace(/\\/$/,'')+'/rest/v1/invitations?select=data,updated_at&slug=eq.'+encodeURIComponent(invitationSlug)+'&status=eq.published';
+  const endpoint=sbConfig.url.replace(/\\/+$/,'')+'/rest/v1/invitations?select=data,updated_at&slug=eq.'+encodeURIComponent(invitationSlug)+'&status=eq.published';
   let lastError;
   for(let attempt=0;attempt<3;attempt++){
    const controller=new AbortController();
