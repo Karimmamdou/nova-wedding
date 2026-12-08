@@ -69,17 +69,17 @@
   .hero__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,248,240,.12),rgba(255,248,240,.05) 45%,rgba(255,248,240,.1))}
   /* Seamless hand-off from the moving hero video into the still timeline artwork. */
   .hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:-1px;height:30%;
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:21%;
     z-index:1;pointer-events:none;
     background:linear-gradient(180deg,
       rgba(251,239,230,0) 0%,
-      rgba(251,239,230,.16) 24%,
-      rgba(251,239,230,.55) 62%,
+      rgba(251,239,230,.08) 28%,
+      rgba(251,239,230,.32) 68%,
       #FBEFE6 100%);
-    -webkit-backdrop-filter:blur(9px);
-    backdrop-filter:blur(9px);
-    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 100%);
-    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 100%);
+    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 28%,#000 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 28%,#000 100%);
   }
   .hero__copy{z-index:2;
     position:absolute;left:10%;right:10%;top:47%;transform:translateY(-50%);
