@@ -95,7 +95,7 @@
  }
  const KEY='nova_fountain_invitation_v1';let d={};
  try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
- if(publishedInvitationData) d=publishedInvitationData;
+ if(invitationSlug) d=publishedInvitationData||{};
 const val=(k,f)=>d[k]||f;const setText=(id,k,f)=>document.getElementById(id).textContent=val(k,f);
 const couple=val('groom','Adam')+' & '+val('bride','Maria');
 ['heroNames','closingNames'].forEach(id=>document.getElementById(id).textContent=couple);
