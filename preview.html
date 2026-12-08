@@ -237,7 +237,7 @@ async function loadPublishedInvitation(){
  try{
   const cfg=window.NOVA_SUPABASE_CONFIG||{};
   if(!cfg.url||!cfg.anonKey)throw new Error('إعدادات قاعدة البيانات غير متاحة');
-  const url=cfg.url.replace(/\\/$/,'')+'/rest/v1/invitations?select=slug,template_id,data,status&slug=eq.'+encodeURIComponent(inviteSlug)+'&status=eq.published&limit=1';
+  const url=cfg.url.replace(/\/$/,'')+'/rest/v1/invitations?select=slug,template_id,data,status&slug=eq.'+encodeURIComponent(inviteSlug)+'&status=eq.published&limit=1';
   const response=await fetch(url,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey}});
   if(!response.ok)throw new Error('تعذر تحميل الدعوة المنشورة ('+response.status+')');
   const rows=await response.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود أو غير منشور');
