@@ -179,7 +179,7 @@ if(window.gsap && window.ScrollTrigger){
   };
 }
 /* Envelope intro plays only after the guest presses the invitation button. */
-const intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),openBtn=document.getElementById('openInvite'),heroVideo=document.getElementById('heroVideo');
+const intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),openBtn=document.getElementById('openInvite');
 const music=document.getElementById('music'),soundBtn=document.getElementById('soundBtn');let playing=false;
 const musicSource=val('musicUrl','');if(musicSource){music.src=musicSource;soundBtn.style.display='none'}else soundBtn.style.display='none';
 function startMusic(){if(!music.src)return;music.play().then(()=>{playing=true;soundBtn.textContent='♫'}).catch(()=>{})}
