@@ -15,7 +15,7 @@ button,a{font:inherit}.intro{position:fixed;inset:0;z-index:100;background:#f7ec
 #petalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none}
 main{position:relative;z-index:2;padding-bottom:0}
 .layer{position:relative;margin:-34px 14px 0;padding:56px 24px 62px;border-radius:30px 30px 0 0;text-align:center;box-shadow:0 -12px 36px #59374812;overflow:hidden}
-.layer+.layer{margin-top:-28px}.layer:before,.layer:after{content:"";position:absolute;inset:0;background:url("assets/floral-corner.svg") left top/125px auto no-repeat;opacity:.25;pointer-events:none}.layer:after{background-image:url("assets/floral-corner.svg");background-position:right bottom;background-size:112px auto;transform:rotate(180deg);opacity:.2}.layer-inner{max-width:650px;margin:auto;position:relative;z-index:1}
+.layer+.layer{margin-top:-28px}.layer:before,.layer:after{content:"";position:absolute;inset:0;background:url("assets/floral-corner.svg") left top/125px auto no-repeat;opacity:.25;pointer-events:none;transform:translate3d(0,var(--floral-drift-y,0px),0);will-change:transform}.layer:after{background-image:url("assets/floral-corner.svg");background-position:right bottom;background-size:112px auto;transform:rotate(180deg) translate3d(0,var(--floral-drift-y,0px),0);opacity:.2}.layer-inner{max-width:650px;margin:auto;position:relative;z-index:1}
 .plum{background:var(--plum);color:#fff4f0}.cream{background:var(--cream);color:var(--ink)}.blush{background:#f8eae7;color:var(--ink)}.pale{background:#f3e0dd;color:var(--ink)}
 .eyebrow{font:10px "Cormorant Garamond";letter-spacing:.28em;text-transform:uppercase;color:#b7868d}.plum .eyebrow{color:#e5b9bd}
 .section-title{font:clamp(36px,9vw,49px) "Cormorant Garamond";font-weight:600;line-height:1.05;margin:12px 0 20px;color:#61444e}.plum .section-title{color:#f6dfe0}
@@ -151,6 +151,13 @@ if(window.gsap && window.ScrollTrigger){
     gsap.to(heroContent,{y:mobile?-18:-34,ease:'none',
       scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
     });
+    // Phase 6 — interactive floral details: existing corner artwork drifts gently at a different scroll rate.
+    gsap.utils.toArray('main .layer').forEach(section=>{
+      if(section.classList.contains('hidden-section')) return;
+      gsap.to(section,{ '--floral-drift-y': mobile?'9px':'14px',ease:'none',
+        scrollTrigger:{trigger:section,start:'top bottom',end:'bottom top',scrub:1.8,invalidateOnRefresh:true}
+      });
+    });
     // Phase 4 — cinematic gallery reveal: staggered image masks with a gentle settle.
     const gallerySection=document.getElementById('gallerySection');
     const galleryGrid=gallerySection && gallerySection.querySelector('.gallery');
@@ -164,6 +171,35 @@ if(window.gsap && window.ScrollTrigger){
             scrollTrigger:{trigger:galleryGrid,start:mobile?'top 88%':'top 82%',once:true,invalidateOnRefresh:true}
           }
         );
+      }
+    }
+    // Phase 7 — wedding storytelling: let the title, story, photograph and floral divider unfold as one scene.
+    const storySection=document.getElementById('storySection');
+    const storyTitle=document.getElementById('storyTitle');
+    const storyCopy=document.getElementById('storyText');
+    const storyPhoto=document.getElementById('storyImage');
+    const storyDivider=storySection && storySection.querySelector('.rose-divider');
+    if(storySection && !storySection.classList.contains('hidden-section')){
+      const storyIntro=[storyTitle,storyCopy].filter(Boolean);
+      if(storyIntro.length){
+        gsap.fromTo(storyIntro,{autoAlpha:0,y:mobile?13:19},{autoAlpha:1,y:0,duration:1.45,stagger:0.24,ease:'power2.inOut',
+          scrollTrigger:{trigger:storySection,start:mobile?'top 82%':'top 78%',once:true,invalidateOnRefresh:true}
+        });
+      }
+      if(storyPhoto){
+        gsap.fromTo(storyPhoto,{autoAlpha:0,clipPath:'inset(0 0 16% 0)',scale:1.035,y:mobile?14:20},
+          {autoAlpha:1,clipPath:'inset(0 0 0% 0)',scale:1,y:0,duration:1.9,ease:'power2.inOut',clearProps:'clipPath,transform',
+            scrollTrigger:{trigger:storyPhoto,start:mobile?'top 90%':'top 86%',once:true,invalidateOnRefresh:true}
+          }
+        );
+        gsap.to(storyPhoto,{yPercent:mobile?-2:-3,ease:'none',
+          scrollTrigger:{trigger:storyPhoto,start:'top bottom',end:'bottom top',scrub:2,invalidateOnRefresh:true}
+        });
+      }
+      if(storyDivider){
+        gsap.fromTo(storyDivider,{autoAlpha:0,scaleX:.88},{autoAlpha:1,scaleX:1,duration:1.6,ease:'power2.inOut',
+          scrollTrigger:{trigger:storyDivider,start:'top 94%',once:true,invalidateOnRefresh:true}
+        });
       }
     }
     // Phase 3 — animated timeline: draw the guide and reveal each milestone.
