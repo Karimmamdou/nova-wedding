@@ -5,7 +5,7 @@
 <title>Nova Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f8f1e7;--cream:#fffaf2;--gold:#b58b4c;--ink:#5e4b35;--muted:#9b886f;--line:#e9dcc8;--rose:#d96c83}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:"El Messiri","Noto Naskh Arabic",serif}
@@ -120,10 +120,10 @@ main > section.content:first-of-type{
  </div></section>
  <section class="content alt"><div class="sectionInner"><div class="eyebrow">تفاصيل اليوم</div><h2 class="sectionTitle">يسعدنا حضوركم</h2>
   <div class="cards"><article class="event"><div class="symbol">♧</div><h3>حفل الزفاف</h3><p>الجمعة، <span id="eventDateText">20 نوفمبر 2026</span><br><span id="eventTime">من 8:00 مساءً حتى 12:00</span></p></article>
-  <article class="event"><div class="symbol">⌖</div><h3>المكان</h3><p><span id="venueName">قاعة ...</span><br><span id="venueCity">الرياض، المملكة العربية السعودية</span></p><button class="goldBtn" onclick="showToast('أضف رابط موقع القاعة هنا')">عرض الموقع</button></article></div>
+  <article class="event"><div class="symbol">⌖</div><h3>المكان</h3><p><span id="venueName">قاعة ...</span><br><span id="venueCity">الرياض، المملكة العربية السعودية</span></p><a class="goldBtn" id="locationLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">عرض الموقع</a></article></div>
  </div></section>
  <section class="content"><div class="sectionInner"><div class="eyebrow">لحظات من حكايتنا</div><h2 class="sectionTitle">معرض الصور</h2><p class="invite">مساحة لصور العروسين واللحظات المميزة</p>
-  <div class="gallery"><div class="photo">Our Story</div><div class="photo">Together</div><div class="photo">Forever</div><div class="photo">The Day</div></div>
+  <div class="gallery" id="galleryGrid"><div class="photo">Our Story</div><div class="photo">Together</div><div class="photo">Forever</div><div class="photo">The Day</div></div>
  </div></section>
  <section class="content alt"><div class="sectionInner"><div class="eyebrow">ننتظركم بكل حب</div><h2 class="sectionTitle">تأكيد الحضور</h2><p class="invite">فضلاً أخبرونا إذا كنتم ستشاركوننا فرحتنا.</p>
   <form class="rsvp" id="rsvp"><div class="field"><label>الاسم</label><input required placeholder="اكتب اسمك"></div>
@@ -221,6 +221,9 @@ function applyProject(project){
  setText('eventDateText',d.dateLabel||'20 نوفمبر 2026');
  setText('venueName',d.venue||'قاعة ...');setText('venueCity',d.city||'الرياض، المملكة العربية السعودية');
  setText('eventTime',d.time||'من 8:00 مساءً حتى 12:00');
+ const locationLink=document.getElementById('locationLink'); if(locationLink){if(d.mapUrl){locationLink.href=d.mapUrl;locationLink.style.display='inline-block'}else{locationLink.href='#';locationLink.style.display='none'}}
+ const nameFont=d.nameFont||'Aref Ruqaa',headingFont=d.headingFont||'Aref Ruqaa'; document.querySelectorAll('.heroNames').forEach(el=>el.style.fontFamily='"'+nameFont+'",serif'); document.querySelectorAll('.sectionTitle,footer #coupleNames').forEach(el=>el.style.fontFamily='"'+headingFont+'",serif');
+ const gallery=document.getElementById('galleryGrid'); if(gallery){const images=Array.isArray(d.gallery)?d.gallery.filter(x=>typeof x==='string'&&x):[];if(images.length){gallery.innerHTML='';images.forEach((src,index)=>{const tile=document.createElement('div');tile.className='photo';const img=document.createElement('img');img.src=src;img.alt='صورة من معرض العروسين '+(index+1);img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';tile.appendChild(img);gallery.appendChild(tile)})}}
  document.title=`دعوة زفاف | ${d.groom||'العريس'} & ${d.bride||'العروس'}`;
  if(d.theme==='floral'||project.template==='floral')document.body.classList.add('theme-floral');
  if(d.theme==='classic'||project.template==='classic')document.body.classList.add('theme-classic');
