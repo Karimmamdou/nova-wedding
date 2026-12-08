@@ -30,7 +30,11 @@ header{height:64px;background:white;border-bottom:1px solid var(--line);display:
 const KEY='nova_wedding_projects_v1',id=new URLSearchParams(location.search).get('id');
 function all(){return JSON.parse(localStorage.getItem(KEY)||'[]')}
 let projects=all(),p=projects.find(x=>x.id===id);
-if(!p){alert('المشروع غير موجود في هذا المتصفح');location.href='index.html'}
+if(!p&&id==='adam-salma'){
+ p={id:'adam-salma',title:'آدم & سلمى',status:'draft',template:'cinematic',data:{groom:'آدم',bride:'سلمى',dateISO:'2026-11-20',time24:'20:00',dateLabel:'يوم الجمعة، 20 نوفمبر 2026',time:'من 8:00 مساءً حتى 12:00',venue:'فندق الريتز',city:'الرياض'}};
+ projects.unshift(p);localStorage.setItem(KEY,JSON.stringify(projects));
+}
+if(!p){alert('المشروع غير موجود في هذا المتصفح. افتح محرر آدم وسلمى من الرابط المخصص.');location.href='index.html'}
 function val(k){return document.getElementById(k).value}
 function populate(){
  const d=p.data||{};['groom','bride','dateISO','time24','dateLabel','time','venue','city'].forEach(k=>document.getElementById(k).value=d[k]||'');
