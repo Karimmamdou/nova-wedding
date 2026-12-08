@@ -123,7 +123,21 @@ const events=[val('event1','5:00 PM · Ceremony'),val('event2','6:00 PM · Garde
 document.getElementById('timeline').innerHTML=events.map(s=>{const a=s.split('·');return `<div class="event"><div class="event-mark"></div><div><h3>${a[1]||a[0]}</h3><p>${a[0]===s?'':a[0]+' · '}${a[1]?'A lovely moment in our celebration.':''}</p></div></div>`}).join('');
 document.getElementById('faq').innerHTML=[[val('faq1q','Can you bring the kids?'),val('faq1a','We adore them, but this evening is adults only.')],[val('faq2q','What should I wear?'),val('faq2a','Cocktail attire in garden colors and light fabrics.')]].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
 const dateVal=new Date(val('dateISO','2026-12-28T17:00')).getTime();
-function tick(){let diff=Math.max(0,dateVal-Date.now());for(const [id,n,mod] of [['days',86400000,999],['hours',3600000,24],['minutes',60000,60],['seconds',1000,60]]){document.getElementById(id).textContent=String(Math.floor(diff/n)%mod).padStart(2,'0');diff%=n}}tick();setInterval(tick,1000);
+function tick(){
+ let diff=Math.max(0,dateVal-Date.now());
+ for(const [id,n,mod] of [['days',86400000,999],['hours',3600000,24],['minutes',60000,60],['seconds',1000,60]]){
+  const el=document.getElementById(id),next=String(Math.floor(diff/n)%mod).padStart(2,'0');
+  if(el.textContent!==next){
+   el.textContent=next;
+   if(window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    gsap.fromTo(el,{y:6,rotationX:-24,autoAlpha:.62,transformOrigin:'50% 50%'},
+      {y:0,rotationX:0,autoAlpha:1,duration:.62,ease:'power3.out',overwrite:'auto'});
+   }
+  }
+  diff%=n;
+ }
+}
+tick();setInterval(tick,1000);
 document.getElementById('calendarLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(couple)+'&dates='+encodeURIComponent(val('dateISO','2026-12-28T17:00').replace(/[-:]/g,'').replace('T','T'))+'&details='+encodeURIComponent(val('venue','Magnolia Bend Estate'));
 /* GSAP Phase 2 — cinematic hero entrance + two-plane parallax.
    The entrance starts only after the guest opens the invitation. */
@@ -144,13 +158,19 @@ if(window.gsap && window.ScrollTrigger){
     introTl.to(heroVideo,{scale:1,duration:2.4,ease:'power2.out'},0)
       .to(heroItems,{autoAlpha:1,y:0,duration:1.05,stagger:0.16},0.18);
     playHeroEntrance=()=>{if(!introTl.isActive() && introTl.progress()===0) introTl.play();};
-    // Background video and foreground typography move at different rates.
-    gsap.to(heroVideo,{yPercent:mobile?7:11,ease:'none',
-      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
+    // Hero Parallax 2.0 — restrained multi-plane movement with a longer scrub for a silkier response.
+    gsap.to(heroVideo,{yPercent:mobile?4:7,scale:mobile?1.055:1.085,ease:'none',
+      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1.65,invalidateOnRefresh:true}
     });
-    gsap.to(heroContent,{y:mobile?-18:-34,ease:'none',
-      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
+    gsap.to(heroContent,{y:mobile?-12:-24,ease:'none',
+      scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1.65,invalidateOnRefresh:true}
     });
+    const heroCue=hero.querySelector('.scroll-cue');
+    if(heroCue){
+      gsap.to(heroCue,{autoAlpha:0,y:8,ease:'power1.out',
+        scrollTrigger:{trigger:hero,start:'top top',end:'top -18%',scrub:1.2,invalidateOnRefresh:true}
+      });
+    }
     // Phase 6 — interactive floral details: existing corner artwork drifts gently at a different scroll rate.
     gsap.utils.toArray('main .layer').forEach(section=>{
       if(section.classList.contains('hidden-section')) return;
