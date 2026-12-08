@@ -1,114 +1,29 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nova Wedding — محرر آدم وسلمى</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f0e7;color:#51432f;font-family:"El Messiri",sans-serif}
-header{background:#25291f;color:#f3e8d2;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
-header b{font:25px "Aref Ruqaa"}a{color:inherit}.wrap{max-width:850px;margin:25px auto;padding:0 14px}
-.panel{background:#fffdf8;border:1px solid #e4dac8;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 28px #5c48200b}
-h1{font:34px "Aref Ruqaa";margin:0 0 5px}h2{font-size:20px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;color:#8b7758;margin-bottom:5px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #ded4c2;border-radius:9px;background:#fff;color:#433827;font:14px "El Messiri"}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 18px;background:#92703c;color:#fff;font:600 14px "El Messiri";cursor:pointer}
-.btn.alt{background:#e9dfce;color:#604a2b}.hint,.status{font-size:12px;line-height:1.8;color:#92836c}.status{margin-top:10px;white-space:pre-wrap}
-@media(max-width:620px){.grid{grid-template-columns:1fr}header{gap:10px}header b{font-size:20px}}
-</style></head>
-<body>
-<header><b>Nova Wedding · Adam & Salma</b><a href="index.html">لوحة التحكم</a></header>
-<main class="wrap">
-<h1>محرر دعوة آدم وسلمى</h1><p class="hint">تعديل بيانات الدعوة المنشورة. التصميم والفيديو والأنيميشن يظلون كما هم؛ المحرر يغيّر المحتوى فقط.</p>
-<section class="panel">
-<h2>تسجيل دخول الإدارة</h2>
-<div class="grid">
-<div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="بريد حساب الإدارة"></div>
-<div><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الإدارة"></div>
-</div>
-<div class="actions" style="margin-top:12px"><button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn alt" id="loadBtn">تحميل بيانات الدعوة</button></div>
-<div class="status" id="authStatus">سجّل الدخول بحساب الإدارة المستخدم في نظام النشر.</div>
-</section>
-<section class="panel">
-<h2>بيانات المناسبة</h2>
-<div class="grid">
-<div><label for="groom">اسم العريس</label><input id="groom"></div>
-<div><label for="bride">اسم العروس</label><input id="bride"></div>
-<div><label for="dateISO">التاريخ الفعلي</label><input id="dateISO" type="date"></div>
-<div><label for="dateLabel">التاريخ الظاهر في الدعوة</label><input id="dateLabel"></div>
-<div><label for="time">وقت المناسبة</label><input id="time"></div>
-<div><label for="time24">الوقت للحساب التنازلي (24 ساعة)</label><input id="time24" type="time"></div>
-<div><label for="venue">القاعة</label><input id="venue"></div>
-<div><label for="city">المدينة</label><input id="city"></div>
-<div class="full"><label for="message">رسالة الدعوة</label><textarea id="message" rows="3"></textarea></div>
-</div>
-<div class="actions" style="margin-top:15px"><button class="btn" id="saveBtn">حفظ وتحديث الدعوة المنشورة</button><button class="btn alt" id="previewBtn">فتح المعاينة</button></div>
-<div class="status" id="saveStatus">لم يتم تحميل بيانات الدعوة بعد.</div>
-</section>
-<section class="panel">
-<h2>رابط المشاركة</h2><input id="shareUrl" readonly>
-<div class="actions" style="margin-top:10px"><button class="btn alt" id="copyBtn">نسخ الرابط</button></div>
-<p class="hint">أي تعديل يتم حفظه هنا يظهر على نفس رابط الدعوة، ولا ينشئ رابطًا جديدًا.</p>
-</section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="template-02/supabase-config.js"></script>
-<script>
-(()=>{
-'use strict';
-const SLUG='adam-salma-demo';
-const cfg=window.NOVA_SUPABASE_CONFIG||{};
-const ready=!!(window.supabase?.createClient&&cfg.url&&cfg.anonKey);
-const sb=ready?window.supabase.createClient(cfg.url,cfg.anonKey):null;
-const $=id=>document.getElementById(id);
-const fields=['groom','bride','dateISO','dateLabel','time','time24','venue','city','message'];
-let loadedData=null;
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding — محرر آدم وسلمى</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f0e7;color:#51432f;font-family:"El Messiri",sans-serif}header{background:#25291f;color:#f3e8d2;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}header b{font:25px "Aref Ruqaa"}a{color:inherit}.wrap{max-width:900px;margin:25px auto;padding:0 14px}.panel{background:#fffdf8;border:1px solid #e4dac8;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 28px #5c48200b}h1{font:34px "Aref Ruqaa";margin:0 0 5px}h2{font-size:20px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;font-size:13px;color:#8b7758;margin-bottom:5px}input,textarea,select{width:100%;padding:11px;border:1px solid #ded4c2;border-radius:9px;background:#fff;color:#433827;font:14px "El Messiri"}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 18px;background:#92703c;color:#fff;font:600 14px "El Messiri";cursor:pointer}.btn.alt{background:#e9dfce;color:#604a2b}.hint,.status{font-size:12px;line-height:1.8;color:#92836c}.status{margin-top:10px;white-space:pre-wrap}.galleryList{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-top:14px}.galleryItem{border:1px solid #e4dac8;border-radius:10px;overflow:hidden;background:#f7f1e7}.galleryItem img{width:100%;height:125px;object-fit:cover;display:block}.galleryItem button{width:100%;border:0;padding:7px;background:#eee1d2;color:#7d3d3d;font:12px "El Messiri"}@media(max-width:620px){.grid{grid-template-columns:1fr}header{gap:10px}header b{font-size:20px}}</style></head><body>
+<header><b>Nova Wedding · Adam & Salma</b><a href="index.html">لوحة التحكم</a></header><main class="wrap"><h1>محرر دعوة آدم وسلمى</h1><p class="hint">عدّل بيانات الدعوة والموقع ومعرض الصور والخطوط. التصميم والفيديو والأنيميشن يظلون كما هم.</p>
+<section class="panel"><h2>تسجيل دخول الإدارة</h2><div class="grid"><div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="بريد حساب الإدارة"></div><div><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الإدارة"></div></div><div class="actions" style="margin-top:12px"><button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn alt" id="loadBtn">تحميل بيانات الدعوة</button></div><div class="status" id="authStatus">سجّل الدخول بحساب الإدارة المستخدم في نظام النشر.</div></section>
+<section class="panel"><h2>بيانات المناسبة والموقع</h2><div class="grid"><div><label for="groom">اسم العريس</label><input id="groom"></div><div><label for="bride">اسم العروس</label><input id="bride"></div><div><label for="dateISO">التاريخ الفعلي</label><input id="dateISO" type="date"></div><div><label for="dateLabel">التاريخ الظاهر في الدعوة</label><input id="dateLabel"></div><div><label for="time">وقت المناسبة</label><input id="time"></div><div><label for="time24">الوقت للحساب التنازلي (24 ساعة)</label><input id="time24" type="time"></div><div><label for="venue">اسم القاعة</label><input id="venue"></div><div><label for="city">المدينة / العنوان</label><input id="city"></div><div style="grid-column:1/-1"><label for="mapUrl">رابط الموقع على Google Maps</label><input id="mapUrl" type="url" placeholder="https://maps.google.com/..."></div><div style="grid-column:1/-1"><label for="message">رسالة الدعوة</label><textarea id="message" rows="3"></textarea></div></div></section>
+<section class="panel"><h2>الخطوط</h2><div class="grid"><div><label for="nameFont">خط أسماء العروسين</label><select id="nameFont"><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Cairo">Cairo</option></select></div><div><label for="headingFont">خط عناوين الأقسام</label><select id="headingFont"><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Cairo">Cairo</option></select></div></div><p class="hint">الخطوط تؤثر على أسماء العروسين وعناوين الأقسام في المعاينة.</p></section>
+<section class="panel"><h2>معرض الصور</h2><label for="galleryFiles">إضافة صور للمعرض (يمكن اختيار أكثر من صورة)</label><input id="galleryFiles" type="file" accept="image/*" multiple><p class="hint">تُرفع الصور إلى مساحة تخزين الدعوة. الحد الأقصى 8 صور إجمالاً، وحجم الصورة الواحدة 8MB.</p><div class="galleryList" id="galleryList"></div><div class="status" id="galleryStatus">لم يتم تحميل صور المعرض بعد.</div></section>
+<section class="panel"><div class="actions"><button class="btn" id="saveBtn">حفظ وتحديث الدعوة المنشورة</button><button class="btn alt" id="previewBtn">فتح المعاينة</button></div><div class="status" id="saveStatus">لم يتم تحميل بيانات الدعوة بعد.</div></section>
+<section class="panel"><h2>رابط المشاركة</h2><input id="shareUrl" readonly><div class="actions" style="margin-top:10px"><button class="btn alt" id="copyBtn">نسخ الرابط</button></div><p class="hint">أي تعديل يتم حفظه هنا يظهر على نفس رابط الدعوة.</p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="template-02/supabase-config.js"></script><script>
+(()=>{'use strict';
+const SLUG='adam-salma-demo',MAX_GALLERY=8,MAX_FILE=8*1024*1024,cfg=window.NOVA_SUPABASE_CONFIG||{},ready=!!(window.supabase?.createClient&&cfg.url&&cfg.anonKey),sb=ready?window.supabase.createClient(cfg.url,cfg.anonKey):null,$=id=>document.getElementById(id);
+const fields=['groom','bride','dateISO','dateLabel','time','time24','venue','city','mapUrl','message','nameFont','headingFont'];let loadedData=null,gallery=[];
 function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?'#a33':'#718064'}
-function setForm(d){fields.forEach(k=>$(k).value=d[k]??'')}
-function getForm(){const d={...(loadedData||{})};fields.forEach(k=>d[k]=$(k).value.trim());d.projectTitle=d.groom+' & '+d.bride;return d}
-async function load(){
- if(!sb){status('authStatus','إعدادات Supabase غير مكتملة.',true);return}
- const {data,error}=await sb.from('invitations').select('slug,template_id,data,status').eq('slug',SLUG).maybeSingle();
- if(error)throw error;
- if(!data)throw new Error('لم يتم العثور على الدعوة. تأكد من أن حساب الإدارة يملك هذا السجل.');
- loadedData=data.data||{};setForm(loadedData);
- $('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;
- status('saveStatus','تم تحميل بيانات الدعوة الحالية بنجاح.');
-}
-$('loginBtn').addEventListener('click',async()=>{
- if(!sb){status('authStatus','إعدادات Supabase غير مكتملة.',true);return}
- const email=$('email').value.trim(),password=$('password').value;
- if(!email||!password){status('authStatus','أدخل البريد الإلكتروني وكلمة المرور.',true);return}
- status('authStatus','جارٍ تسجيل الدخول...');
- const {error}=await sb.auth.signInWithPassword({email,password});
- if(error){status('authStatus','فشل تسجيل الدخول: '+error.message,true);return}
- status('authStatus','تم تسجيل الدخول بنجاح. جارٍ تحميل الدعوة...');
- try{await load();status('authStatus','تم تسجيل الدخول وتحميل الدعوة.')}catch(e){status('authStatus','تعذر تحميل الدعوة: '+e.message,true)}
-});
-$('loadBtn').addEventListener('click',async()=>{
- try{const {data}=await sb.auth.getSession();if(!data.session){status('authStatus','سجّل الدخول أولاً.',true);return}await load()}
- catch(e){status('saveStatus','تعذر التحميل: '+e.message,true)}
-});
-$('saveBtn').addEventListener('click',async()=>{
- try{
-  const {data}=await sb.auth.getSession();if(!data.session){status('saveStatus','سجّل الدخول أولاً.',true);return}
-  if(!loadedData){await load()}
-  const next=getForm();
-  const {error}=await sb.from('invitations').update({data:next,status:'published',updated_at:new Date().toISOString()}).eq('slug',SLUG);
-  if(error)throw error;
-  loadedData=next;
-  status('saveStatus','تم حفظ التعديلات وتحديث الدعوة المنشورة بنجاح.');
- }catch(e){status('saveStatus','فشل الحفظ: '+(e.message||String(e)),true)}
-});
+function setForm(d){fields.forEach(k=>$(k).value=d[k]??((k==='nameFont'||k==='headingFont')?'Aref Ruqaa':''));gallery=Array.isArray(d.gallery)?[...d.gallery]:[];renderGallery()}
+function getForm(){const d={...(loadedData||{})};fields.forEach(k=>d[k]=$(k).value.trim());d.gallery=[...gallery];d.projectTitle=d.groom+' & '+d.bride;return d}
+function renderGallery(){const root=$('galleryList');root.innerHTML='';gallery.forEach((url,index)=>{const item=document.createElement('div');item.className='galleryItem';const img=document.createElement('img');img.src=url;img.alt='صورة المعرض '+(index+1);const btn=document.createElement('button');btn.type='button';btn.textContent='حذف الصورة';btn.addEventListener('click',()=>{gallery.splice(index,1);renderGallery();status('galleryStatus','تمت إزالة الصورة من القائمة. اضغط حفظ لتأكيد التعديل.')});item.append(img,btn);root.appendChild(item)});status('galleryStatus',gallery.length+' / '+MAX_GALLERY+' صور في المعرض')}
+async function load(){if(!sb)throw new Error('إعدادات Supabase غير مكتملة.');const {data,error}=await sb.from('invitations').select('slug,template_id,data,status').eq('slug',SLUG).maybeSingle();if(error)throw error;if(!data)throw new Error('لم يتم العثور على الدعوة.');loadedData=data.data||{};setForm(loadedData);$('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;status('saveStatus','تم تحميل بيانات الدعوة الحالية بنجاح.')}
+$('loginBtn').addEventListener('click',async()=>{if(!sb){status('authStatus','إعدادات Supabase غير مكتملة.',true);return}const email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('authStatus','أدخل البريد الإلكتروني وكلمة المرور.',true);return}status('authStatus','جارٍ تسجيل الدخول...');const {error}=await sb.auth.signInWithPassword({email,password});if(error){status('authStatus','فشل تسجيل الدخول: '+error.message,true);return}status('authStatus','تم تسجيل الدخول. جارٍ تحميل الدعوة...');try{await load();status('authStatus','تم تسجيل الدخول وتحميل الدعوة.')}catch(e){status('authStatus','تعذر تحميل الدعوة: '+e.message,true)}});
+$('loadBtn').addEventListener('click',async()=>{try{const {data}=await sb.auth.getSession();if(!data.session){status('authStatus','سجّل الدخول أولاً.',true);return}await load()}catch(e){status('saveStatus','تعذر التحميل: '+e.message,true)}});
+$('galleryFiles').addEventListener('change',()=>{const files=[...$('galleryFiles').files];if(gallery.length+files.length>MAX_GALLERY){status('galleryStatus','الحد الأقصى '+MAX_GALLERY+' صور.',true);$('galleryFiles').value='';return}const tooLarge=files.find(f=>f.size>MAX_FILE);if(tooLarge){status('galleryStatus','الصورة '+tooLarge.name+' أكبر من 8MB.',true);$('galleryFiles').value='';return}status('galleryStatus',files.length+' صور جاهزة للرفع عند الضغط على حفظ.')});
+async function uploadGallery(){const files=[...$('galleryFiles').files];if(!files.length)return;for(let i=0;i<files.length;i++){const file=files[i],ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=SLUG+'/gallery/'+Date.now()+'-'+i+'.'+ext;const {error}=await sb.storage.from('invitation-media').upload(path,file,{upsert:false,contentType:file.type||'image/jpeg',cacheControl:'3600'});if(error)throw error;const {data}=sb.storage.from('invitation-media').getPublicUrl(path);gallery.push(data.publicUrl);status('galleryStatus','تم رفع '+(i+1)+' من '+files.length+' صور...')} $('galleryFiles').value='';renderGallery()}
+$('saveBtn').addEventListener('click',async()=>{try{const {data}=await sb.auth.getSession();if(!data.session){status('saveStatus','سجّل الدخول أولاً.',true);return}if(!loadedData)await load();await uploadGallery();const next=getForm();const {error}=await sb.from('invitations').update({data:next,status:'published',updated_at:new Date().toISOString()}).eq('slug',SLUG);if(error)throw error;loadedData=next;status('saveStatus','تم حفظ البيانات والموقع والخطوط ومعرض الصور وتحديث الدعوة.')}catch(e){status('saveStatus','فشل الحفظ: '+(e.message||String(e)),true)}});
 $('previewBtn').addEventListener('click',()=>window.open('preview.html?invite='+encodeURIComponent(SLUG),'_blank'));
-$('copyBtn').addEventListener('click',async()=>{
- const value=$('shareUrl').value;if(!value){status('saveStatus','حمّل بيانات الدعوة أولاً.',true);return}
- try{await navigator.clipboard.writeText(value);status('saveStatus','تم نسخ رابط الدعوة.')}
- catch(e){$('shareUrl').select();document.execCommand('copy');status('saveStatus','تم نسخ الرابط.')}
-});
-$('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;
-if(!ready)status('authStatus','تعذر تهيئة Supabase. راجع إعدادات الاتصال.',true);
+$('copyBtn').addEventListener('click',async()=>{const value=$('shareUrl').value;if(!value){status('saveStatus','حمّل بيانات الدعوة أولاً.',true);return}try{await navigator.clipboard.writeText(value);status('saveStatus','تم نسخ الرابط.')}catch(e){$('shareUrl').select();document.execCommand('copy');status('saveStatus','تم نسخ الرابط.')}});
+$('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;if(!ready)status('authStatus','تعذر تهيئة Supabase. راجع إعدادات الاتصال.',true);
 })();
-</script>
-</body></html>
+</script></body></html>
