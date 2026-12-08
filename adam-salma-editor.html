@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding — محرر آدم وسلمى</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e7;color:#51432f;font-family:"El Messiri",sans-serif}
+header{background:#25291f;color:#f3e8d2;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+header b{font:25px "Aref Ruqaa"}a{color:inherit}.wrap{max-width:850px;margin:25px auto;padding:0 14px}
+.panel{background:#fffdf8;border:1px solid #e4dac8;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 28px #5c48200b}
+h1{font:34px "Aref Ruqaa";margin:0 0 5px}h2{font-size:20px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;color:#8b7758;margin-bottom:5px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ded4c2;border-radius:9px;background:#fff;color:#433827;font:14px "El Messiri"}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 18px;background:#92703c;color:#fff;font:600 14px "El Messiri";cursor:pointer}
+.btn.alt{background:#e9dfce;color:#604a2b}.hint,.status{font-size:12px;line-height:1.8;color:#92836c}.status{margin-top:10px;white-space:pre-wrap}
+@media(max-width:620px){.grid{grid-template-columns:1fr}header{gap:10px}header b{font-size:20px}}
+</style></head>
+<body>
+<header><b>Nova Wedding · Adam & Salma</b><a href="index.html">لوحة التحكم</a></header>
+<main class="wrap">
+<h1>محرر دعوة آدم وسلمى</h1><p class="hint">تعديل بيانات الدعوة المنشورة. التصميم والفيديو والأنيميشن يظلون كما هم؛ المحرر يغيّر المحتوى فقط.</p>
+<section class="panel">
+<h2>تسجيل دخول الإدارة</h2>
+<div class="grid">
+<div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="بريد حساب الإدارة"></div>
+<div><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الإدارة"></div>
+</div>
+<div class="actions" style="margin-top:12px"><button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn alt" id="loadBtn">تحميل بيانات الدعوة</button></div>
+<div class="status" id="authStatus">سجّل الدخول بحساب الإدارة المستخدم في نظام النشر.</div>
+</section>
+<section class="panel">
+<h2>بيانات المناسبة</h2>
+<div class="grid">
+<div><label for="groom">اسم العريس</label><input id="groom"></div>
+<div><label for="bride">اسم العروس</label><input id="bride"></div>
+<div><label for="dateISO">التاريخ الفعلي</label><input id="dateISO" type="date"></div>
+<div><label for="dateLabel">التاريخ الظاهر في الدعوة</label><input id="dateLabel"></div>
+<div><label for="time">وقت المناسبة</label><input id="time"></div>
+<div><label for="time24">الوقت للحساب التنازلي (24 ساعة)</label><input id="time24" type="time"></div>
+<div><label for="venue">القاعة</label><input id="venue"></div>
+<div><label for="city">المدينة</label><input id="city"></div>
+<div class="full"><label for="message">رسالة الدعوة</label><textarea id="message" rows="3"></textarea></div>
+</div>
+<div class="actions" style="margin-top:15px"><button class="btn" id="saveBtn">حفظ وتحديث الدعوة المنشورة</button><button class="btn alt" id="previewBtn">فتح المعاينة</button></div>
+<div class="status" id="saveStatus">لم يتم تحميل بيانات الدعوة بعد.</div>
+</section>
+<section class="panel">
+<h2>رابط المشاركة</h2><input id="shareUrl" readonly>
+<div class="actions" style="margin-top:10px"><button class="btn alt" id="copyBtn">نسخ الرابط</button></div>
+<p class="hint">أي تعديل يتم حفظه هنا يظهر على نفس رابط الدعوة، ولا ينشئ رابطًا جديدًا.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="template-02/supabase-config.js"></script>
+<script>
+(()=>{
+'use strict';
+const SLUG='adam-salma-demo';
+const cfg=window.NOVA_SUPABASE_CONFIG||{};
+const ready=!!(window.supabase?.createClient&&cfg.url&&cfg.anonKey);
+const sb=ready?window.supabase.createClient(cfg.url,cfg.anonKey):null;
+const $=id=>document.getElementById(id);
+const fields=['groom','bride','dateISO','dateLabel','time','time24','venue','city','message'];
+let loadedData=null;
+function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?'#a33':'#718064'}
+function setForm(d){fields.forEach(k=>$(k).value=d[k]??'')}
+function getForm(){const d={...(loadedData||{})};fields.forEach(k=>d[k]=$(k).value.trim());d.projectTitle=d.groom+' & '+d.bride;return d}
+async function load(){
+ if(!sb){status('authStatus','إعدادات Supabase غير مكتملة.',true);return}
+ const {data,error}=await sb.from('invitations').select('slug,template_id,data,status').eq('slug',SLUG).maybeSingle();
+ if(error)throw error;
+ if(!data)throw new Error('لم يتم العثور على الدعوة. تأكد من أن حساب الإدارة يملك هذا السجل.');
+ loadedData=data.data||{};setForm(loadedData);
+ $('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;
+ status('saveStatus','تم تحميل بيانات الدعوة الحالية بنجاح.');
+}
+$('loginBtn').addEventListener('click',async()=>{
+ if(!sb){status('authStatus','إعدادات Supabase غير مكتملة.',true);return}
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){status('authStatus','أدخل البريد الإلكتروني وكلمة المرور.',true);return}
+ status('authStatus','جارٍ تسجيل الدخول...');
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){status('authStatus','فشل تسجيل الدخول: '+error.message,true);return}
+ status('authStatus','تم تسجيل الدخول بنجاح. جارٍ تحميل الدعوة...');
+ try{await load();status('authStatus','تم تسجيل الدخول وتحميل الدعوة.')}catch(e){status('authStatus','تعذر تحميل الدعوة: '+e.message,true)}
+});
+$('loadBtn').addEventListener('click',async()=>{
+ try{const {data}=await sb.auth.getSession();if(!data.session){status('authStatus','سجّل الدخول أولاً.',true);return}await load()}
+ catch(e){status('saveStatus','تعذر التحميل: '+e.message,true)}
+});
+$('saveBtn').addEventListener('click',async()=>{
+ try{
+  const {data}=await sb.auth.getSession();if(!data.session){status('saveStatus','سجّل الدخول أولاً.',true);return}
+  if(!loadedData){await load()}
+  const next=getForm();
+  const {error}=await sb.from('invitations').update({data:next,status:'published',updated_at:new Date().toISOString()}).eq('slug',SLUG);
+  if(error)throw error;
+  loadedData=next;
+  status('saveStatus','تم حفظ التعديلات وتحديث الدعوة المنشورة بنجاح.');
+ }catch(e){status('saveStatus','فشل الحفظ: '+(e.message||String(e)),true)}
+});
+$('previewBtn').addEventListener('click',()=>window.open('preview.html?invite='+encodeURIComponent(SLUG),'_blank'));
+$('copyBtn').addEventListener('click',async()=>{
+ const value=$('shareUrl').value;if(!value){status('saveStatus','حمّل بيانات الدعوة أولاً.',true);return}
+ try{await navigator.clipboard.writeText(value);status('saveStatus','تم نسخ رابط الدعوة.')}
+ catch(e){$('shareUrl').select();document.execCommand('copy');status('saveStatus','تم نسخ الرابط.')}
+});
+$('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;
+if(!ready)status('authStatus','تعذر تهيئة Supabase. راجع إعدادات الاتصال.',true);
+})();
+</script>
+</body></html>
