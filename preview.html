@@ -48,6 +48,45 @@ footer{text-align:center;padding:45px 20px;background:#efe3d1;color:#9a805d;font
 .theme-classic .sectionTitle,.theme-classic .names{color:#9c7948}
 .theme-classic .goldBtn{background:linear-gradient(135deg,#d7c08f,#8e6a37)}
 
+
+/* Adam & Salma refinement: balanced name lockup and cinematic section reveals. */
+.heroNames{
+ display:flex;align-items:baseline;justify-content:center;flex-wrap:nowrap;
+ gap:clamp(2px,.8vw,9px);white-space:nowrap;
+ font-size:clamp(55px,14.8vw,101px);line-height:1.28;
+ letter-spacing:0;text-wrap:nowrap;
+}
+.heroNamePart{display:inline-block;flex:0 1 auto}
+.heroAmp{
+ flex:0 0 auto;font-size:.48em;line-height:1;color:#e8c57e;
+ margin:0 .06em;transform:translateY(-.06em);
+ text-shadow:0 2px 12px #24180f88;
+}
+.heroVideo{transform:scale(1.07) translateY(var(--parallax-y,0px));will-change:transform}
+.heroContent{opacity:1}
+main.page-enter .heroContent{animation:heroContentReveal 1.15s cubic-bezier(.2,.72,.22,1) both}
+@keyframes heroContentReveal{
+ from{opacity:0;transform:translateY(20px);filter:blur(7px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.motion-section .motion-item{
+ opacity:0;transform:translate3d(0,26px,0);filter:blur(5px);
+ transition:opacity .85s ease,transform .9s cubic-bezier(.2,.72,.22,1),filter .85s ease;
+ transition-delay:var(--motion-delay,0ms);
+}
+.motion-section.is-visible .motion-item{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+main > section.content:first-of-type{
+ background:linear-gradient(180deg,#f4eadb 0%,#fffaf2 58%,#efe2cf 100%);
+}
+@media(max-width:380px){
+ .heroNames{font-size:clamp(49px,13.8vw,58px);gap:1px}
+ .heroAmp{font-size:.44em}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .heroContent,.motion-section .motion-item{animation:none!important;transition:none!important;filter:none!important;transform:none!important;opacity:1!important}
+}
+
 </style></head>
 <body>
 <div class="intro" id="intro">
@@ -64,7 +103,7 @@ footer{text-align:center;padding:45px 20px;background:#efe3d1;color:#9a805d;font
   <div class="heroContent">
    <div class="heroBism">بسم الله الرحمن الرحيم</div>
    <div class="heroOrnament" aria-hidden="true">✧ ─── ❖ ─── ✧</div>
-   <h1 class="heroNames"><span id="heroGroom">آدم</span><span class="heroAmp"> &amp; </span><span id="heroBride">سلمى</span></h1>
+   <h1 class="heroNames" aria-label="آدم وسلمى"><span class="heroNamePart" id="heroGroom">آدم</span><span class="heroAmp" aria-hidden="true">&amp;</span><span class="heroNamePart" id="heroBride">سلمى</span></h1>
    <p class="heroInvite">يتشرفان بدعوتكم لمشاركتهما<br>فرحة العمر</p>
    <div class="heroOrnament" aria-hidden="true">✧ ─── ◇ ─── ✧</div>
    <div class="heroMeta"><span class="heroMetaIcon">▦</span><span id="heroDateLabel">يوم الجمعة، 20 تشرين الثاني 2026</span></div>
@@ -221,6 +260,29 @@ function drawIntroFrame(index){
  const dw=im.width*scale,dh=im.height*scale;
  introCtx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
 }
+function initInvitationMotion(){
+ const sections=[...document.querySelectorAll('main > section.content .sectionInner')];
+ sections.forEach(inner=>{
+  inner.classList.add('motion-section');
+  [...inner.children].forEach((item,index)=>{
+   item.classList.add('motion-item');
+   item.style.setProperty('--motion-delay',Math.min(index*115,460)+'ms');
+  });
+ });
+ if(!('IntersectionObserver' in window)){
+  sections.forEach(inner=>inner.classList.add('is-visible'));
+  return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-visible');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
+ sections.forEach(inner=>observer.observe(inner));
+}
 function finishIntro(){
  const intro=document.getElementById('intro');
  const wedding=document.getElementById('wedding');
@@ -230,6 +292,8 @@ function finishIntro(){
  setTimeout(()=>{
   intro.style.display='none';
   wedding.style.display='block';
+  wedding.classList.add('page-enter');
+  initInvitationMotion();
   if(heroVideo){const play=heroVideo.play();if(play&&play.catch)play.catch(()=>{});}
   window.scrollTo(0,0);
  },1000);
