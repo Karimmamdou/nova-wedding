@@ -151,29 +151,12 @@ if(window.gsap && window.ScrollTrigger){
     gsap.to(heroContent,{y:mobile?-18:-34,ease:'none',
       scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:0.7,invalidateOnRefresh:true}
     });
-    // Phase 3 — animated timeline: draw the line and reveal each event in sequence.
+    // Phase 3 — animated timeline: draw the guide and reveal each milestone.
     const timeline=document.getElementById('timeline');
     const timelineSection=document.getElementById('timelineSection');
     if(timeline && timelineSection && !timelineSection.classList.contains('hidden-section')){
       const events=Array.from(timeline.querySelectorAll('.event'));
       if(events.length){
-        const timelineMotion=gsap.timeline({
-          scrollTrigger:{trigger:timeline,start:'top 78%',end:()=>'+='+Math.max(260,events.length*105),scrub:0.65,invalidateOnRefresh:true}
-        });
-        timelineMotion.to(timeline,{ '--timeline-progress':1,duration:0.01 },0);
-        timelineMotion.fromTo(timeline,{},{duration:0.01},0);
-        gsap.fromTo(timeline,{},{scrollTrigger:{trigger:timeline,start:'top 78%',once:true},duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        // Draw the vertical guide with the same scroll progress as the milestones.
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        // Animate event content independently so the existing section reveal remains intact.
         gsap.fromTo(events,{autoAlpha:0,y:mobile?16:22},{autoAlpha:1,y:0,duration:0.8,stagger:0.22,ease:'power2.out',
           scrollTrigger:{trigger:timeline,start:'top 78%',once:true,invalidateOnRefresh:true}
         });
@@ -183,10 +166,6 @@ if(window.gsap && window.ScrollTrigger){
             scrollTrigger:{trigger:timeline,start:'top 78%',once:true,invalidateOnRefresh:true}
           }
         );
-        gsap.fromTo(timeline,{},{duration:0.01});
-        gsap.to(timeline,{duration:0.01,scrollTrigger:{trigger:timeline,start:'top 78%',end:'bottom 55%',scrub:0.65}});
-        gsap.fromTo(timeline,{},{duration:0.01});
-        // CSS pseudo-element line is animated via a dedicated proxy tween.
         const lineProgress={value:0};
         gsap.to(lineProgress,{value:1,ease:'none',scrollTrigger:{trigger:timeline,start:'top 78%',end:'bottom 55%',scrub:0.65,
           onUpdate:self=>timeline.style.setProperty('--line-scale',self.progress)
