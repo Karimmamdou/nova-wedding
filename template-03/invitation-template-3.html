@@ -205,6 +205,19 @@ if(window.gsap && window.ScrollTrigger){
         }
       }
     }
+    // Phase 5 — elegant section transitions: a soft color-matched curtain lifts as each layer enters.
+    gsap.utils.toArray('main .layer').forEach(section=>{
+      if(section.classList.contains('hidden-section')) return;
+      const curtain=document.createElement('div');
+      curtain.setAttribute('aria-hidden','true');
+      curtain.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;transform-origin:top center;border-radius:inherit;';
+      curtain.style.backgroundColor=getComputedStyle(section).backgroundColor;
+      section.insertBefore(curtain,section.firstChild);
+      gsap.fromTo(curtain,{scaleY:1},{scaleY:0,duration:1.05,ease:'power2.inOut',
+        scrollTrigger:{trigger:section,start:mobile?'top 92%':'top 88%',once:true,invalidateOnRefresh:true},
+        onComplete:()=>curtain.remove()
+      });
+    });
     // Keep the existing section reveal, without changing section layout or editor data.
     gsap.utils.toArray('.layer').forEach(section=>{
       if(section.classList.contains('hidden-section')) return;
