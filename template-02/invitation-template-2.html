@@ -88,8 +88,21 @@ const sequenceURL=/^(?:\.\/)?assets\/intro-sequence\.mp4(?:\?.*)?$/.test(configu
  ? configuredSequenceURL.split('?')[0]+'?v=20261208-1'
  : configuredSequenceURL;
 const openButton=document.getElementById('openInviteButton');
-if(introMode==='sequence'){sequence.src=sequenceURL;sequence.poster='assets/intro-poster.jpg'}
-else{sequence.style.display='none';introPoster.style.display='none'}
+if(introMode==='sequence'){
+ // Use the new intro video itself as the opening cover; do not show the stale poster image.
+ introPoster.style.display='none';
+ sequence.removeAttribute('poster');
+ sequence.src=sequenceURL;
+ sequence.style.display='block';
+ sequence.muted=true;
+ sequence.playsInline=true;
+ sequence.preload='auto';
+ sequence.load();
+ sequence.addEventListener('loadeddata',()=>{
+  sequence.pause();
+  try{sequence.currentTime=0}catch(e){}
+ },{once:true});
+}else{sequence.style.display='none';introPoster.style.display='none'}
 const introButtonText=val('introButtonText','CLICK HERE TO OPEN');openButton.textContent=introButtonText;
 const musicEl=document.getElementById('music');
 const soundBtn=document.getElementById('soundBtn');
@@ -103,7 +116,8 @@ function openInvite(){
  startMusic();
  if(introMode==='sequence'&&sequenceURL){
   sequence.style.display='block';introPoster.style.display='none';copy.style.display='none';
-  sequence.currentTime=0;
+  sequence.pause();
+  try{sequence.currentTime=0}catch(e){}
   const playPromise=sequence.play();
   if(playPromise&&playPromise.catch)playPromise.catch(()=>{finishIntro()});
   sequence.onended=finishIntro;
