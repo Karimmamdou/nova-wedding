@@ -667,7 +667,7 @@
         img.alt=item.alt||item.title||"Wedding memory";img.loading="lazy";
         img.onload=()=>{img.classList.add("is-loaded");placeholder.hidden=true;};
         img.onerror=()=>{img.remove();};
-        img.src=/^https?:\\/\\//i.test(item.image)?item.image:(item.image.startsWith("assets/")?item.image:"assets/gallery/"+item.image);
+        img.src=(item.image.startsWith("https://")||item.image.startsWith("http://"))?item.image:(item.image.startsWith("assets/")?item.image:"assets/gallery/"+item.image);
         figure.append(img);
       }
       const copy=document.createElement("div");copy.className="photo-story__copy";
