@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eee2d8"><title>Nova Wedding — Lavender Editor</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../template-02/supabase-config.js"></script>
 <style>
 :root{--paper:#f3e9e0;--ink:#503b55;--muted:#88768b;--line:#e7d9d0;--accent:#80658a;--white:#fffdfa}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
@@ -48,6 +49,20 @@ textarea{resize:vertical;min-height:90px}
 <header><div class="brand">Nova Wedding · Lavender Editor</div><div class="toolbar" style="margin:0">
 <a href="template-09-lavender.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
 <button type="button" onclick="saveData()">حفظ</button></div></header>
+<section id="cloudPanel" style="max-width:1120px;margin:14px auto 0;padding:0 14px">
+ <div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end">
+  <div><label for="cloudSlug">كود الدعوة (Slug)</label><input id="cloudSlug" value="lavender-demo" autocomplete="off"></div>
+  <div><label for="cloudEmail">بريد حساب الإدارة</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div>
+  <div><label for="cloudPassword">كلمة المرور</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور Supabase"></div>
+  <div class="toolbar" style="margin:0">
+   <button id="cloudLogin" type="button">تسجيل الدخول</button>
+   <button id="cloudLoad" class="secondary" type="button">تحميل من Supabase</button>
+   <button id="cloudDraft" type="button">حفظ كمسودة</button>
+   <button id="cloudPublish" type="button">نشر الدعوة</button>
+  </div>
+  <div class="full" style="grid-column:1/-1"><div id="cloudStatus" class="status">سجّل الدخول بحساب الإدارة لتحميل الدعوة أو حفظها ونشرها على Supabase.</div><a id="cloudPublicLink" href="#" target="_blank" style="display:none;color:#80658a;word-break:break-all">رابط الدعوة المنشورة</a></div>
+ </div>
+</section>
 <main>
 <section class="panel" style="grid-column:1">
   <h1>Typography — التحكم في الخطوط</h1>
@@ -471,4 +486,58 @@ function resetFontSettings(){
 });
 loadFontOptions();
 
-</script></body></html>
+
+<script>
+(()=>{
+ const cfg=window.NOVA_SUPABASE_CONFIG||{};
+ if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){$("cloudStatus").textContent="تعذر تحميل إعدادات Supabase.";return;}
+ const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+ const KEYS={
+  sectionTwo:"nova_template09_section02_v1",
+  timeline:"nova_template09_timeline_v1",
+  eventDetails:"nova_template09_event_details_v1",
+  gallery:"nova_template09_gallery_v1",
+  rsvp:"nova_template09_rsvp_v1",
+  visibility:"nova_template09_visibility_v1",
+  fonts:"nova_template09_fonts_v1"
+ };
+ const status=(msg,bad=false)=>{const n=$("cloudStatus");n.textContent=msg;n.style.color=bad?"#b54747":"#6f7c62"};
+ const slug=()=>$("cloudSlug").value.trim().toLowerCase();
+ const collectCloudData=()=>Object.fromEntries(Object.entries(KEYS).map(([k,key])=>{let value={};try{value=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}return [k,value]}));
+ const setCloudData=data=>Object.entries(KEYS).forEach(([k,key])=>{if(data&&data[k]!==undefined)localStorage.setItem(key,JSON.stringify(data[k]))});
+ const showLink=()=>{const url=new URL("template-09-lavender.html",location.href);url.searchParams.set("invite",slug());$("cloudPublicLink").href=url.href;$("cloudPublicLink").textContent=url.href;$("cloudPublicLink").style.display="inline-block"};
+ const restoreSlug=localStorage.getItem("nova_template09_active_slug");if(restoreSlug)$("cloudSlug").value=restoreSlug;showLink();
+ $("cloudSlug").addEventListener("input",showLink);
+ $("cloudLogin").addEventListener("click",async()=>{
+  const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+  if(!email||!password){status("أدخل البريد الإلكتروني وكلمة المرور.",true);return}
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  if(error){status("فشل تسجيل الدخول: "+error.message,true);return}
+  status("تم تسجيل الدخول بنجاح. يمكنك تحميل الدعوة أو حفظها.");
+ });
+ $("cloudLoad").addEventListener("click",async()=>{
+  try{
+   if(!slug())throw new Error("أدخل كود الدعوة أولاً.");
+   const {data:sessionData}=await sb.auth.getSession();if(!sessionData.session)throw new Error("سجّل الدخول أولاً.");
+   const {data,error}=await sb.from("invitations").select("slug,template_id,data,status").eq("slug",slug()).eq("template_id","template-09").maybeSingle();
+   if(error)throw error;if(!data)throw new Error("لا توجد دعوة Lavender بهذا الكود في Supabase.");
+   setCloudData(data.data);localStorage.setItem("nova_template09_active_slug",slug());
+   status("تم تحميل بيانات الدعوة. جاري تحديث المحرر...");location.reload();
+  }catch(e){status(e.message||"تعذر تحميل الدعوة.",true)}
+ });
+ async function saveCloud(state){
+  try{
+   if(!slug())throw new Error("أدخل كود الدعوة أولاً.");
+   const {data:sessionData,error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;
+   const user=sessionData.session?.user;if(!user)throw new Error("سجّل الدخول بحساب الإدارة أولاً.");
+   const payload={slug:slug(),template_id:"template-09",owner_id:user.id,data:collectCloudData(),status:state,updated_at:new Date().toISOString()};
+   const {error}=await sb.from("invitations").upsert(payload,{onConflict:"slug"});if(error)throw error;
+   localStorage.setItem("nova_template09_active_slug",slug());showLink();
+   status(state==="published"?"تم حفظ الدعوة ونشرها على Supabase بنجاح.":"تم حفظ الدعوة كمسودة على Supabase.");
+  }catch(e){status(e.message||"تعذر الحفظ على Supabase.",true)}
+ }
+ $("cloudDraft").addEventListener("click",()=>saveCloud("draft"));
+ $("cloudPublish").addEventListener("click",()=>saveCloud("published"));
+})();
+</script>
+</body></html>
