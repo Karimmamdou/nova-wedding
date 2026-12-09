@@ -60,7 +60,7 @@ textarea{resize:vertical;min-height:90px}
    <button id="cloudDraft" type="button">حفظ كمسودة</button>
    <button id="cloudPublish" type="button">نشر الدعوة</button>
   </div>
-  <div class="full" style="grid-column:1/-1"><div id="cloudStatus" class="status">سجّل الدخول بحساب الإدارة لتحميل الدعوة أو حفظها ونشرها على Supabase.</div><a id="cloudPublicLink" href="#" target="_blank" style="display:none;color:#80658a;word-break:break-all">رابط الدعوة المنشورة</a></div>
+  <div class="full" style="grid-column:1/-1"><div id="cloudStatus" class="status" aria-live="polite">سجّل الدخول بحساب الإدارة لتحميل الدعوة أو حفظها ونشرها على Supabase.</div><div id="cloudLinkWrap" style="display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbf7f2"><strong style="display:block;margin-bottom:7px">رابط الدعوة</strong><a id="cloudPublicLink" href="#" target="_blank" rel="noopener" style="color:#80658a;word-break:break-all"></a><div class="toolbar"><button id="cloudOpenLink" class="secondary" type="button">فتح الدعوة المنشورة</button><button id="cloudCopyLink" class="secondary" type="button">نسخ الرابط</button></div></div></div>
  </div>
 </section>
 <main>
@@ -198,6 +198,7 @@ textarea{resize:vertical;min-height:90px}
 <iframe id="preview" src="template-09-lavender.html?preview=1" title="Lavender invitation preview"></iframe></aside>
 </main>
 <script>
+const $=id=>document.getElementById(id);
 const COUPLE_NAMES_KEY="nova_template09_couple_names_v1";
 const DEFAULT_COUPLE_NAMES={brideName:"Karim",groomName:"Sofia",heroDate:"22ND NOVEMBER 2027"};
 function loadCoupleNames(){try{return {...DEFAULT_COUPLE_NAMES,...JSON.parse(localStorage.getItem(COUPLE_NAMES_KEY)||"{}")}}catch(e){return {...DEFAULT_COUPLE_NAMES}}}
@@ -216,7 +217,6 @@ const DEFAULT_DATA={
  countdownSubtitle:"The countdown to our forever begins",
  date:"2027-11-22T18:00"
 };
-const $=id=>document.getElementById(id);
 function loadData(){try{return {...DEFAULT_DATA,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return {...DEFAULT_DATA}}}
 function collect(){return {verse:$("verse").value,invite:$("invite").value,countdownTitle:$("countdownTitle").value,countdownSubtitle:$("countdownSubtitle").value,date:$("date").value}}
 function updatePreview(){
@@ -506,7 +506,6 @@ function resetFontSettings(){
 loadFontOptions();
 
 
-<script>
 (()=>{
  const cfg=window.NOVA_SUPABASE_CONFIG||{};
  if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){$("cloudStatus").textContent="تعذر تحميل إعدادات Supabase.";return;}
@@ -525,15 +524,29 @@ loadFontOptions();
  const slug=()=>$("cloudSlug").value.trim().toLowerCase();
  const collectCloudData=()=>Object.fromEntries(Object.entries(KEYS).map(([k,key])=>{let value={};try{value=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}return [k,value]}));
  const setCloudData=data=>Object.entries(KEYS).forEach(([k,key])=>{if(data&&data[k]!==undefined)localStorage.setItem(key,JSON.stringify(data[k]))});
- const showLink=()=>{const url=new URL("template-09-lavender.html",location.href);url.searchParams.set("invite",slug());$("cloudPublicLink").href=url.href;$("cloudPublicLink").textContent=url.href;$("cloudPublicLink").style.display="inline-block"};
+ const showLink=()=>{const url=new URL("template-09-lavender.html",location.href);url.searchParams.set("invite",slug());$("cloudPublicLink").href=url.href;$("cloudPublicLink").textContent=url.href;$("cloudLinkWrap").style.display="block"};
  const restoreSlug=localStorage.getItem("nova_template09_active_slug");if(restoreSlug)$("cloudSlug").value=restoreSlug;showLink();
  $("cloudSlug").addEventListener("input",showLink);
+ $("cloudOpenLink").addEventListener("click",()=>window.open($("cloudPublicLink").href,"_blank","noopener"));
+ $("cloudCopyLink").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("cloudPublicLink").href);status("تم نسخ رابط الدعوة.");}
+  catch(error){status("تعذر النسخ التلقائي. اضغط مطولاً على الرابط لنسخه.",true);}
+ });
+ sb.auth.getSession().then(({data,error})=>{
+  if(error){status("تعذر التحقق من جلسة الدخول: "+error.message,true);return}
+  if(data.session)status("أنت مسجل الدخول بالفعل"+(data.session.user?.email?" باسم "+data.session.user.email:"")+".");
+ });
  $("cloudLogin").addEventListener("click",async()=>{
   const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
   if(!email||!password){status("أدخل البريد الإلكتروني وكلمة المرور.",true);return}
-  const {error}=await sb.auth.signInWithPassword({email,password});
-  if(error){status("فشل تسجيل الدخول: "+error.message,true);return}
-  status("تم تسجيل الدخول بنجاح. يمكنك تحميل الدعوة أو حفظها.");
+  const button=$("cloudLogin");button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
+  status("جارٍ التحقق من بيانات الدخول...");
+  try{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   status("تم تسجيل الدخول بنجاح"+(data.user?.email?" باسم "+data.user.email:"")+". يمكنك الآن تحميل الدعوة أو حفظها ونشرها.");
+  }catch(error){status("فشل تسجيل الدخول: "+(error.message||"خطأ غير معروف"),true)}
+  finally{button.disabled=false;button.textContent="تسجيل الدخول"}
  });
  $("cloudLoad").addEventListener("click",async()=>{
   try{
