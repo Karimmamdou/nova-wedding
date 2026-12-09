@@ -65,6 +65,15 @@ textarea{resize:vertical;min-height:90px}
 </section>
 <main>
 <section class="panel" style="grid-column:1">
+ <h1>Couple Names — أسماء العروسين</h1>
+ <p class="hint">غيّر اسم العريس واسم العروسة وتاريخ الواجهة. التغييرات تظهر فورًا داخل المعاينة وتحفظ مع بيانات الدعوة.</p>
+ <div class="field"><label for="brideName">اسم العروسة</label><input id="brideName" value="Karim" autocomplete="off"></div>
+ <div class="field"><label for="groomName">اسم العريس</label><input id="groomName" value="Sofia" autocomplete="off"></div>
+ <div class="field"><label for="heroDate">تاريخ الواجهة (Hero)</label><input id="heroDate" value="22ND NOVEMBER 2027" autocomplete="off"></div>
+ <div class="toolbar"><button type="button" onclick="saveCoupleNames()">حفظ أسماء العروسين</button></div>
+ <div class="status" id="coupleNamesStatus" role="status"></div>
+</section>
+<section class="panel" style="grid-column:1">
   <h1>Typography — التحكم في الخطوط</h1>
   <p class="hint">اختار الخطوط بشكل منفصل للعناوين المزخرفة، النصوص، والتفاصيل الصغيرة. المكتبة تُقرأ مباشرة من assets/fonts/fonts-manifest.json الموجودة في المشروع، بدون نسخ أو إنشاء مجلد خطوط جديد.</p>
   <div class="font-grid">
@@ -189,6 +198,16 @@ textarea{resize:vertical;min-height:90px}
 <iframe id="preview" src="template-09-lavender.html?preview=1" title="Lavender invitation preview"></iframe></aside>
 </main>
 <script>
+const COUPLE_NAMES_KEY="nova_template09_couple_names_v1";
+const DEFAULT_COUPLE_NAMES={brideName:"Karim",groomName:"Sofia",heroDate:"22ND NOVEMBER 2027"};
+function loadCoupleNames(){try{return {...DEFAULT_COUPLE_NAMES,...JSON.parse(localStorage.getItem(COUPLE_NAMES_KEY)||"{}")}}catch(e){return {...DEFAULT_COUPLE_NAMES}}}
+function collectCoupleNames(){return {brideName:$("brideName").value.trim(),groomName:$("groomName").value.trim(),heroDate:$("heroDate").value.trim()}}
+function previewCoupleNames(){const data=collectCoupleNames();localStorage.setItem(COUPLE_NAMES_KEY,JSON.stringify(data));try{$("preview").contentWindow.postMessage({type:"NOVA_COUPLE_NAMES_UPDATE",data},"*")}catch(e){}}
+function saveCoupleNames(){previewCoupleNames();$("coupleNamesStatus").textContent="تم تحديث أسماء العروسين وتاريخ الواجهة."}
+const savedCoupleNames=loadCoupleNames();Object.entries(savedCoupleNames).forEach(([k,v])=>{if($(k))$(k).value=v});
+["brideName","groomName","heroDate"].forEach(id=>$(id).addEventListener("input",previewCoupleNames));
+previewCoupleNames();
+
 const KEY="nova_template09_section02_v1";
 const DEFAULT_DATA={
  verse:"And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them.",
@@ -493,6 +512,7 @@ loadFontOptions();
  if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){$("cloudStatus").textContent="تعذر تحميل إعدادات Supabase.";return;}
  const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
  const KEYS={
+  coupleNames:"nova_template09_couple_names_v1",
   sectionTwo:"nova_template09_section02_v1",
   timeline:"nova_template09_timeline_v1",
   eventDetails:"nova_template09_event_details_v1",
