@@ -789,7 +789,20 @@
     status.textContent="Your RSVP message is ready to send on WhatsApp.";
   });
 
+  const COUPLE_NAMES_KEY="nova_template09_couple_names_v1";
+  const DEFAULT_COUPLE_NAMES={brideName:"Karim",groomName:"Sofia",heroDate:"22ND NOVEMBER 2027"};
+  function applyCoupleNames(data){
+    const bride=document.querySelector('[data-editable="bride-name"]');
+    const groom=document.querySelector('[data-editable="groom-name"]');
+    const date=document.querySelector('[data-editable="wedding-date"]');
+    if(bride)bride.textContent=data.brideName??DEFAULT_COUPLE_NAMES.brideName;
+    if(groom)groom.textContent=data.groomName??DEFAULT_COUPLE_NAMES.groomName;
+    if(date)date.textContent=data.heroDate??DEFAULT_COUPLE_NAMES.heroDate;
+  }
+  function readCoupleNames(){try{return {...DEFAULT_COUPLE_NAMES,...JSON.parse(localStorage.getItem(COUPLE_NAMES_KEY)||"{}")}}catch(e){return {...DEFAULT_COUPLE_NAMES}}}
+  applyCoupleNames(readCoupleNames());
   window.addEventListener("message",event=>{
+    if(event.data?.type==="NOVA_COUPLE_NAMES_UPDATE"&&event.data.data){applyCoupleNames(event.data.data);}
     if(event.data?.type==="NOVA_SECTION02_UPDATE"&&event.data.data){applySectionTwo(event.data.data);}
     if(event.data?.type==="NOVA_TIMELINE_UPDATE"&&event.data.data){applyTimeline(event.data.data);}
     if(event.data?.type==="NOVA_EVENT_DETAILS_UPDATE"&&event.data.data){applyEventDetails(event.data.data);}
