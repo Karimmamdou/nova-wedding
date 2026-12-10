@@ -93,19 +93,26 @@ body.arabic-mode .body-copy{line-height:1.9}
 <audio id="music" loop></audio>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="supabase-config.js"></script>
 <script type="module">
 const params=new URLSearchParams(location.search);
 const invitationSlug=params.get("invite");
 const sbConfig=window.NOVA_SUPABASE_CONFIG||{};
 const KEY='nova_bloom_template03_v1';let d={};
 if(invitationSlug){
-  const endpoint=sbConfig.url.replace(/\\/+$/,'')+'/rest/v1/invitations?select=data,updated_at&slug=eq.'+encodeURIComponent(invitationSlug)+'&status=eq.published';
-  const response=await fetch(endpoint,{cache:'no-store',headers:{apikey:sbConfig.anonKey,Authorization:'Bearer '+sbConfig.anonKey,Accept:'application/json'}});
-  if(!response.ok)throw new Error('Invitation load failed ('+response.status+')');
-  const rows=await response.json();
-  if(!Array.isArray(rows)||!rows.length)throw new Error('Invitation not found or unpublished');
-  d=rows[0].data||{};
-  try{localStorage.setItem('nova_invitation_cache_'+invitationSlug,JSON.stringify({data:d,updated_at:rows[0].updated_at}))}catch(e){}
+  try{
+    if(!sbConfig.url||!sbConfig.anonKey)throw new Error('Supabase configuration is missing');
+    const endpoint=sbConfig.url.replace(/\/+$/,'')+'/rest/v1/invitations?select=data,updated_at&slug=eq.'+encodeURIComponent(invitationSlug)+'&status=eq.published';
+    const response=await fetch(endpoint,{cache:'no-store',headers:{apikey:sbConfig.anonKey,Authorization:'Bearer '+sbConfig.anonKey,Accept:'application/json'}});
+    if(!response.ok)throw new Error('Invitation load failed ('+response.status+')');
+    const rows=await response.json();
+    if(!Array.isArray(rows)||!rows.length)throw new Error('Invitation not found or unpublished');
+    d=rows[0].data||{};
+    try{localStorage.setItem('nova_invitation_cache_'+invitationSlug,JSON.stringify({data:d,updated_at:rows[0].updated_at}))}catch(e){}
+  }catch(error){
+    console.warn('Nova Wedding: using cached invitation after load error.',error);
+    try{const cached=JSON.parse(localStorage.getItem('nova_invitation_cache_'+invitationSlug)||'null');if(cached&&cached.data)d=cached.data;}catch(e){}
+  }
 }else{try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}}
 const val=(k,f)=>d[k]!==undefined&&d[k]!==''?d[k]:f;
 const fontSafe=(name,fallback)=>`"${String(name||fallback).replace(/["\\]/g,'')}"`;
