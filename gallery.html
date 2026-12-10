@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5EFE8">
+<title>Nova Wedding — Invitation Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F5EFE8;--blush:#D8BDB5;--mauve:#B99DA6;--taupe:#A99A8D;--rose:#C8B8B3;--sage:#AAB3A3;--ink:#514944;--muted:#8B817A;--paper:#FCFAF7;--line:#E8DED7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:"El Messiri",sans-serif}
+a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(169,154,141,.24);background:rgba(245,239,232,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{font:700 30px "Aref Ruqaa",serif;letter-spacing:.2px;color:#74645F;direction:ltr}.brand small{display:block;font:10px "DM Sans",sans-serif;letter-spacing:4px;text-align:center;color:var(--taupe);margin-top:-4px}
+.nav{display:flex;gap:26px;font-size:13px;color:#776D67}.nav a:hover{color:#9C7887}
+.hero{max-width:1440px;margin:auto;padding:76px 7vw 58px;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(185,157,166,.35);border-radius:50%;top:36px;z-index:-1}.hero:before{right:7%}.hero:after{left:7%;width:150px;height:150px;top:90px;border-color:rgba(170,179,163,.45)}
+.eyebrow{font:11px "DM Sans",sans-serif;letter-spacing:4px;color:#A1848E;text-transform:uppercase}
+h1{font:400 clamp(42px,6vw,72px) "Aref Ruqaa",serif;margin:14px 0 8px;color:#675A58}
+.hero p{max-width:540px;margin:0 auto;color:#827771;font-size:15px;line-height:2}
+.hero-cta{display:inline-flex;margin-top:25px;padding:11px 28px;border:1px solid var(--mauve);border-radius:99px;color:#79646D;font-size:13px;transition:.25s}
+.hero-cta:hover{background:var(--mauve);color:white;transform:translateY(-2px)}
+.collection{max-width:1320px;margin:auto;padding:20px 5vw 100px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.section-head h2{font:400 34px "Aref Ruqaa",serif;margin:0;color:#6F5F5D}
+.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #DCCFC8;background:transparent;color:#827771;border-radius:99px;padding:7px 16px;font:13px "El Messiri";cursor:pointer;transition:.2s}
+.filter.active,.filter:hover{background:#B99DA6;border-color:#B99DA6;color:white}
+.search{width:min(260px,100%);border:1px solid #DFD4CD;background:rgba(252,250,247,.7);border-radius:99px;padding:10px 16px;font:13px "El Messiri";outline:none;color:var(--ink)}
+.search:focus{border-color:var(--mauve)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 23px}
+.card{min-width:0}.visual{position:relative;aspect-ratio:4/5;background:#E9DFD8;overflow:hidden;border-radius:5px;isolation:isolate}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .visual img{transform:scale(1.045)}
+.visual:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+.number{position:absolute;top:14px;right:14px;background:rgba(252,250,247,.88);color:#756761;padding:5px 11px;font:10px "DM Sans";letter-spacing:1.5px;border-radius:2px}
+.tag{position:absolute;bottom:14px;left:14px;background:rgba(252,250,247,.88);color:#7F6C73;padding:5px 11px;font-size:11px;border-radius:2px}
+.info{padding:14px 2px 0}.info-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.info h3{font:400 25px "Aref Ruqaa",serif;margin:0;color:#665957}
+.info .arabic-name{font-size:12px;color:#9A8985}
+.info p{margin:6px 0 14px;color:#8B817A;font-size:12px;line-height:1.8;min-height:22px}
+.actions{display:flex;gap:9px}
+.action{display:inline-flex;justify-content:center;align-items:center;min-height:39px;padding:8px 16px;border-radius:3px;font-size:12px;transition:.2s;flex:1}
+.action.primary{background:#B99DA6;color:#fff;border:1px solid #B99DA6}.action.primary:hover{background:#A98B96}
+.action.secondary{border:1px solid #D8C9C3;color:#786A66;background:transparent}.action.secondary:hover{background:#FCFAF7}
+.empty{display:none;text-align:center;padding:40px;color:var(--muted)}
+.footer{background:#E9DFD9;padding:38px 20px;text-align:center;color:#7E716D}
+.footer .brand{font-size:26px}.footer p{font-size:11px;margin:8px 0 0;color:#948681}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.hero{padding-top:60px}.nav{gap:14px}}
+@media(max-width:560px){.topbar{height:65px;padding:0 18px}.nav{display:none}.brand{font-size:26px}.hero{padding:54px 22px 40px}.hero:before{right:-90px}.hero:after{left:-60px}.hero p{font-size:13px}.collection{padding:18px 16px 65px}.section-head{display:block}.section-head h2{font-size:30px}.controls{align-items:stretch}.filters{width:100%;gap:6px}.filter{padding:6px 12px;font-size:12px}.search{width:100%}.grid{gap:23px 11px}.info h3{font-size:21px}.info .arabic-name{font-size:10px}.info p{font-size:11px;min-height:38px;margin-bottom:10px}.action{padding:7px 8px;font-size:11px;min-height:36px}.number{top:9px;right:9px;font-size:9px}.tag{bottom:9px;left:9px;font-size:10px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./gallery.html">nova<small>W E D D I N G</small></a>
+<nav class="nav"><a href="#collection">التصميمات</a><a href="#about">عن Nova</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a></nav>
+</header>
+<section class="hero">
+<div class="eyebrow">THE INVITATION COLLECTION</div>
+<h1>لحظتكم تبدأ من هنا</h1>
+<p>اختاروا تصميم دعوتكم، عيشوا تفاصيله، وشاركوا فرحتكم مع كل اللي بتحبوهم. دعوة رقمية أنيقة، برابط واحد سهل المشاركة.</p>
+<a class="hero-cta" href="#collection">اكتشفوا التصميمات <span style="margin-right:10px">↓</span></a>
+</section>
+<main class="collection" id="collection">
+<div class="section-head"><div><h2>مجموعة الدعوات</h2><p>اختاروا التصميم الأقرب لحكايتكم</p></div><div class="eyebrow">NOVA COLLECTION · 2026</div></div>
+<div class="controls">
+<div class="filters" role="group" aria-label="تصنيف القوالب">
+<button class="filter active" data-filter="all">كل التصميمات</button>
+<button class="filter" data-filter="romantic">رومانسي</button>
+<button class="filter" data-filter="classic">كلاسيك</button>
+<button class="filter" data-filter="modern">مودرن</button>
+<button class="filter" data-filter="islamic">إسلامي</button>
+</div>
+<input class="search" id="search" type="search" placeholder="ابحث عن تصميم..." aria-label="ابحث عن تصميم">
+</div>
+<div class="grid" id="grid">
+<article class="card" data-category="classic" data-name="fountain نافورة">
+<a class="visual" href="template-02/invitation-template-2.html" aria-label="معاينة Fountain"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-02/assets/intro-poster.jpg" alt="Fountain invitation design"><span class="number">NO. 02</span><span class="tag">Classic Romance</span></a>
+<div class="info"><div class="info-top"><h3>Fountain</h3><span class="arabic-name">الفاونتن</span></div><p>تفاصيل كلاسيكية ولمسة رومانسية ناعمة.</p><div class="actions"><a class="action primary" href="template-02/invitation-template-2.html">معاينة الدعوة</a><a class="action secondary" href="template-02/template2-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="romantic" data-name="floral flowers زهور">
+<a class="visual" href="template-03/invitation-template-3.html" aria-label="معاينة Floral"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-03/assets/intro-poster.jpg" alt="Floral invitation design"><span class="number">NO. 03</span><span class="tag">Floral</span></a>
+<div class="info"><div class="info-top"><h3>Floral</h3><span class="arabic-name">فلورال</span></div><p>زهور رقيقة وحركة هادئة بتفاصيل شاعرية.</p><div class="actions"><a class="action primary" href="template-03/invitation-template-3.html">معاينة الدعوة</a><a class="action secondary" href="template-03/template3-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="classic" data-name="classic كلاسيك">
+<a class="visual" href="template-04/invitation-template-4.html" aria-label="معاينة Classic"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-04/assets/hero-poster.jpg" alt="Classic invitation design"><span class="number">NO. 04</span><span class="tag">Timeless Classic</span></a>
+<div class="info"><div class="info-top"><h3>Classic</h3><span class="arabic-name">كلاسيك</span></div><p>أناقة الورق الفاخر والتفاصيل الخالدة.</p><div class="actions"><a class="action primary" href="template-04/invitation-template-4.html">معاينة الدعوة</a><a class="action secondary" href="template-04/template4-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="classic" data-name="valantino valentino">
+<a class="visual" href="template-05/invitation-template-5.html" aria-label="معاينة Valantino"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-05/assets/hero-poster.jpg" alt="Valantino invitation design"><span class="number">NO. 05</span><span class="tag">Romantic Luxury</span></a>
+<div class="info"><div class="info-top"><h3>Valantino</h3><span class="arabic-name">فالنتينو</span></div><p>مشهد رومانسي غني بالتفاصيل والورود.</p><div class="actions"><a class="action primary" href="template-05/invitation-template-5.html">معاينة الدعوة</a><a class="action secondary" href="template-05/template5-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="romantic" data-name="fulla fulla فلّة">
+<a class="visual" href="template-06/invitation-fulla.html" aria-label="معاينة Fulla"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-06/assets/garden-venue.png" alt="Fulla invitation design"><span class="number">NO. 06</span><span class="tag">Soft Romance</span></a>
+<div class="info"><div class="info-top"><h3>Fulla</h3><span class="arabic-name">فُلّة</span></div><p>لمسات زهرية ناعمة وأجواء حديقة حالمة.</p><div class="actions"><a class="action primary" href="template-06/invitation-fulla.html">معاينة الدعوة</a><a class="action secondary" href="template-06/fulla-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="modern" data-name="azure أزور">
+<a class="visual" href="template-07/invitation-azure.html" aria-label="معاينة Azure"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-07/assets/azure/" alt="Azure invitation design" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#d7e4e8,#8faeb8,#edf1ef)'"><span class="number">NO. 07</span><span class="tag">Modern Calm</span></a>
+<div class="info"><div class="info-top"><h3>Azure</h3><span class="arabic-name">أزور</span></div><p>هدوء الأزرق السماوي بتصميم عصري.</p><div class="actions"><a class="action primary" href="template-07/invitation-azure.html">معاينة الدعوة</a><a class="action secondary" href="template-07/azure-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="islamic" data-name="islamic islamic mihrab اسلامي">
+<a class="visual" href="template-08/invitation-islamic.html" aria-label="معاينة Islamic"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-08/assets/hero-garden.mp4" alt="Islamic invitation design" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#d7d0c4,#aab3a3,#f3ece2)'"><span class="number">NO. 08</span><span class="tag">Islamic Elegance</span></a>
+<div class="info"><div class="info-top"><h3>Islamic</h3><span class="arabic-name">إسلامي</span></div><p>روح شرقية وأقواس وزخارف بطابع راقٍ.</p><div class="actions"><a class="action primary" href="template-08/invitation-islamic.html">معاينة الدعوة</a><a class="action secondary" href="template-08/islamic-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="romantic" data-name="lavender pearl لافندر">
+<a class="visual" href="template-09/template-09-lavender.html" aria-label="معاينة Lavender Pearl"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-09/assets/Section_4.jpg" alt="Lavender Pearl invitation design"><span class="number">NO. 09</span><span class="tag">Lavender Pearl</span></a>
+<div class="info"><div class="info-top"><h3>Lavender Pearl</h3><span class="arabic-name">لافندر بيرل</span></div><p>درجات لافندر هادئة وأناقة حالمة.</p><div class="actions"><a class="action primary" href="template-09/template-09-lavender.html">معاينة الدعوة</a><a class="action secondary" href="template-09/template-09-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="romantic" data-name="garden romance garden romance جاردن">
+<a class="visual" href="template-10/template-10-garden-romance.html" aria-label="معاينة Garden Romance"><img loading="lazy" src="https://karimmamdou.github.io/nova-wedding/template-10/assets/invitation-background-01.jpg" alt="Garden Romance invitation design"><span class="number">NO. 10</span><span class="tag">Garden Romance</span></a>
+<div class="info"><div class="info-top"><h3>Garden Romance</h3><span class="arabic-name">جاردن رومانس</span></div><p>حديقة من الزهور وأجواء طبيعية رومانسية.</p><div class="actions"><a class="action primary" href="template-10/template-10-garden-romance.html">معاينة الدعوة</a><a class="action secondary" href="template-10/template-10-editor.html">اختيار التصميم</a></div></div>
+</article>
+<article class="card" data-category="modern" data-name="modern مودرن">
+<a class="visual" href="template-11/template-11-modern.html" aria-label="معاينة Modern"><video muted autoplay loop playsinline preload="metadata" poster="https://karimmamdou.github.io/nova-wedding/template-11/assets/modern-section-01.mp4" style="width:100%;height:100%;object-fit:cover"><source src="https://karimmamdou.github.io/nova-wedding/template-11/assets/modern-section-01.mp4" type="video/mp4"></video><span class="number">NO. 11</span><span class="tag">Modern Minimal</span></a>
+<div class="info"><div class="info-top"><h3>Modern</h3><span class="arabic-name">مودرن</span></div><p>بساطة معاصرة ومشاهد فيديو متتابعة.</p><div class="actions"><a class="action primary" href="template-11/template-11-modern.html">معاينة الدعوة</a><a class="action secondary" href="template-11/template-11-editor.html">اختيار التصميم</a></div></div>
+</article>
+</div>
+<div class="empty" id="empty">مفيش تصميمات مطابقة لبحثك.</div>
+</main>
+<footer class="footer" id="about"><div class="brand">nova<small>W E D D I N G</small></div><p>دعوتكم الرقمية… بداية حكاية جميلة.</p><p>© 2026 Nova Wedding. All rights reserved.</p></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],search=document.getElementById('search'),empty=document.getElementById('empty');let active='all';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const matchCat=active==='all'||c.dataset.category===active;const matchText=(c.dataset.name+' '+c.innerText).toLowerCase().includes(q);const visible=matchCat&&matchText;c.style.display=visible?'':'none';if(visible)shown++});empty.style.display=shown?'none':'block'}
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;update()}));search.addEventListener('input',update);
+</script>
+</body>
+</html>
