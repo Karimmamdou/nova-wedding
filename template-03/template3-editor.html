@@ -54,7 +54,7 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 <div class="field"><label>قصة العروسين</label><textarea id="story" rows="3">For three springs, someone left a single peony on Lily's stoop on Meeting Street every first of May. The fourth spring she waited at the window. Thomas stood there holding the whole bush in a pot, roots and all.</textarea></div>
 <div class="field"><label>عنوان القصة</label><input id="storyTitle" value="It Bloomed Slowly"></div>
 <div class="field"><label>عنوان الجدول</label><input id="timelineTitle" value="Monday, December 28"></div>
-<div class="field"><label>Dress Code</label><input id="dressCode" value="Cocktail attire"></div>
+<div class="field"><label>عنوان قواعد الملابس</label><input id="dressCode" value="الأناقة الرسمية"></div>
 <div class="field"><label>رسالة الهدايا</label><textarea id="gifts" rows="2">Your presence is the greatest gift. Should you wish to give more, we have gathered a small registry.</textarea></div>
 </div></section>
 
@@ -76,7 +76,54 @@ h1{font:36px "Amiri";margin:0;color:var(--plum)}.intro p{margin:5px 0;color:#987
 <p class="hint">اختار الخط وشوف شكله في العينة. الخطوط العربية والإنجليزية تشتغل حسب اللغة، وتقدر تختار خط مختلف لكل جزء.</p>
 </section>
 
-<section class="panel"><h2>إدارة ظهور الأقسام</h2><p class="hint">أوقف أي قسم لا يرغب العميل في ظهوره. محتوى القسم يظل محفوظاً ويمكن إعادته في أي وقت.</p>
+
+<section class="panel"><h2>نصوص الدعوة بالكامل</h2><p class="hint">كل النصوص الظاهرة في القالب قابلة للتعديل من هنا، بما فيها العناوين والأزرار والعبارات الصغيرة ونصوص نموذج تأكيد الحضور.</p><div class="grid">
+<div class="field"><label>عبارة الانترو</label><input id="introCta" value="اضغط هنا لفتح الدعوة"></div>
+<div class="field"><label>عبارة أعلى الأسماء</label><input id="heroKicker" value="بمشاركة عائلتيهما"></div>
+<div class="field"><label>النص أسفل الأسماء</label><input id="heroSub" value="يدعوانكم لمشاركتهما فرحة زفافهما"></div>
+<div class="field"><label>زر التمرير</label><input id="scrollCue" value="اسحب للأسفل للمزيد"></div>
+<div class="field"><label>روابط التنقل: الرئيسية</label><input id="navHome" value="الرئيسية"></div>
+<div class="field"><label>روابط التنقل: قصتنا</label><input id="navStory" value="حكايتنا"></div>
+<div class="field"><label>روابط التنقل: تأكيد الحضور</label><input id="navRsvp" value="تأكيد الحضور"></div>
+<div class="field"><label>عنوان قسم الترحيب</label><input id="welcomeEyebrow" value="بكل الحب"></div>
+<div class="field"><label>عنوان العد التنازلي الصغير</label><input id="countEyebrow" value="الوقت المتبقي"></div>
+<div class="field"><label>عنوان العد التنازلي</label><input id="countTitle" value="بدأ العد التنازلي لليلتنا المنتظرة"></div>
+<div class="field"><label>وحدة الأيام</label><input id="countDays" value="يوم"></div>
+<div class="field"><label>وحدة الساعات</label><input id="countHours" value="ساعة"></div>
+<div class="field"><label>وحدة الدقائق</label><input id="countMinutes" value="دقيقة"></div>
+<div class="field"><label>وحدة الثواني</label><input id="countSeconds" value="ثانية"></div>
+<div class="field"><label>زر إضافة الموعد للتقويم</label><input id="calendarText" value="أضف موعد زفافنا إلى تقويمك"></div>
+<div class="field"><label>عنوان قسم القصة الصغير</label><input id="storyEyebrow" value="حكايتنا"></div>
+<div class="field"><label>عنوان معرض الصور الصغير</label><input id="galleryEyebrow" value="لحظات من حكايتنا"></div>
+<div class="field"><label>عنوان معرض الصور</label><input id="galleryTitle" value="لمحات من عالمنا"></div>
+<div class="field"><label>عنوان الجدول الصغير</label><input id="timelineEyebrow" value="شاركونا فرحتنا"></div>
+<div class="field"><label>وصف مواعيد الاحتفال</label><input id="timelineDesc" value="لحظة مميزة من احتفالنا"></div>
+<div class="field"><label>عنوان المكان الصغير</label><input id="venueEyebrow" value="مكان لقائنا"></div>
+<div class="field"><label>عنوان قسم المكان</label><input id="venueTitle" value="موقع الحفل"></div>
+<div class="field"><label>زر الخريطة</label><input id="mapButtonText" value="افتح الموقع على الخريطة"></div>
+<div class="field"><label>عنوان قواعد الملابس الصغير</label><input id="dressEyebrow" value="قواعد الملابس"></div>
+<div class="field"><label>عنوان قواعد الملابس</label><input id="dressTitle" value="الأناقة الرسمية"></div>
+<div class="field"><label>وصف قواعد الملابس</label><textarea id="dressDescription" rows="3">يسعدنا حضوركم بإطلالة أنيقة تليق بهذه المناسبة. اختاروا ألوانًا هادئة وأقمشة راقية، وشاركونا ليلة مليئة بالجمال والبهجة.</textarea></div>
+<div class="field"><label>عنوان الهدايا الصغير</label><input id="giftsEyebrow" value="بكل امتنان"></div>
+<div class="field"><label>عنوان قسم الهدايا</label><input id="giftsTitle" value="الهدايا"></div>
+<div class="field"><label>زر قائمة الهدايا</label><input id="registryText" value="قائمة الهدايا"></div>
+<div class="field"><label>عنوان تأكيد الحضور الصغير</label><input id="rsvpEyebrow" value="نرجو تأكيد الحضور"></div>
+<div class="field"><label>عنوان تأكيد الحضور</label><input id="rsvpTitle" value="هل ستشاركوننا فرحتنا؟"></div>
+<div class="field"><label>وصف تأكيد الحضور</label><input id="rsvpDescription" value="يسعدنا وجودكم ومشاركتكم أجمل لحظاتنا."></div>
+<div class="field"><label>حقل الاسم</label><input id="rsvpNamePlaceholder" value="الاسم"></div>
+<div class="field"><label>اختيار الحضور</label><input id="rsvpAttendancePlaceholder" value="هل ستتمكن من الحضور؟"></div>
+<div class="field"><label>اختيار الحضور: موافق</label><input id="rsvpAccept" value="بكل سرور، سأحضر"></div>
+<div class="field"><label>اختيار الحضور: معتذر</label><input id="rsvpDecline" value="أعتذر عن عدم الحضور"></div>
+<div class="field"><label>عدد الضيوف</label><input id="rsvpGuestsPlaceholder" value="عدد الحضور"></div>
+<div class="field"><label>رسالة للعروسين</label><input id="rsvpNotePlaceholder" value="رسالة للعروسين"></div>
+<div class="field"><label>زر إرسال التأكيد</label><input id="rsvpSubmit" value="إرسال التأكيد"></div>
+<div class="field"><label>رسالة نجاح التأكيد</label><input id="rsvpSuccess" value="شكرًا لكم! تم تسجيل ردكم في هذه المعاينة."></div>
+<div class="field"><label>عنوان الأسئلة الشائعة الصغير</label><input id="faqEyebrow" value="معلومات تهمكم"></div>
+<div class="field"><label>عنوان الأسئلة الشائعة</label><input id="faqTitle" value="تفاصيل تهمكم"></div>
+<div class="field"><label>عنوان نهاية الدعوة</label><input id="footerEyebrow" value="صُنعت بكل حب"></div>
+<div class="field"><label>عبارة العلامة التجارية أسفل الدعوة</label><input id="footerBrand" value="نوفا ويدينج · مجموعة بلوم"></div>
+</div></section>
+\n<section class="panel"><h2>إدارة ظهور الأقسام</h2><p class="hint">أوقف أي قسم لا يرغب العميل في ظهوره. محتوى القسم يظل محفوظاً ويمكن إعادته في أي وقت.</p>
 <div class="section-list">
 <label class="section-toggle"><span>Welcome <small>رسالة الترحيب</small></span><input class="switch" type="checkbox" id="showWelcome" checked></label>
 <label class="section-toggle"><span>Countdown <small>العد التنازلي</small></span><input class="switch" type="checkbox" id="showCountdown" checked></label>
@@ -136,7 +183,7 @@ const KEY='nova_bloom_template03_v1';
 const sbConfig=window.NOVA_SUPABASE_CONFIG||{};
 const sbReady=!!(window.supabase?.createClient&&sbConfig.url&&sbConfig.anonKey);
 const sbClient=sbReady?window.supabase.createClient(sbConfig.url,sbConfig.anonKey):null;
-const textIds=['groom','bride','dateDisplay','dateISO','city','venue','address','mapUrl','welcome','story','storyTitle','timelineTitle','dressCode','gifts','storyImageUrl','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a','contentLanguage','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'];
+const textIds=['groom','bride','dateDisplay','dateISO','city','venue','address','mapUrl','welcome','story','storyTitle','timelineTitle','dressCode','gifts','storyImageUrl','introCta','heroKicker','heroSub','scrollCue','navHome','navStory','navRsvp','welcomeEyebrow','countEyebrow','countTitle','countDays','countHours','countMinutes','countSeconds','calendarText','storyEyebrow','galleryEyebrow','galleryTitle','timelineEyebrow','timelineDesc','venueEyebrow','venueTitle','mapButtonText','dressEyebrow','dressTitle','dressDescription','giftsEyebrow','giftsTitle','registryText','rsvpEyebrow','rsvpTitle','rsvpDescription','rsvpNamePlaceholder','rsvpAttendancePlaceholder','rsvpAccept','rsvpDecline','rsvpGuestsPlaceholder','rsvpNotePlaceholder','rsvpSubmit','rsvpSuccess','faqEyebrow','faqTitle','footerEyebrow','footerBrand','event1','event2','event3','event4','faq1q','faq1a','faq2q','faq2a','contentLanguage','namesFont','headingFont','bodyFont','namesSize','headingSize','bodySize'];
 const checkIds=['showWelcome','showCountdown','showStory','showGallery','showTimeline','showVenue','showDress','showGifts','showRsvp','showFaq'];
 function readData(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 function fileData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
