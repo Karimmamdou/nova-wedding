@@ -51,6 +51,55 @@ h1{font:400 clamp(42px,6vw,72px) "Aref Ruqaa",serif;margin:14px 0 8px;color:#675
 .footer .brand{font-size:26px}.footer p{font-size:11px;margin:8px 0 0;color:#948681}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.hero{padding-top:60px}.nav{gap:14px}}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto}.visual{aspect-ratio:4/5}.info p{min-height:0}.footer{margin-top:38px;padding:42px 20px}.collection{padding-bottom:55px}}\n@media(max-width:560px){.topbar{height:65px;padding:0 18px}.nav{display:none}.brand{font-size:26px}.hero{padding:54px 22px 40px}.hero:before{right:-90px}.hero:after{left:-60px}.hero p{font-size:13px}.collection{padding:18px 16px 65px}.section-head{display:block}.section-head h2{font-size:30px}.controls{align-items:stretch}.filters{width:100%;gap:6px}.filter{padding:6px 12px;font-size:12px}.search{width:100%}.grid{gap:23px 11px}.info h3{font-size:21px}.info .arabic-name{font-size:10px}.info p{font-size:11px;min-height:38px;margin-bottom:10px}.action{padding:7px 8px;font-size:11px;min-height:36px}.number{top:9px;right:9px;font-size:9px}.tag{bottom:9px;left:9px;font-size:10px}}
+
+/* Gallery refinement: framed cards, balanced two-column mobile layout, clear footer */
+.grid{align-items:stretch;gap:34px 26px}
+.card{background:rgba(252,250,247,.82);border:1px solid #DCCFC8;border-radius:9px;padding:11px;box-shadow:0 5px 18px rgba(113,91,82,.055);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.visual{display:block;width:100%;border-radius:5px;aspect-ratio:4/5;flex:none;overflow:hidden}
+.visual img,.visual video{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:13px 3px 3px;display:flex;flex-direction:column;flex:1}
+.info-top{align-items:center;flex-wrap:wrap;gap:2px 7px}
+.info h3{font-size:clamp(19px,2.1vw,25px);line-height:1.25}
+.info .arabic-name{font-size:11px}
+.info p{font-size:12px;line-height:1.75;min-height:44px;margin:7px 0 12px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.action{width:100%;min-height:38px;padding:7px 8px;font-size:12px;white-space:normal;text-align:center}
+.collection{padding-bottom:55px}
+.request{margin:28px auto 70px;box-shadow:0 8px 25px rgba(113,91,82,.045)}
+.footer{position:relative;clear:both;margin-top:65px;padding:52px 20px 45px;text-align:center;border-top:1px solid rgba(169,154,141,.24);background:#E9DFD9;overflow:hidden}
+.footer .brand{display:inline-block;margin:0 auto 10px;line-height:1.1}
+.footer .brand small{margin-top:2px}
+.footer p{position:relative;z-index:1;line-height:1.9;margin:7px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}}
+@media(max-width:700px){
+ .collection{padding:18px 13px 42px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;max-width:620px;margin-inline:auto}
+ .card{padding:8px;border-radius:8px}
+ .visual{aspect-ratio:3/4}
+ .info{padding:10px 1px 2px}
+ .info-top{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+ .info h3{font-size:clamp(17px,4.5vw,22px)}
+ .info .arabic-name{font-size:11px}
+ .info p{font-size:11px;line-height:1.7;text-align:center;min-height:56px;margin:6px 0 10px}
+ .actions{gap:7px}
+ .action{font-size:11px;min-height:37px;padding:7px 5px}
+ .number{top:8px;right:8px;padding:4px 7px;font-size:9px}
+ .tag{bottom:8px;left:8px;padding:4px 7px;font-size:9px}
+ .section-head{margin-bottom:18px}
+ .controls{margin-bottom:20px}
+ .request{margin:22px 13px 50px;padding:24px 16px}
+ .request-grid{grid-template-columns:1fr}
+ .request-field.full{grid-column:auto}
+ .footer{margin-top:45px;padding:44px 18px 38px}
+ .footer .brand{font-size:28px}
+}
+@media(max-width:360px){
+ .grid{gap:15px 9px}
+ .card{padding:6px}
+ .info h3{font-size:16px}
+ .info p{font-size:10px;min-height:62px}
+ .action{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -152,7 +201,7 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
  if(digits.length<8||digits.length>15){alert('من فضلك تأكد من رقم التواصل مع كود الدولة.');return;}
  if(!selectedTemplate){alert('اختار قالب من المعرض أولاً.');return;}
  const lines=['طلب جديد من موقع Nova Wedding','القالب: '+selectedTemplate,'اسم العريس: '+v('groom'),'اسم العروسة: '+v('bride'),'تاريخ الفرح: '+v('eventDate'),'وقت الفرح: '+(v('eventTime')||'غير محدد'),'المكان: '+(v('venue')||'غير محدد'),'المدينة: '+(v('city')||'غير محددة'),'رقم التواصل: '+phone,'ملاحظات: '+(v('notes')||'لا توجد')];
- const url='https://wa.me/966582752725?text='+encodeURIComponent(lines.join('\\n'));
+ const url='https://wa.me/966582752725?text='+encodeURIComponent(lines.join('\n'));
  window.open(url,'_blank','noopener');
 });
 function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const matchCat=active==='all'||c.dataset.category===active;const matchText=(c.dataset.name+' '+c.innerText).toLowerCase().includes(q);const visible=matchCat&&matchText;c.style.display=visible?'':'none';if(visible)shown++});empty.style.display=shown?'none':'block'}
