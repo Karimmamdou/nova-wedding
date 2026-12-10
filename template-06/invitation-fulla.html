@@ -240,6 +240,7 @@ main{width:100%;overflow:hidden}
 <div class="footer"><div class="ornament"><span>✧</span><img src="assets/fulla/floral-wreath.png" alt=""><span>✧</span></div><strong id="footerNames">Adam & Lily</strong><small>NOVA WEDDING · DIGITAL INVITATION</small></div>
 </main>
 <audio id="music" loop></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../template-02/supabase-config.js"></script>
 <script>
 const KEY='nova_fulla_template06_v1',DB='nova_fulla_media_v1';const $=id=>document.getElementById(id);
 function getDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -257,11 +258,12 @@ function applyData(d){if(!d)return;
  [['showWelcome','welcomeSection'],['showCountdown','countdownSection'],['showGallery','gallerySection'],['showDetails','detailsSection'],['showRsvp','rsvpSection'],['showTimeline','timelineSection'],['showDress','dressSection'],['showGifts','giftsSection']].forEach(([k,id])=>{if(d[k]===false&&$(id))$(id).style.display='none'});
  if(d.showScroll===false){const a=document.querySelector('.scroll-art');if(a)a.style.display='none'}
 }
-async function initMedia(){
- const hv=await getMedia('heroVideo');if(hv){const u=URL.createObjectURL(hv);$('heroVideo').src=u;$('heroVideo').style.display='block';$('heroVideo').play().catch(()=>{})}
- const mf=await getMedia('musicFile');if(mf){$('music').src=URL.createObjectURL(mf)}
- const imgs=[];for(let i=1;i<=3;i++){const f=await getMedia('gallery'+i);if(f)imgs.push(URL.createObjectURL(f))}
- if(imgs.length){$('gallery').innerHTML=imgs.map(u=>`<img src="${u}" alt="صورة من حكايتنا">`).join('')}
+async function initMedia(d={}){
+ const cloud=d.cloudMedia||{};
+ if(cloud.heroVideo){$('heroVideo').src=cloud.heroVideo;$('heroVideo').style.display='block';$('heroVideo').play().catch(()=>{})}else{const hv=await getMedia('heroVideo');if(hv){$('heroVideo').src=URL.createObjectURL(hv);$('heroVideo').style.display='block';$('heroVideo').play().catch(()=>{})}}
+ if(cloud.musicFile)$('music').src=cloud.musicFile;else{const mf=await getMedia('musicFile');if(mf)$('music').src=URL.createObjectURL(mf)}
+ const imgs=[];for(let i=1;i<=3;i++){const key='gallery'+i;if(cloud[key])imgs.push(cloud[key]);else{const f=await getMedia(key);if(f)imgs.push(URL.createObjectURL(f))}}
+ if(imgs.length)$('gallery').innerHTML=imgs.map(u=>`<img src="${u}" alt="صورة من حكايتنا">`).join('')
 }
 async function showIntroCopy(){
  const intro=$('intro');
@@ -291,5 +293,5 @@ function countdown(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');const t
 $('rsvpBtn').onclick=()=>{$('rsvpStatus').textContent=$('rsvpName').value?'شكراً لك، تم تسجيل ردك في هذه المعاينة.':'من فضلك اكتب الاسم أولاً.'};
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('click',()=>{const m=$('music');if(m.src&&m.paused)m.play().catch(()=>{})},{once:true});
-(async()=>{const d=JSON.parse(localStorage.getItem(KEY)||'{}');applyData(d);await loadSharedFonts();makePetals();await initMedia();countdown();setInterval(countdown,1000);startIntro()})();
+(async()=>{let d=JSON.parse(localStorage.getItem(KEY)||'{}');const slug=new URLSearchParams(location.search).get('invite');if(slug){try{const cfg=window.NOVA_SUPABASE_CONFIG||{};const u=new URL(cfg.url+'/rest/v1/invitations');u.searchParams.set('select','data');u.searchParams.set('slug','eq.'+slug);u.searchParams.set('template_id','eq.template-06');u.searchParams.set('status','eq.published');const r=await fetch(u,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('تعذر تحميل الدعوة');const rows=await r.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود');d=rows[0].data||{};localStorage.setItem(KEY,JSON.stringify(d))}catch(err){console.error(err);document.body.insertAdjacentHTML('afterbegin','<div style="padding:16px;text-align:center;background:#f8e9e5;color:#874">تعذر تحميل الدعوة. يرجى التواصل مع أصحاب الدعوة.</div>');return}}applyData(d);await loadSharedFonts();makePetals();await initMedia(d);countdown();setInterval(countdown,1000);startIntro()})();
 </script></body></html>
