@@ -327,6 +327,7 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
 <div class="footer">MADE WITH LOVE · NOVA WEDDING</div>
 </div>
 </div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../template-02/supabase-config.js"></script>
 <script>
 const CFG_KEY='nova-t10-config';
 function applyConfig(){try{const c=JSON.parse(localStorage.getItem(CFG_KEY)||'{}');const set=(id,v)=>{if(v!==undefined&&document.getElementById(id))document.getElementById(id).textContent=v};set('coupleNames',c.names);if(c.names){const pair=String(c.names).split('&');set('heroGroom',(pair[0]||'').trim());set('heroBride',(pair[1]||'').trim());}set('dateText',c.dateText);set('timeText',c.timeText);set('venueName',c.venue);set('venueAddress',c.address);if(c.dateISO){const dt=new Date(c.dateISO+'T'+(c.time24||'19:00')+':00');if(!isNaN(dt))targetDate=dt;}if(c.mapUrl)document.getElementById('mapLink').href=c.mapUrl;if(c.verse)document.querySelector('.verse p').textContent=c.verse;if(c.rsvpPhone)window.NOVA_RSVP_PHONE=c.rsvpPhone;}catch(e){}}
@@ -377,8 +378,9 @@ t10FontStyle.textContent=`
 document.head.appendChild(t10FontStyle);
 t10LoadPageFonts();
 
-applyConfig();
 let targetDate=new Date('2027-11-22T19:00:00');
+async function loadPublishedT10(){const slug=new URLSearchParams(location.search).get("invite");if(slug){try{const cfg=window.NOVA_SUPABASE_CONFIG||{};const u=new URL(cfg.url+"/rest/v1/invitations");u.searchParams.set("select","data");u.searchParams.set("slug","eq."+slug);u.searchParams.set("template_id","eq.template-10");u.searchParams.set("status","eq.published");const r=await fetch(u,{headers:{apikey:cfg.anonKey,Authorization:"Bearer "+cfg.anonKey,Accept:"application/json"},cache:"no-store"});if(!r.ok)throw new Error("تعذر تحميل الدعوة");const rows=await r.json();if(!rows.length)throw new Error("رابط الدعوة غير موجود");const d=rows[0].data||{};localStorage.setItem(CFG_KEY,JSON.stringify(d.config||{}));localStorage.setItem(T10_FONT_KEY,JSON.stringify(d.fonts||{}));}catch(err){console.error(err);document.body.insertAdjacentHTML("afterbegin",'<div style="padding:16px;text-align:center;background:#f8e9e5;color:#874">تعذر تحميل الدعوة. يرجى التواصل مع أصحاب الدعوة.</div>');return}}applyConfig();await t10LoadPageFonts()}
+loadPublishedT10();
 function tick(){let d=Math.max(0,targetDate-Date.now()),s=Math.floor(d/1000);document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('seconds').textContent=String(s%60).padStart(2,'0')}
 tick();setInterval(tick,1000);
 const intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),heroVideo=document.getElementById('heroVideo');
