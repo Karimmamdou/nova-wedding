@@ -221,17 +221,30 @@ function applyProject(project){
  setText('eventDateText',d.dateLabel||'20 نوفمبر 2026');
  setText('venueName',d.venue||'قاعة ...');setText('venueCity',d.city||'الرياض، المملكة العربية السعودية');
  setText('eventTime',d.time||'من 8:00 مساءً حتى 12:00');
- const locationLink=document.getElementById('locationLink'); if(locationLink){if(d.mapUrl){locationLink.href=d.mapUrl;locationLink.style.display='inline-block'}else{locationLink.href='#';locationLink.style.display='none'}}
+ const locationLink=document.getElementById('locationLink'); if(locationLink){const mapQuery=[d.venue,d.city].filter(Boolean).join(' ');locationLink.href=(d.mapUrl&&d.mapUrl.trim())?d.mapUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery||'قاعة زفاف الرياض');locationLink.style.display='inline-flex';locationLink.target='_blank';locationLink.rel='noopener noreferrer';}
  const nameFont=d.nameFont||'Aref Ruqaa',headingFont=d.headingFont||'Aref Ruqaa'; document.querySelectorAll('.heroNames').forEach(el=>el.style.fontFamily='"'+nameFont+'",serif'); document.querySelectorAll('.sectionTitle,footer #coupleNames').forEach(el=>el.style.fontFamily='"'+headingFont+'",serif');
  const gallery=document.getElementById('galleryGrid'); if(gallery){const images=Array.isArray(d.gallery)?d.gallery.filter(x=>typeof x==='string'&&x):[];if(images.length){gallery.innerHTML='';images.forEach((src,index)=>{const tile=document.createElement('div');tile.className='photo';const img=document.createElement('img');img.src=src;img.alt='صورة من معرض العروسين '+(index+1);img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';tile.appendChild(img);gallery.appendChild(tile)})}}
  document.title=`دعوة زفاف | ${d.groom||'العريس'} & ${d.bride||'العروس'}`;
  if(d.theme==='floral'||project.template==='floral')document.body.classList.add('theme-floral');
  if(d.theme==='classic'||project.template==='classic')document.body.classList.add('theme-classic');
- const target=d.dateISO?new Date(`${d.dateISO}T${d.time24||'20:00'}:00+03:00`).getTime():null;
- if(target&&!Number.isNaN(target)){
-  const update=()=>{let diff=Math.max(0,target-Date.now());for(const [id,v] of Object.entries({days:86400000,hours:3600000,minutes:60000,seconds:1000})){let n=id==='days'?Math.floor(diff/v):Math.floor(diff/v)%(id==='hours'?24:60);const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')}};
-  update();setInterval(update,1000);
- }
+ startCountdown(d.dateISO,d.time24);
+}
+let countdownTimer=null;
+function startCountdown(dateISO,time24){
+ if(countdownTimer!==null){clearInterval(countdownTimer);countdownTimer=null;}
+ const datePart=(dateISO||'').trim();
+ const timePart=(time24||'20:00').trim();
+ const target=datePart?new Date(`${datePart}T${timePart}:00+03:00`).getTime():null;
+ const ids={days:86400000,hours:3600000,minutes:60000,seconds:1000};
+ const update=()=>{
+  if(!target||Number.isNaN(target)){for(const id of Object.keys(ids)){const el=document.getElementById(id);if(el)el.textContent='00';}return;}
+  const diff=Math.max(0,target-Date.now());
+  for(const [id,unit] of Object.entries(ids)){
+   const value=id==='days'?Math.floor(diff/unit):Math.floor(diff/unit)%(id==='hours'?24:60);
+   const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0');
+  }
+ };
+ update();countdownTimer=setInterval(update,1000);
 }
 let project=readProject();
 const inviteSlug=params.get('invite');
@@ -322,6 +335,5 @@ sizeIntroVideo();
 
 function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2500)}
 document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();showToast('تم استلام ردك تجريبياً. سيتم ربط قاعدة البيانات في المرحلة التالية.')});
-const target=project?.data?.dateISO ? new Date(`${project.data.dateISO}T${project.data.time24 || '20:00'}:00+03:00`).getTime() : new Date('2026-11-20T20:00:00+03:00').getTime();
-function tick(){let diff=Math.max(0,target-Date.now());for(const [id,v] of Object.entries({days:86400000,hours:3600000,minutes:60000,seconds:1000})){let n=id==='days'?Math.floor(diff/v):Math.floor(diff/v)%(id==='hours'?24:60);document.getElementById(id).textContent=String(n).padStart(2,'0')}}tick();setInterval(tick,1000);
+// Countdown is initialized exactly once by applyProject after invitation data loads.
 </script></body></html>
