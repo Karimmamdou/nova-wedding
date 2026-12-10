@@ -677,7 +677,7 @@ function initBlossoms(){
  }
  resize();addEventListener('resize',resize,{passive:true});requestAnimationFrame(draw);
 }
-data=readData();applyData(data);countdown();initReveal();initHeroFade();initCurtainVideo();initValentinoIntro();initBlossoms();
+(async()=>{data=readData();const slug=new URLSearchParams(location.search).get('invite');if(slug){try{const cfg=window.NOVA_SUPABASE_CONFIG||{};const u=new URL(cfg.url+'/rest/v1/invitations');u.searchParams.set('select','data');u.searchParams.set('slug','eq.'+slug);u.searchParams.set('template_id','eq.template-05');u.searchParams.set('status','eq.published');const r=await fetch(u,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('تعذر تحميل الدعوة المنشورة');const rows=await r.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود أو غير منشور');data=rows[0].data||{};}catch(err){console.error(err);document.body.insertAdjacentHTML('afterbegin','<div style="padding:16px;text-align:center;background:#f8e9e5;color:#874">تعذر تحميل بيانات الدعوة. يرجى التواصل مع أصحاب الدعوة.</div>');return}}applyData(data);countdown();initReveal();initHeroFade();initCurtainVideo();initValentinoIntro();initBlossoms();})();
 </script>
 <script>
 document.querySelectorAll('img[src]').forEach(img=>{
