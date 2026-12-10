@@ -532,7 +532,7 @@ function initBlossoms(){
  function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);items.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y*.012)*.28+p.dr;p.rot+=.003;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle='#98709a';for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-p.r,p.r*.58,p.r,0,0,Math.PI*2);ctx.fill()}ctx.restore();if(p.y>innerHeight+20){p.y=-20;p.x=Math.random()*innerWidth}});if(!reduced)requestAnimationFrame(draw)}
  resize();window.addEventListener('resize',resize,{passive:true});if(!reduced)requestAnimationFrame(draw);
 }
-data=readData();applyData(data);countdown();initPaperLayers();initReveal();initHeroFade();initBlossoms();
+(async()=>{data=readData();const slug=new URLSearchParams(location.search).get('invite');if(slug){try{const cfg=window.NOVA_SUPABASE_CONFIG||{};const u=new URL(cfg.url+'/rest/v1/invitations');u.searchParams.set('select','data');u.searchParams.set('slug','eq.'+slug);u.searchParams.set('template_id','eq.template-04');u.searchParams.set('status','eq.published');const r=await fetch(u,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('تعذر تحميل الدعوة المنشورة');const rows=await r.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود أو غير منشور');data=rows[0].data||{};}catch(err){console.error(err);document.body.insertAdjacentHTML('afterbegin','<div style="padding:16px;text-align:center;background:#f8e9e5;color:#874">تعذر تحميل بيانات الدعوة. يرجى التواصل مع أصحاب الدعوة.</div>');return}}applyData(data);countdown();initPaperLayers();initReveal();initHeroFade();initBlossoms();})();
 
 </script>
 </body></html>
