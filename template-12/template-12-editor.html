@@ -23,7 +23,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-b
 </head>
 <body>
 <header><div class="brand">Nova Wedding · Cupid 012</div><div class="toolbar">
-<a href="template-12-cupid.html?v=14" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
+<a href="template-12-cupid.html?v=15" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
 <button type="button" id="saveBtn">حفظ التعديلات</button></div></header>
 <main>
 <section class="panel">
@@ -68,45 +68,52 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-b
 <div class="field"><label for="program6Time">موعد الفقرة 6</label><input id="program6Time" value="23:00" dir="ltr"></div><div class="field"><label for="program6Name">اسم الفقرة 6</label><input id="program6Name" value="الرقصة الأولى"></div>
 <p class="hint">خلفية البرنامج: assets/cupid-program-bg.webp — خط زمني مزخرف مع رسومات الورود.</p>
 
-<div class="status" id="status" role="status"></div>
+<h2 class="section-title">الأمسية الترحيبية — Welcome Soirée</h2>
+<div class="field"><label for="welcomeDate">تاريخ الأمسية</label><input id="welcomeDate" value="٢٦ يوليو"></div>
+<div class="field"><label for="welcomeTitle">عنوان الأمسية</label><input id="welcomeTitle" value="أمسية ترحيبية"></div>
+<div class="field"><label for="welcomeVenue">اسم المكان</label><input id="welcomeVenue" value="سا تيراسا"></div>
+<div class="field"><label for="welcomePlace">اسم المنتجع</label><input id="welcomePlace" value="سون بونيولا"></div>
+<div class="field"><label for="welcomeDescription">وصف الأمسية</label><textarea id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</textarea></div>
+<p class="hint">خلفية القسم: assets/cupid-welcome-bg.webp — الإطار الأخضر والزهور والملائكة كما في التصميم المرفق.</p>
+\n<div class="status" id="status" role="status"></div>
 </section>
 <section class="panel preview"><h1>Live Preview</h1><p class="hint">المعاينة تتحدث فور تغيير أي حقل.</p>
-<iframe id="previewFrame" src="template-12-cupid.html?v=4" title="Cupid invitation preview"></iframe></section>
+<iframe id="previewFrame" src="template-12-cupid.html?v=15" title="Cupid invitation preview"></iframe></section>
 </main>
 <script>
 (()=>{
 const heroKeys=['groomName','brideName','inviteLine1','inviteLine2','dateMonth','dateDay','dateWeekday','dateYear','venueLabel','venueName'];
 const locationKeys=['locationTitle','locationSubtitle','locationVenue','locationPlace','locationDate','locationTime','locationMapUrl'];
-const programKeys=["programTitle","programDate","programTagline","program1Time","program1Name","program2Time","program2Name","program3Time","program3Name","program4Time","program4Name","program5Time","program5Name","program6Time","program6Name"];
+const welcomeKeys=["welcomeDate","welcomeTitle","welcomeVenue","welcomePlace","welcomeDescription"];\nconst programKeys=["programTitle","programDate","programTagline","program1Time","program1Name","program2Time","program2Name","program3Time","program3Name","program4Time","program4Name","program5Time","program5Name","program6Time","program6Name"];
 const countdownField=document.getElementById('countdownTargetDate');
 const heroDefaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
 const programDefaults={"programTitle":"برنامج الحفل","programDate":"الثلاثاء 27 يوليو 2027","programTagline":"من مشروبات الغروب حتى الرقصة الأخيرة","program1Time":"17:00","program1Name":"وصول الضيوف ومشروبات الترحيب","program2Time":"17:30","program2Name":"مراسم الزفاف","program3Time":"19:15","program3Name":"ساعة الكوكتيل","program4Time":"20:30","program4Name":"العشاء","program5Time":"22:30","program5Name":"تقطيع الكعكة وكلمات التهنئة","program6Time":"23:00","program6Name":"الرقصة الأولى"};
 const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
-const allKeys=[...heroKeys,...locationKeys,...programKeys];
+const welcomeDefaults={welcomeDate:'٢٦ يوليو',welcomeTitle:'أمسية ترحيبية',welcomeVenue:'سا تيراسا',welcomePlace:'سون بونيولا',welcomeDescription:'ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.'};\nconst allKeys=[...heroKeys,...locationKeys,...programKeys,...welcomeKeys];
 const fields=Object.fromEntries(allKeys.map(k=>[k,document.getElementById(k)]));
 const frame=document.getElementById('previewFrame'),status=document.getElementById('status');
 const values=keys=>Object.fromEntries(keys.map(k=>[k,fields[k].value.trim()]));
 const sendHero=()=>{const d=values(heroKeys);try{localStorage.setItem('nova-cupid-hero-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_HERO_PREVIEW',payload:d},location.origin)};
 const sendLocation=()=>{const d=values(locationKeys);try{localStorage.setItem('nova-cupid-location-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_LOCATION_PREVIEW',payload:d},location.origin)};
 const sendProgram=()=>{const d=values(programKeys);try{localStorage.setItem('nova-cupid-program-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_PROGRAM_PREVIEW',payload:d},location.origin)};
-const sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};
+const sendWelcome=()=>{const d=values(welcomeKeys);try{localStorage.setItem('nova-cupid-welcome-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_WELCOME_PREVIEW',payload:d},location.origin)};\nconst sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};
 heroKeys.forEach(k=>fields[k].addEventListener('input',sendHero));
 locationKeys.forEach(k=>fields[k].addEventListener('input',sendLocation));
-programKeys.forEach(k=>fields[k].addEventListener('input',sendProgram));
+programKeys.forEach(k=>fields[k].addEventListener('input',sendProgram));\nwelcomeKeys.forEach(k=>fields[k].addEventListener('input',sendWelcome));
 countdownField.addEventListener('input',sendCountdown);
-const save=()=>{sendHero();sendLocation();sendProgram();sendCountdown();status.textContent='تم حفظ بيانات الأقسام الثلاثة على هذا الجهاز.'};
+const save=()=>{sendHero();sendLocation();sendProgram();sendWelcome();sendCountdown();status.textContent='تم حفظ بيانات الأقسام الأربعة على هذا الجهاز.'};
 document.getElementById('saveBtn').addEventListener('click',save);
 document.getElementById('saveBtn2').addEventListener('click',save);
 document.getElementById('resetBtn').addEventListener('click',()=>{
-Object.entries({...heroDefaults,...locationDefaults,...programDefaults}).forEach(([k,v])=>{fields[k].value=v});
+Object.entries({...heroDefaults,...locationDefaults,...programDefaults,...welcomeDefaults}).forEach(([k,v])=>{fields[k].value=v});
 countdownField.value='2027-07-27';save();
 });
-frame.addEventListener('load',()=>{sendHero();sendLocation();sendProgram();sendCountdown()});
+frame.addEventListener('load',()=>{sendHero();sendLocation();sendProgram();sendWelcome();sendCountdown()});
 try{
 const h=JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null');if(h)heroKeys.forEach(k=>{if(h[k]!=null)fields[k].value=h[k]});
 const l=JSON.parse(localStorage.getItem('nova-cupid-location-v1')||'null');if(l)locationKeys.forEach(k=>{if(l[k]!=null)fields[k].value=l[k]});
 const p=JSON.parse(localStorage.getItem('nova-cupid-program-v1')||'null');if(p)programKeys.forEach(k=>{if(p[k]!=null)fields[k].value=p[k]});
-const d=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(d?.targetDate)countdownField.value=d.targetDate;
+const w=JSON.parse(localStorage.getItem('nova-cupid-welcome-v1')||'null');if(w)welcomeKeys.forEach(k=>{if(w[k]!=null)fields[k].value=w[k]});\nconst d=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(d?.targetDate)countdownField.value=d.targetDate;
 }catch(e){}
 })();
 </script>
