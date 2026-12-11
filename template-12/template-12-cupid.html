@@ -105,6 +105,26 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .welcome-place{font:400 clamp(15px,4vw,20px)/1.3 var(--ruqaa);color:#e8dfc8;letter-spacing:.08em}
 .welcome-description{font:400 clamp(17px,4.5vw,22px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
 @media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:16px;line-height:1.65}}
+
+.rsvp-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#faf7f4;color:#626747}
+.rsvp-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
+.rsvp-title{position:absolute;z-index:1;top:4.3%;left:12%;right:12%;margin:0;text-align:center;font:400 clamp(30px,8vw,40px)/1.1 var(--serif);letter-spacing:.08em;color:#66694b}
+.rsvp-deadline{position:absolute;z-index:1;top:17.2%;left:17%;right:17%;text-align:center;direction:rtl;font:400 clamp(14px,3.7vw,18px)/1.65 var(--ruqaa);color:#85816f}
+.rsvp-question{position:absolute;z-index:1;top:27.2%;left:14%;right:14%;text-align:center;direction:rtl;font:400 clamp(16px,4.2vw,20px)/1.4 var(--ruqaa);color:#68694f}
+.rsvp-choice{position:absolute;z-index:2;left:14%;right:14%;height:7.1%;display:flex;align-items:center;justify-content:center;direction:rtl;text-align:center;padding:0 13% 0 10%;font:400 clamp(15px,3.9vw,19px)/1.35 var(--ruqaa);color:#77725f;cursor:pointer}
+.rsvp-choice--yes{top:29.5%}.rsvp-choice--no{top:37.9%}
+.rsvp-choice input{appearance:none;position:absolute;left:5.8%;top:50%;transform:translateY(-50%);width:24px;height:24px;margin:0;border:1.5px solid #737653;border-radius:50%;background:#faf7f4;cursor:pointer}
+.rsvp-choice input:checked{border:8px solid #626b43;background:#faf7f4}
+.rsvp-name-label,.rsvp-message-label{position:absolute;z-index:1;left:15%;right:15%;text-align:center;direction:rtl;font:400 clamp(15px,3.9vw,19px)/1.35 var(--ruqaa);color:#77725f}
+.rsvp-name-label{top:46.7%}.rsvp-message-label{top:63.1%}
+.rsvp-name-input,.rsvp-message-input{position:absolute;z-index:2;left:18%;right:18%;width:64%;border:0;outline:0;background:transparent;color:#68694f;text-align:right;direction:rtl;font:400 clamp(14px,3.6vw,17px)/1.6 var(--ruqaa);padding:8px 10px}
+.rsvp-name-input{top:51.2%;height:5.3%}
+.rsvp-message-input{top:67.2%;height:12.1%;resize:none}
+.rsvp-name-input::placeholder,.rsvp-message-input::placeholder{color:#aaa28f;opacity:1}
+.rsvp-submit{position:absolute;z-index:2;top:87.1%;left:14%;right:14%;width:72%;height:6.5%;border:0;border-radius:8px;background:transparent;color:#f8f5ec;font:400 clamp(15px,4vw,19px)/1.2 var(--serif);letter-spacing:.12em;cursor:pointer}
+.rsvp-status{position:absolute;z-index:3;top:94%;left:12%;right:12%;text-align:center;direction:rtl;font:400 13px/1.4 var(--ruqaa);color:#68694f}
+@media(max-width:360px){.rsvp-title{font-size:28px}.rsvp-deadline{font-size:13px}.rsvp-question{font-size:15px}.rsvp-choice{font-size:13px}.rsvp-name-label,.rsvp-message-label{font-size:14px}.rsvp-name-input,.rsvp-message-input{font-size:13px}.rsvp-choice input{width:21px;height:21px}}
+
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
@@ -179,6 +199,22 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 </div>
 
 <section class="welcome-section" id="welcome" aria-label="الأمسية الترحيبية"><div class="welcome-copy"><div class="welcome-date" id="welcomeDate">٢٦ يوليو</div><h2 class="welcome-title" id="welcomeTitle">أمسية ترحيبية</h2><div class="welcome-venue" id="welcomeVenue">سا تيراسا</div><div class="welcome-place" id="welcomePlace">سون بونيولا</div><p class="welcome-description" id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</p></div></section>
+
+<section class="rsvp-section" id="rsvp" aria-label="تأكيد الحضور">
+<img class="rsvp-art" src="assets/cupid-rsvp-bg.webp?v=1" alt="" loading="eager" decoding="async">
+<h2 class="rsvp-title" id="rsvpTitle">تأكيد الحضور</h2>
+<p class="rsvp-deadline" id="rsvpDeadline">نرجو تأكيد الحضور في موعد أقصاه 15 مايو 2027.</p>
+<div class="rsvp-question" id="rsvpQuestion">هل ستتمكنون من الحضور؟</div>
+<label class="rsvp-choice rsvp-choice--yes"><input type="radio" name="rsvpAttendance" id="rsvpYes" value="yes" checked><span id="rsvpYesLabel">يسعدنا الحضور</span></label>
+<label class="rsvp-choice rsvp-choice--no"><input type="radio" name="rsvpAttendance" id="rsvpNo" value="no"><span id="rsvpNoLabel">نعتذر عن الحضور</span></label>
+<label class="rsvp-name-label" id="rsvpNameLabel" for="rsvpName">الاسم بالكامل</label>
+<input class="rsvp-name-input" id="rsvpName" name="guestName" autocomplete="name" placeholder="اكتبوا أسماءكم هنا" required>
+<label class="rsvp-message-label" id="rsvpMessageLabel" for="rsvpMessage">رسالة للعروسين</label>
+<textarea class="rsvp-message-input" id="rsvpMessage" name="guestMessage" placeholder="يسعدنا أن نسمع منكم."></textarea>
+<button class="rsvp-submit" id="rsvpSubmit" type="button">إرسال الرد</button>
+<p class="rsvp-status" id="rsvpStatus" aria-live="polite"></p>
+</section>
+
 </main>
 <script>
 (()=>{const hero=document.getElementById('hero'),video=document.getElementById('heroVideo');
@@ -227,6 +263,13 @@ const welcomeDefaults={welcomeDate:'٢٦ يوليو',welcomeTitle:'أمسية ت
 const applyWelcome=data=>Object.entries(welcomeDefaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=data&&data[k]!=null&&data[k]!==''?data[k]:v});
 try{applyWelcome(JSON.parse(localStorage.getItem('nova-cupid-welcome-v1')||'null'))}catch(e){applyWelcome(welcomeDefaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_WELCOME_PREVIEW')applyWelcome(e.data.payload||welcomeDefaults)});
+
+const rsvpDefaults={rsvpTitle:'تأكيد الحضور',rsvpDeadline:'نرجو تأكيد الحضور في موعد أقصاه 15 مايو 2027.',rsvpQuestion:'هل ستتمكنون من الحضور؟',rsvpYesLabel:'يسعدنا الحضور',rsvpNoLabel:'نعتذر عن الحضور',rsvpNameLabel:'الاسم بالكامل',rsvpNamePlaceholder:'اكتبوا أسماءكم هنا',rsvpMessageLabel:'رسالة للعروسين',rsvpMessagePlaceholder:'يسعدنا أن نسمع منكم.',rsvpSubmit:'إرسال الرد'};
+const applyRsvp=data=>Object.entries(rsvpDefaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el){const value=data&&data[k]!=null&&data[k]!==''?data[k]:v;if(k.endsWith('Placeholder'))el.placeholder=value;else el.textContent=value}});
+try{applyRsvp(JSON.parse(localStorage.getItem('nova-cupid-rsvp-v1')||'null'))}catch(e){applyRsvp(rsvpDefaults)}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_RSVP_PREVIEW')applyRsvp(e.data.payload||rsvpDefaults)});
+document.getElementById('rsvpSubmit').addEventListener('click',()=>{const name=document.getElementById('rsvpName');if(!name.value.trim()){name.focus();return}document.getElementById('rsvpStatus').textContent='سيتم تفعيل استقبال الردود بعد ربط قاعدة البيانات.'});
+
 const pad=n=>String(n).padStart(2,'0');
 function updateCountdown(){
  let diff=Math.max(0,targetDate-Date.now());
