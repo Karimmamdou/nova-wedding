@@ -107,8 +107,8 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .welcome-description{font:400 clamp(18.4px,4.86vw,23.8px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
 @media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:17.3px;line-height:1.65}}
 
-.rsvp-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#faf7f4;color:#626747}
-.rsvp-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
+.rsvp-section{position:relative;z-index:3;width:100%;margin-top:-22px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#626747}
+.rsvp-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 42px);mask-image:linear-gradient(to bottom,transparent 0,black 42px)}
 .rsvp-title{position:absolute;z-index:1;top:4.3%;left:12%;right:12%;margin:0;text-align:center;font:400 clamp(30px,8vw,40px)/1.1 var(--serif);letter-spacing:.08em;color:#66694b}
 .rsvp-deadline{position:absolute;z-index:1;top:17.2%;left:17%;right:17%;text-align:center;direction:rtl;font:400 clamp(15.1px,4.00vw,19.4px)/1.65 var(--ruqaa);color:#85816f}
 .rsvp-question{position:absolute;z-index:1;top:24.5%;left:14%;right:14%;text-align:center;direction:rtl;font:400 clamp(17.3px,4.54vw,21.6px)/1.4 var(--ruqaa);color:#68694f}
