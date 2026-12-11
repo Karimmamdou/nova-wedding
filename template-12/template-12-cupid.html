@@ -77,7 +77,13 @@ let shown=false;const reveal=()=>{if(shown)return;shown=true;hero.classList.add(
 video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});video.addEventListener('ended',()=>{reveal();try{video.currentTime=Math.max(0,video.duration-.04)}catch(e){}});
 video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)reveal()},5200);
 
-const targetDate=new Date(2027,6,27,0,0,0,0).getTime();
+let countdownTarget='2027-07-27';
+const parseTarget=value=>{const parts=String(value||'2027-07-27').split('-').map(Number);return new Date(parts[0],parts[1]-1,parts[2],0,0,0,0).getTime()};
+let targetDate=parseTarget(countdownTarget);
+const setCountdownTarget=value=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value||'')))return;countdownTarget=value;targetDate=parseTarget(value);const d=new Date(targetDate);document.getElementById('countdownUntil').textContent='Until '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(d);updateCountdown()};
+try{const savedCountdown=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(savedCountdown?.targetDate)setCountdownTarget(savedCountdown.targetDate)}catch(e){}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_COUNTDOWN_PREVIEW')setCountdownTarget(e.data.payload?.targetDate)});
+
 const pad=n=>String(n).padStart(2,'0');
 function updateCountdown(){
  let diff=Math.max(0,targetDate-Date.now());
