@@ -115,10 +115,10 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .rsvp-choice{position:absolute;z-index:2;left:14%;right:14%;height:6.3%;display:flex;align-items:center;justify-content:center;direction:rtl;text-align:center;padding:0 13% 0 10%;font:400 clamp(15px,3.9vw,19px)/1.35 var(--ruqaa);color:#77725f;cursor:pointer}
 .rsvp-choice--yes{top:29.7%}.rsvp-choice--no{top:38.1%}
 .rsvp-choice input{appearance:none;position:absolute;left:5.8%;top:50%;transform:translateY(-50%);width:28px;height:28px;margin:0;opacity:0;cursor:pointer}
-.rsvp-choice::before{content:"";position:absolute;z-index:3;left:5.8%;top:50%;transform:translateY(-50%);width:28px;height:28px;box-sizing:border-box;border:1.5px solid #737653;border-radius:50%;background:#faf7f4;pointer-events:none}
+.rsvp-choice::before{content:"";position:absolute;z-index:3;left:5.8%;top:20%;transform:translateY(-50%);width:28px;height:28px;box-sizing:border-box;border:1.5px solid #737653;border-radius:50%;background:#faf7f4;pointer-events:none}
 .rsvp-choice--no::before{background:#e9e9df}
 .rsvp-choice:has(input:checked)::before{border:8px solid #626b43}
-.rsvp-choice span{position:relative;z-index:4;transform:translateY(-3px)}
+.rsvp-choice span{position:relative;z-index:4;transform:translateY(-18px)}
 .rsvp-name-label,.rsvp-message-label{position:absolute;z-index:1;left:15%;right:15%;text-align:center;direction:rtl;font:400 clamp(15px,3.9vw,19px)/1.35 var(--ruqaa);color:#77725f}
 .rsvp-name-label{top:45.6%}.rsvp-message-label{top:61.9%}
 .rsvp-name-input,.rsvp-message-input{position:absolute;z-index:2;left:18%;right:18%;width:64%;border:0;outline:0;background:transparent;color:#68694f;text-align:right;direction:rtl;font:400 clamp(14px,3.6vw,17px)/1.6 var(--ruqaa);padding:8px 10px}
@@ -139,7 +139,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
-<video class="hero__video" id="heroVideo" autoplay muted playsinline loop preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
+<video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
 <div class="hero__veil"></div>
 <div class="hero__copy" id="heroCopy">
 <div class="names"><span class="name" id="groomName">أحمد</span><span class="name-join" aria-hidden="true">و</span><span class="name" id="brideName">ياسمين</span></div>
@@ -253,7 +253,7 @@ const apply=data=>{
 try{apply(JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null'))}catch(e){apply(defaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_HERO_PREVIEW')apply(e.data.payload||defaults)});
 let shown=false;const reveal=()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}};
-video.loop=true;video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});
+video.loop=false;video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});
 video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)reveal()},5200);
 
 let countdownTarget='2027-07-27';
