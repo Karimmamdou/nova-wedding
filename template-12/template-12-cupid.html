@@ -49,7 +49,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .location-heading{position:absolute;z-index:2;top:40%;left:8%;right:8%;text-align:center;direction:rtl}
 .location-title{font:400 clamp(36px,10vw,52px)/1.05 var(--ruqaa);color:#f7f1df;margin:0;text-shadow:0 1px 5px rgba(0,0,0,.18)}
 .location-subtitle{font:400 clamp(15px,4.2vw,21px)/1.4 var(--ruqaa);letter-spacing:.08em;color:#e5ddc6;margin-top:8px}
-.location-details{position:absolute;z-index:2;top:57%;left:19%;right:19%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;direction:rtl}
+.location-details{position:absolute;z-index:2;top:53%;left:19%;right:19%;bottom:10%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;direction:rtl}
 .location-venue{font:400 clamp(29px,8vw,39px)/1.05 var(--ruqaa);color:#f7f1df}
 .location-place{font:400 clamp(14px,3.7vw,18px)/1.3 var(--ruqaa);letter-spacing:.12em;color:#d8d3b8}
 .location-description{font:400 clamp(15px,4vw,19px)/1.7 var(--ruqaa);color:#f0ead8;text-wrap:balance;max-width:100%;margin:8px 0}
@@ -57,7 +57,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .location-time{font:400 clamp(23px,6.5vw,30px)/1.1 var(--ruqaa);color:#f7f1df;direction:ltr}
 .location-map{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 24px;border:1px solid rgba(242,235,215,.72);background:rgba(27,39,18,.24);color:#f7f1df;text-decoration:none;font:400 clamp(14px,3.7vw,18px)/1.3 var(--ruqaa);letter-spacing:.04em}
 .location-map:active{background:rgba(255,255,255,.12)}
-@media(max-height:760px){.location-section{min-height:680px}.location-section::before{height:120px}.location-heading{top:39%}.location-details{top:55%;bottom:4%}.location-description{font-size:15px;line-height:1.5}}
+@media(max-height:760px){.location-section{min-height:680px}.location-section::before{height:120px}.location-heading{top:39%}.location-details{top:51%;bottom:10%}.location-description{font-size:15px;line-height:1.5}}
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
@@ -92,7 +92,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
   <div class="location-details">
     <div class="location-venue" id="locationVenue">سا تافونا</div>
     <div class="location-place" id="locationPlace">سون بونيولا</div>
-    <p class="location-description" id="locationDescription">مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.</p>
+    
     <div class="location-date" id="locationDate">الثلاثاء 27 يوليو 2027</div>
     <div class="location-time" id="locationTime">5:30 مساءً</div>
     <a class="location-map" id="locationMap" href="https://www.google.com/maps/search/?api=1&amp;query=Sa+Tafona+Son+Bunyola+Mallorca" target="_blank" rel="noopener">عرض الموقع على الخريطة</a>
@@ -118,7 +118,7 @@ try{const savedCountdown=JSON.parse(localStorage.getItem('nova-cupid-countdown-v
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_COUNTDOWN_PREVIEW')setCountdownTarget(e.data.payload?.targetDate)});
 
 
-const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDescription:'مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
+const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
 const applyLocation=data=>{Object.entries(locationDefaults).forEach(([k,v])=>{const el=document.getElementById(k==='locationMapUrl'?'locationMap':k);if(!el)return;if(k==='locationMapUrl')el.href=data&&data[k]?data[k]:v;else el.textContent=data&&data[k]!=null&&data[k]!==''?data[k]:v})};
 try{applyLocation(JSON.parse(localStorage.getItem('nova-cupid-location-v1')||'null'))}catch(e){applyLocation(locationDefaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_LOCATION_PREVIEW')applyLocation(e.data.payload||locationDefaults)});
