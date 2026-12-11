@@ -137,6 +137,20 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .closing-credit{position:absolute;z-index:1;left:10%;right:10%;bottom:6.5%;text-align:center;direction:ltr;font:500 clamp(13px,3.5vw,17px)/1.4 var(--serif);letter-spacing:.045em;color:rgba(95,91,75,.72)}
 @media(max-width:360px){.closing-names{font-size:37.8px;top:35%}.closing-name-join{font-size:23.8px}.closing-date{font-size:16.2px}.closing-credit{font-size:11.9px;bottom:6%}}
 
+
+/* Experimental interactions: scratch reveal + scroll-driven cloud curtain */
+.scratch-reveal{position:absolute;z-index:3;left:12%;right:12%;bottom:7.5%;height:13.5%;min-height:94px;border:1px solid rgba(112,105,82,.28);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.34);box-shadow:0 8px 24px rgba(62,58,42,.08);text-align:center}
+.scratch-reveal__message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;color:#465633;direction:rtl}
+.scratch-reveal__eyebrow{font:400 clamp(13px,3.5vw,16px)/1.2 var(--ruqaa);color:#77745f}
+.scratch-reveal__secret{font:400 clamp(19px,5.2vw,26px)/1.25 var(--ruqaa)}
+.scratch-reveal__canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .45s ease}
+.scratch-reveal.is-cleared .scratch-reveal__canvas{opacity:0;pointer-events:none}
+.scratch-reveal__hint{position:absolute;z-index:2;bottom:7px;left:0;right:0;pointer-events:none;font:400 11px/1.2 var(--serif);letter-spacing:.08em;color:rgba(70,86,51,.76)}
+.scratch-reveal__assist{position:absolute;z-index:4;top:7px;right:9px;border:0;background:rgba(247,243,235,.82);color:#596342;border-radius:20px;padding:4px 9px;font:400 11px var(--ruqaa)}
+.program-cloud-curtain{position:absolute;z-index:4;top:0;left:0;right:0;height:205px;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)}
+.program-cloud-curtain svg{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 9px rgba(50,52,37,.06))}
+@media(prefers-reduced-motion:reduce){.scratch-reveal__canvas{transition:none}.program-cloud-curtain{display:none}}
+
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
@@ -159,6 +173,16 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
     <div class="countdown-unit"><span class="countdown-number" id="countHours">00</span><span class="countdown-label">Hours</span></div>
     <div class="countdown-unit"><span class="countdown-number" id="countMinutes">00</span><span class="countdown-label">Minutes</span></div>
     <div class="countdown-unit"><span class="countdown-number" id="countSeconds">00</span><span class="countdown-label">Seconds</span></div>
+  </div>
+
+  <div class="scratch-reveal" id="scratchReveal" aria-label="اكشفوا رسالة العروسين بالخدش">
+    <div class="scratch-reveal__message">
+      <span class="scratch-reveal__eyebrow">رسالة صغيرة لكم</span>
+      <span class="scratch-reveal__secret">فرحتنا لا تكتمل إلا بكم</span>
+    </div>
+    <canvas class="scratch-reveal__canvas" id="scratchCanvas" aria-label="اخدش هنا لاكتشاف الرسالة"></canvas>
+    <span class="scratch-reveal__hint">SCRATCH TO REVEAL</span>
+    <button class="scratch-reveal__assist" id="scratchRevealButton" type="button">اكشف الرسالة</button>
   </div>
 </section>
 
@@ -191,6 +215,18 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 <div class="program-item program-item--right" style="--item-top:66.8%"><span class="program-time" id="program4Time">20:30</span><span class="program-name" id="program4Name">مأدبة العشاء</span></div>
 <div class="program-item program-item--left" style="--item-top:76.8%"><span class="program-time" id="program5Time">22:30</span><span class="program-name" id="program5Name">تقطيع كعكة الزفاف وكلمات التهنئة</span></div>
 <div class="program-item program-item--right" style="--item-top:85.5%"><span class="program-time" id="program6Time">23:00</span><span class="program-name" id="program6Name">الرقصة الأولى</span></div>
+
+<div class="program-cloud-curtain" id="programCloudCurtain" aria-hidden="true">
+  <svg viewBox="0 0 520 205" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#f7f3eb" d="M0 0H520V105
+      C505 105 499 88 482 88 C465 88 460 111 442 111
+      C424 111 418 83 397 83 C376 83 371 111 350 111
+      C329 111 323 91 302 91 C281 91 275 119 253 119
+      C231 119 225 91 204 91 C183 91 177 112 156 112
+      C135 112 129 84 108 84 C87 84 81 108 60 108
+      C39 108 33 91 18 91 C8 91 4 98 0 101Z"/>
+  </svg>
+</div>
 </section>
 
 <section class="gifts-section" id="gifts" aria-label="هدايا الزفاف">
@@ -315,4 +351,61 @@ function updateCountdown(){
 updateCountdown();setInterval(updateCountdown,1000);
 
 })();
+
+/* Scratch reveal interaction */
+(()=>{
+ const card=document.getElementById('scratchReveal');
+ const canvas=document.getElementById('scratchCanvas');
+ const revealButton=document.getElementById('scratchRevealButton');
+ if(!card||!canvas)return;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ let drawing=false,lastPoint=null,checkTimer=0;
+ const resize=()=>{
+   const rect=card.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.max(1,Math.round(rect.width*dpr));
+   canvas.height=Math.max(1,Math.round(rect.height*dpr));
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   ctx.globalCompositeOperation='source-over';
+   ctx.fillStyle='#d8d0bf';ctx.fillRect(0,0,rect.width,rect.height);
+   ctx.fillStyle='rgba(255,255,255,.26)';
+   for(let x=10;x<rect.width;x+=18)for(let y=8;y<rect.height;y+=18){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill()}
+   ctx.fillStyle='#65694a';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.font='16px Georgia';ctx.fillText('✧  SCRATCH HERE  ✧',rect.width/2,rect.height/2-5);
+   ctx.font='12px Georgia';ctx.fillText('امسحوا لاكتشاف الرسالة',rect.width/2,rect.height/2+17);
+ };
+ const clear=()=>{card.classList.add('is-cleared');canvas.setAttribute('aria-hidden','true')};
+ const erase=(x,y)=>{
+   const r=canvas.getBoundingClientRect(),px=x-r.left,py=y-r.top;
+   ctx.save();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(px,py,22,0,Math.PI*2);ctx.fill();ctx.restore();
+ };
+ const check=()=>{
+   if(card.classList.contains('is-cleared'))return;
+   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   let transparent=0,total=0;
+   for(let i=3;i<data.length;i+=4*16){total++;if(data[i]<45)transparent++}
+   if(total&&transparent/total>.43)clear();
+ };
+ canvas.addEventListener('pointerdown',e=>{if(card.classList.contains('is-cleared'))return;drawing=true;lastPoint={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);erase(e.clientX,e.clientY);});
+ canvas.addEventListener('pointermove',e=>{if(!drawing)return;const x=e.clientX,y=e.clientY;if(lastPoint){const dx=x-lastPoint.x,dy=y-lastPoint.y,dist=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(dist/12));for(let i=1;i<=steps;i++)erase(lastPoint.x+dx*i/steps,lastPoint.y+dy*i/steps)}lastPoint={x,y};if(!checkTimer)checkTimer=requestAnimationFrame(()=>{checkTimer=0;check()})});
+ const stop=()=>{drawing=false;lastPoint=null;check()};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+ revealButton?.addEventListener('click',clear);
+ if('ResizeObserver'in window)new ResizeObserver(resize).observe(card);else window.addEventListener('resize',resize);
+ resize();
+})();
+
+/* Scroll-linked cloud reveal on the program section */
+(()=>{
+ const section=document.getElementById('program'),curtain=document.getElementById('programCloudCurtain');
+ if(!section||!curtain||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let ticking=false;
+ const update=()=>{
+   const rect=section.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
+   const progress=Math.max(0,Math.min(1,(vh*.92-rect.top)/(vh*.62)));
+   curtain.style.transform='translate3d(0,'+(-progress*210)+'px,0)';
+   ticking=false;
+ };
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});update();
+})();
+
 </script></body></html>
