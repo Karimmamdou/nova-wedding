@@ -102,6 +102,13 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .welcome-venue{font:400 clamp(28.1px,7.56vw,38.9px)/1.2 var(--ruqaa);color:#f8f0dd}
 .welcome-place{font:400 clamp(16.2px,4.32vw,21.6px)/1.3 var(--ruqaa);color:#e8dfc8;letter-spacing:.08em}
 .welcome-description{font:400 clamp(18.4px,4.86vw,23.8px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
+/* Falling rose petals — confined to the welcome soirée only */
+.welcome-petals{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.welcome-petal{position:absolute;top:-34px;left:var(--left);width:var(--size);height:calc(var(--size)*1.42);border-radius:82% 12% 78% 18%;background:linear-gradient(145deg,#f8d6d3 0%,#e99aa4 48%,#cf7182 100%);opacity:0;filter:drop-shadow(0 1px 1px rgba(35,28,17,.12));transform:rotate(var(--turn));animation:welcome-petal-fall var(--duration) linear var(--delay) infinite}
+@keyframes welcome-petal-fall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(var(--turn))}8%{opacity:var(--petal-opacity,.82)}48%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--turn) + 170deg))}92%{opacity:var(--petal-opacity,.82)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-.55),110vh,0) rotate(calc(var(--turn) + 360deg))}}
+.welcome-copy{z-index:2}
+@media(prefers-reduced-motion:reduce){.welcome-petals{display:none}}
+
 @media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:17.3px;line-height:1.65}}
 
 .welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 78px);mask-image:linear-gradient(to bottom,transparent 0,black 78px)}
@@ -216,7 +223,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 </div>
 </div>
 
-<section class="welcome-section" id="welcome" aria-label="الأمسية الترحيبية"><div class="welcome-copy"><div class="welcome-date" id="welcomeDate">٢٦ يوليو</div><h2 class="welcome-title" id="welcomeTitle">أمسية ترحيبية</h2><div class="welcome-venue" id="welcomeVenue">سا تيراسا</div><div class="welcome-place" id="welcomePlace">سون بونيولا</div><p class="welcome-description" id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</p></div></section>
+<section class="welcome-section" id="welcome" aria-label="الأمسية الترحيبية"><div class="welcome-petals" aria-hidden="true"><i class="welcome-petal" style="--left:8%;--size:13px;--duration:11s;--delay:-7s;--drift:26px;--turn:35deg"></i><i class="welcome-petal" style="--left:23%;--size:10px;--duration:13s;--delay:-2s;--drift:-22px;--turn:110deg"></i><i class="welcome-petal" style="--left:39%;--size:14px;--duration:12s;--delay:-9s;--drift:30px;--turn:70deg"></i><i class="welcome-petal" style="--left:57%;--size:11px;--duration:14s;--delay:-4s;--drift:-28px;--turn:145deg"></i><i class="welcome-petal" style="--left:74%;--size:13px;--duration:12s;--delay:-10s;--drift:24px;--turn:20deg"></i><i class="welcome-petal" style="--left:91%;--size:9px;--duration:15s;--delay:-5s;--drift:-20px;--turn:95deg"></i><i class="welcome-petal" style="--left:15%;--size:8px;--duration:16s;--delay:-12s;--drift:18px;--turn:160deg"></i><i class="welcome-petal" style="--left:66%;--size:9px;--duration:15s;--delay:-1s;--drift:-18px;--turn:55deg"></i></div><div class="welcome-copy"><div class="welcome-date" id="welcomeDate">٢٦ يوليو</div><h2 class="welcome-title" id="welcomeTitle">أمسية ترحيبية</h2><div class="welcome-venue" id="welcomeVenue">سا تيراسا</div><div class="welcome-place" id="welcomePlace">سون بونيولا</div><p class="welcome-description" id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</p></div></section>
 
 <section class="rsvp-section" id="rsvp" aria-label="تأكيد الحضور">
 <img class="rsvp-art" src="assets/cupid-rsvp-bg.webp?v=1" alt="" loading="eager" decoding="async">
