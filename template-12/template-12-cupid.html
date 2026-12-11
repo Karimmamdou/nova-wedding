@@ -33,7 +33,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 @media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.hero__copy,.hero__scroll{transition:none}}
 
-.countdown-section{position:relative;width:100%;height:100svh;min-height:700px;max-height:1100px;overflow:hidden;background:#f7f3eb url("assets/cupid-countdown-bg.webp") center center/100% 100% no-repeat;color:var(--olive);isolation:isolate}
+.countdown-section{position:relative;width:100%;height:100svh;min-height:700px;max-height:1100px;overflow:hidden;background:#f7f3eb;color:var(--olive);isolation:isolate}.countdown-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;pointer-events:none}
 .countdown-heading{position:absolute;top:10.5%;left:8%;right:8%;text-align:center}
 .countdown-title{font:500 clamp(34px,9vw,48px)/1.05 var(--serif);letter-spacing:.01em;color:#465633;margin:0}
 .countdown-until{font:400 clamp(17px,4.5vw,22px)/1.35 var(--serif);color:#77745f;margin-top:12px}
@@ -54,7 +54,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 </div>
 <div class="hero__scroll" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></div>
 </section>
-<section class="countdown-section" id="countdown" aria-label="Wedding countdown">
+<section class="countdown-section" id="countdown" aria-label="Wedding countdown"><img class="countdown-art" src="assets/cupid-countdown-bg.webp?v=2" alt="" loading="eager" decoding="async">
   <div class="countdown-heading">
     <h2 class="countdown-title" id="countdownTitle">Countdown</h2>
     <div class="countdown-until" id="countdownUntil">Until 27 July 2027</div>
