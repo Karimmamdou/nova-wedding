@@ -24,13 +24,13 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .date-day{font:400 clamp(48px,13vw,68px)/.95 var(--serif);color:#465633}
 .date-weekday{font:500 clamp(10px,2.6vw,13px)/1.5 var(--serif);letter-spacing:.27em;text-transform:uppercase}
 .date-year{font:500 clamp(11px,2.8vw,14px)/1.5 var(--serif);letter-spacing:.3em;margin-top:8px}
-.venue-block{margin-top:clamp(12px,2.8vh,28px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.venue-block{margin-top:clamp(4px,1.4vh,16px);display:flex;flex-direction:column;align-items:center;gap:6px}
 .venue-label{font:500 clamp(10px,2.6vw,13px)/1.4 var(--serif);letter-spacing:.24em;text-transform:uppercase}
 .venue-name{font:500 clamp(23px,6.2vw,34px)/1.15 var(--serif);color:#465633}
 .hero__scroll{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:38px;height:38px;border:1px solid rgba(70,86,51,.35);border-radius:50%;display:grid;place-items:center;background:rgba(250,247,240,.55);color:#5b5940;opacity:0;transition:opacity .8s ease 1.2s}
 .hero.is-revealed .hero__scroll{opacity:1}.hero__scroll svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
 @media(min-width:700px){.invitation{box-shadow:0 0 42px rgba(56,49,35,.13)}}
-@media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:10px}}
+@media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.hero__copy,.hero__scroll{transition:none}}
 
 .countdown-section{position:relative;width:100%;height:100svh;min-height:700px;max-height:1100px;overflow:hidden;background:#f7f3eb;color:var(--olive);isolation:isolate}.countdown-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}.countdown-heading,.countdown-values{z-index:1}
@@ -62,7 +62,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 
 .program-section{position:relative;z-index:2;width:100%;margin-top:-125px;aspect-ratio:9/16;min-height:680px;max-height:1000px;overflow:hidden;isolation:isolate;background:transparent;color:#465633}
 .program-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 150px);mask-image:linear-gradient(to bottom,transparent 0,black 150px)}
-.program-heading{position:absolute;z-index:1;top:20.5%;left:7%;right:7%;text-align:center;direction:rtl}
+.program-heading{position:absolute;z-index:1;top:22.5%;left:7%;right:7%;text-align:center;direction:rtl}
 .program-title{font:400 clamp(32.4px,9.18vw,46.4px)/1.05 var(--ruqaa);color:#465633;margin:0}
 .program-date{font:400 clamp(16.2px,4.32vw,21.6px)/1.35 var(--ruqaa);color:#686c50;margin-top:5px}
 .program-item{position:absolute;z-index:1;top:var(--item-top);width:40%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;direction:rtl;text-align:center}
@@ -183,7 +183,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 <img class="program-art" src="assets/cupid-program-bg.webp?v=1" alt="" loading="eager" decoding="async">
 <header class="program-heading">
 <h2 class="program-title" id="programTitle">برنامج الأمسية</h2>
-<div class="program-date" id="programDate">الثلاثاء 27 يوليو 2027</div>
+
 </header>
 <div class="program-item program-item--left" style="--item-top:38.5%"><span class="program-time" id="program1Time">17:00</span><span class="program-name" id="program1Name">استقبال الضيوف ومشروبات الترحيب</span></div>
 <div class="program-item program-item--right" style="--item-top:48.8%"><span class="program-time" id="program2Time">17:30</span><span class="program-name" id="program2Name">مراسم الزفاف</span></div>
