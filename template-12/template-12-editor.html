@@ -1,28 +1,94 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Wedding · Cupid 012 Editor</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wedding · Cupid 012 Editor</title>
 <style>
-:root{--ink:#55543d;--muted:#85816b;--line:#e6dfd2;--paper:#f8f5ef;--white:#fffdfa}*{box-sizing:border-box}body{margin:0;background:#f1ede5;color:var(--ink);font:14px Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#f8f5efed;border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(10px)}.brand{font:22px Georgia,serif;direction:ltr}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+:root{--ink:#55543d;--muted:#85816b;--line:#e6dfd2;--paper:#f8f5ef;--white:#fffdfa}
+*{box-sizing:border-box}body{margin:0;background:#f1ede5;color:var(--ink);font:14px Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#f8f5efed;border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(10px)}
+.brand{font:22px Georgia,serif;direction:ltr}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
 button{border:1px solid #77745b;background:#626044;color:white;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}button.secondary{background:#fffdfa;color:#5d5a43;border-color:var(--line)}
-main{max-width:1180px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 7px 22px #5b563d0c}
-h1{font:26px Georgia,serif;margin:0 0 8px;direction:ltr;text-align:left}.hint{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 15px}.field{margin:12px 0}label{display:block;font-size:12px;color:#706d56;margin-bottom:6px}input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;font:15px Arial,sans-serif;color:var(--ink)}
-.preview{position:sticky;top:82px}.preview iframe{width:100%;height:min(84vh,900px);border:1px solid var(--line);border-radius:13px;background:white}.status{font-size:12px;color:#68734e;min-height:18px;margin-top:10px}.section-title{border-bottom:1px solid var(--line);padding-bottom:9px;margin:18px 0 12px}
-@media(max-width:850px){main{grid-template-columns:1fr}.preview{position:static}.preview iframe{height:760px}}@media(max-width:480px){header{padding:10px}.brand{font-size:18px}main{margin:12px auto}.panel{padding:14px}}
-</style></head><body><header><div class="brand">Nova Wedding · Cupid 012</div><div class="toolbar"><a href="template-12-cupid.html" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a><button type="button" id="saveBtn">حفظ التعديلات</button></div></header>
-<main><section class="panel"><h1>Hero Background — القسم الأول</h1><p class="hint">الفيديو هو الخلفية المتحركة، وكل النصوص طبقة HTML مستقلة قابلة للتعديل. أسماء العروسين بالعربية بخط Aref Ruqaa، وباقي النصوص تتبع توزيع الصورة المرجعية.</p>
-<h2 class="section-title">أسماء العروسين</h2><div class="field"><label for="groomName">اسم العريس</label><input id="groomName" value="أحمد"></div><div class="field"><label for="brideName">اسم العروسة</label><input id="brideName" value="ياسمين"></div>
-<h2 class="section-title">رسالة الدعوة</h2><div class="field"><label for="inviteLine1">السطر الأول</label><input id="inviteLine1" value="WE INVITE YOU TO"></div><div class="field"><label for="inviteLine2">السطر الثاني</label><input id="inviteLine2" value="CELEBRATE OUR WEDDING"></div>
-<h2 class="section-title">التاريخ</h2><div class="field"><label for="dateMonth">الشهر</label><input id="dateMonth" value="JULY"></div><div class="field"><label for="dateDay">اليوم من الشهر</label><input id="dateDay" value="27"></div><div class="field"><label for="dateWeekday">اسم يوم الأسبوع</label><input id="dateWeekday" value="TUESDAY"></div><div class="field"><label for="dateYear">السنة</label><input id="dateYear" value="2027"></div>
-<h2 class="section-title">قسم العد التنازلي — Countdown</h2><div class="field"><label for="countdownTargetDate">تاريخ الزفاف</label><input id="countdownTargetDate" type="date" value="2027-07-27"></div><p class="hint">العداد يتحدث تلقائياً كل ثانية، ويحسب المدة المتبقية حتى بداية يوم الزفاف بالتوقيت المحلي للجهاز.</p>\n<h2 class="section-title">قسم العد التنازلي — Countdown</h2><div class="field"><label for="countdownTargetDate">تاريخ الزفاف</label><input id="countdownTargetDate" type="date" value="2027-07-27"></div><p class="hint">العداد يتحدث تلقائياً كل ثانية، ويحسب المدة المتبقية حتى بداية يوم الزفاف بالتوقيت المحلي للجهاز.</p>
-<h2 class="section-title">مكان الحفل</h2><div class="field"><label for="venueLabel">السطر التعريفي</label><input id="venueLabel" value="TO BE HELD AT"></div><div class="field"><label for="venueName">اسم المكان</label><input id="venueName" value="Son Bunyola, Mallorca"></div>
-<div class="toolbar"><button type="button" id="saveBtn2">حفظ التعديلات</button><button class="secondary" type="button" id="resetBtn">استعادة النصوص المرجعية</button></div><div class="status" id="status" role="status"></div></section>
-<section class="panel preview"><h1>Live Preview</h1><p class="hint">المعاينة تتحدث فور تغيير أي حقل.</p><iframe id="previewFrame" src="template-12-cupid.html" title="Cupid invitation preview"></iframe></section></main>
+main{max-width:1180px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:16px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 7px 22px #5b563d0c}
+h1{font:26px Georgia,serif;margin:0 0 8px;direction:ltr;text-align:left}.hint{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 15px}
+.field{margin:12px 0}label{display:block;font-size:12px;color:#706d56;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;font:15px Arial,sans-serif;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-bottom:1px solid var(--line);padding-bottom:9px;margin:22px 0 12px}
+.preview{position:sticky;top:82px}.preview iframe{width:100%;height:min(84vh,900px);border:1px solid var(--line);border-radius:13px;background:white}
+.status{font-size:12px;color:#68734e;min-height:18px;margin-top:10px}
+@media(max-width:850px){main{grid-template-columns:1fr}.preview{position:static}.preview iframe{height:760px}}
+@media(max-width:480px){header{padding:10px}.brand{font-size:18px}main{margin:12px auto}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Nova Wedding · Cupid 012</div><div class="toolbar">
+<a href="template-12-cupid.html?v=4" target="_blank"><button class="secondary" type="button">فتح الدعوة</button></a>
+<button type="button" id="saveBtn">حفظ التعديلات</button></div></header>
+<main>
+<section class="panel">
+<h1>Hero Background — القسم الأول</h1>
+<p class="hint">أسماء العروسين بالعربية بخط Aref Ruqaa، ويمكن تعديل نصوص الدعوة والتاريخ والمكان.</p>
+<h2 class="section-title">أسماء العروسين</h2>
+<div class="field"><label for="groomName">اسم العريس</label><input id="groomName" value="أحمد"></div>
+<div class="field"><label for="brideName">اسم العروسة</label><input id="brideName" value="ياسمين"></div>
+<h2 class="section-title">رسالة الدعوة</h2>
+<div class="field"><label for="inviteLine1">السطر الأول</label><input id="inviteLine1" value="WE INVITE YOU TO"></div>
+<div class="field"><label for="inviteLine2">السطر الثاني</label><input id="inviteLine2" value="CELEBRATE OUR WEDDING"></div>
+<h2 class="section-title">التاريخ</h2>
+<div class="field"><label for="dateMonth">الشهر</label><input id="dateMonth" value="JULY"></div>
+<div class="field"><label for="dateDay">اليوم من الشهر</label><input id="dateDay" value="27"></div>
+<div class="field"><label for="dateWeekday">اسم يوم الأسبوع</label><input id="dateWeekday" value="TUESDAY"></div>
+<div class="field"><label for="dateYear">السنة</label><input id="dateYear" value="2027"></div>
+<h2 class="section-title">قسم العد التنازلي — Countdown</h2>
+<div class="field"><label for="countdownTargetDate">تاريخ الزفاف</label><input id="countdownTargetDate" type="date" value="2027-07-27"></div>
+<p class="hint">العداد يتحدث تلقائياً كل ثانية حتى بداية يوم الزفاف.</p>
+<h2 class="section-title">قسم موقع الزفاف — Location</h2>
+<div class="field"><label for="locationTitle">العنوان الرئيسي</label><input id="locationTitle" value="الاحتفال"></div>
+<div class="field"><label for="locationSubtitle">العنوان الفرعي</label><input id="locationSubtitle" value="مراسم الزفاف والعشاء"></div>
+<div class="field"><label for="locationVenue">اسم القاعة / المكان</label><input id="locationVenue" value="سا تافونا"></div>
+<div class="field"><label for="locationPlace">اسم المنتجع</label><input id="locationPlace" value="سون بونيولا"></div>
+<div class="field"><label for="locationDescription">وصف المكان</label><textarea id="locationDescription">مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.</textarea></div>
+<div class="field"><label for="locationDate">تاريخ المناسبة</label><input id="locationDate" value="الثلاثاء 27 يوليو 2027"></div>
+<div class="field"><label for="locationTime">موعد المناسبة</label><input id="locationTime" value="5:30 مساءً"></div>
+<div class="field"><label for="locationMapUrl">رابط الموقع على الخريطة</label><input id="locationMapUrl" type="url" value="https://www.google.com/maps/search/?api=1&amp;query=Sa+Tafona+Son+Bunyola+Mallorca" dir="ltr"></div>
+<p class="hint">خلفية هذا القسم: assets/cupid-location-bg.webp — صورة الفونتين والإطار والـ Cherubs.</p>
+<div class="toolbar"><button type="button" id="saveBtn2">حفظ التعديلات</button><button class="secondary" type="button" id="resetBtn">استعادة النصوص المرجعية</button></div>
+<div class="status" id="status" role="status"></div>
+</section>
+<section class="panel preview"><h1>Live Preview</h1><p class="hint">المعاينة تتحدث فور تغيير أي حقل.</p>
+<iframe id="previewFrame" src="template-12-cupid.html?v=4" title="Cupid invitation preview"></iframe></section>
+</main>
 <script>
-(()=>{const keys=['groomName','brideName','inviteLine1','inviteLine2','dateMonth','dateDay','dateWeekday','dateYear','venueLabel','venueName'];const countdownField=document.getElementById('countdownTargetDate');const countdownField=document.getElementById('countdownTargetDate');
-const defaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
-const fields=Object.fromEntries(keys.map(k=>[k,document.getElementById(k)])),frame=document.getElementById('previewFrame'),status=document.getElementById('status');
-const data=()=>Object.fromEntries(keys.map(k=>[k,fields[k].value.trim()]));const send=()=>{const d=data();try{localStorage.setItem('nova-cupid-hero-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_HERO_PREVIEW',payload:d},location.origin)};
-const apply=d=>{keys.forEach(k=>fields[k].value=d[k]??defaults[k]);send()};keys.forEach(k=>fields[k].addEventListener('input',send));
-const sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};countdownField.addEventListener('input',sendCountdown);const save=()=>{send();sendCountdown();status.textContent='تم حفظ بيانات Hero والعد التنازلي على هذا الجهاز.'};document.getElementById('saveBtn').addEventListener('click',save);document.getElementById('saveBtn2').addEventListener('click',save);document.getElementById('resetBtn').addEventListener('click',()=>{apply(defaults);save()});frame.addEventListener('load',()=>{send();sendCountdown()});
-try{const saved=JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null');if(saved)apply(saved);const savedCountdown=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(savedCountdown?.targetDate)countdownField.value=savedCountdown.targetDate}catch(e){}
+(()=>{
+const heroKeys=['groomName','brideName','inviteLine1','inviteLine2','dateMonth','dateDay','dateWeekday','dateYear','venueLabel','venueName'];
+const locationKeys=['locationTitle','locationSubtitle','locationVenue','locationPlace','locationDescription','locationDate','locationTime','locationMapUrl'];
+const countdownField=document.getElementById('countdownTargetDate');
+const heroDefaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
+const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDescription:'مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
+const allKeys=[...heroKeys,...locationKeys];
+const fields=Object.fromEntries(allKeys.map(k=>[k,document.getElementById(k)]));
+const frame=document.getElementById('previewFrame'),status=document.getElementById('status');
+const values=keys=>Object.fromEntries(keys.map(k=>[k,fields[k].value.trim()]));
+const sendHero=()=>{const d=values(heroKeys);try{localStorage.setItem('nova-cupid-hero-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_HERO_PREVIEW',payload:d},location.origin)};
+const sendLocation=()=>{const d=values(locationKeys);try{localStorage.setItem('nova-cupid-location-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_LOCATION_PREVIEW',payload:d},location.origin)};
+const sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};
+heroKeys.forEach(k=>fields[k].addEventListener('input',sendHero));
+locationKeys.forEach(k=>fields[k].addEventListener('input',sendLocation));
+countdownField.addEventListener('input',sendCountdown);
+const save=()=>{sendHero();sendLocation();sendCountdown();status.textContent='تم حفظ بيانات الأقسام الثلاثة على هذا الجهاز.'};
+document.getElementById('saveBtn').addEventListener('click',save);
+document.getElementById('saveBtn2').addEventListener('click',save);
+document.getElementById('resetBtn').addEventListener('click',()=>{
+Object.entries({...heroDefaults,...locationDefaults}).forEach(([k,v])=>{fields[k].value=v});
+countdownField.value='2027-07-27';save();
+});
+frame.addEventListener('load',()=>{sendHero();sendLocation();sendCountdown()});
+try{
+const h=JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null');if(h)heroKeys.forEach(k=>{if(h[k]!=null)fields[k].value=h[k]});
+const l=JSON.parse(localStorage.getItem('nova-cupid-location-v1')||'null');if(l)locationKeys.forEach(k=>{if(l[k]!=null)fields[k].value=l[k]});
+const d=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(d?.targetDate)countdownField.value=d.targetDate;
+}catch(e){}
 })();
-</script></body></html>
+</script>
+</body></html>
