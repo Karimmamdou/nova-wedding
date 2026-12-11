@@ -64,7 +64,6 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .program-heading{position:absolute;z-index:1;top:20.5%;left:7%;right:7%;text-align:center;direction:rtl}
 .program-title{font:400 clamp(30px,8.5vw,43px)/1.05 var(--ruqaa);color:#465633;margin:0}
 .program-date{font:400 clamp(15px,4vw,20px)/1.35 var(--ruqaa);color:#686c50;margin-top:5px}
-.program-tagline{font:400 clamp(12px,3.3vw,16px)/1.45 var(--ruqaa);color:#8b8876;margin-top:3px}
 .program-item{position:absolute;z-index:1;top:var(--item-top);width:40%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;direction:rtl;text-align:center}
 .program-item--left{left:4.5%}.program-item--right{right:4.5%}
 .program-time{font:400 clamp(11px,2.9vw,14px)/1.2 var(--serif);color:#96917c;letter-spacing:.1em;direction:ltr}
@@ -153,14 +152,13 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 <header class="program-heading">
 <h2 class="program-title" id="programTitle">برنامج الأمسية</h2>
 <div class="program-date" id="programDate">الثلاثاء 27 يوليو 2027</div>
-<div class="program-tagline" id="programTagline">من لحظات الترحيب إلى الرقصة الأخيرة</div>
 </header>
-<div class="program-item program-item--left" style="--item-top:42%"><span class="program-time" id="program1Time">17:00</span><span class="program-name" id="program1Name">استقبال الضيوف ومشروبات الترحيب</span></div>
-<div class="program-item program-item--right" style="--item-top:52.5%"><span class="program-time" id="program2Time">17:30</span><span class="program-name" id="program2Name">مراسم الزفاف</span></div>
-<div class="program-item program-item--left" style="--item-top:63.2%"><span class="program-time" id="program3Time">19:15</span><span class="program-name" id="program3Name">الكوكتيلات والمقبلات</span></div>
-<div class="program-item program-item--right" style="--item-top:74.2%"><span class="program-time" id="program4Time">20:30</span><span class="program-name" id="program4Name">مأدبة العشاء</span></div>
-<div class="program-item program-item--left" style="--item-top:85.3%"><span class="program-time" id="program5Time">22:30</span><span class="program-name" id="program5Name">تقطيع كعكة الزفاف وكلمات التهنئة</span></div>
-<div class="program-item program-item--right" style="--item-top:94.3%"><span class="program-time" id="program6Time">23:00</span><span class="program-name" id="program6Name">الرقصة الأولى</span></div>
+<div class="program-item program-item--left" style="--item-top:38.5%"><span class="program-time" id="program1Time">17:00</span><span class="program-name" id="program1Name">استقبال الضيوف ومشروبات الترحيب</span></div>
+<div class="program-item program-item--right" style="--item-top:48.8%"><span class="program-time" id="program2Time">17:30</span><span class="program-name" id="program2Name">مراسم الزفاف</span></div>
+<div class="program-item program-item--left" style="--item-top:59.2%"><span class="program-time" id="program3Time">19:15</span><span class="program-name" id="program3Name">الكوكتيلات والمقبلات</span></div>
+<div class="program-item program-item--right" style="--item-top:70.2%"><span class="program-time" id="program4Time">20:30</span><span class="program-name" id="program4Name">مأدبة العشاء</span></div>
+<div class="program-item program-item--left" style="--item-top:81.3%"><span class="program-time" id="program5Time">22:30</span><span class="program-name" id="program5Name">تقطيع كعكة الزفاف وكلمات التهنئة</span></div>
+<div class="program-item program-item--right" style="--item-top:90.3%"><span class="program-time" id="program6Time">23:00</span><span class="program-name" id="program6Name">الرقصة الأولى</span></div>
 </section>
 
 <section class="gifts-section" id="gifts" aria-label="هدايا الزفاف">
@@ -206,7 +204,7 @@ try{applyLocation(JSON.parse(localStorage.getItem('nova-cupid-location-v1')||'nu
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_LOCATION_PREVIEW')applyLocation(e.data.payload||locationDefaults)});
 
 
-const programDefaults={programTitle:'برنامج الأمسية',programDate:'الثلاثاء 27 يوليو 2027',programTagline:'من لحظات الترحيب إلى الرقصة الأخيرة',program1Time:'17:00',program1Name:'استقبال الضيوف ومشروبات الترحيب',program2Time:'17:30',program2Name:'مراسم الزفاف',program3Time:'19:15',program3Name:'الكوكتيلات والمقبلات',program4Time:'20:30',program4Name:'مأدبة العشاء',program5Time:'22:30',program5Name:'تقطيع كعكة الزفاف وكلمات التهنئة',program6Time:'23:00',program6Name:'الرقصة الأولى'};
+const programDefaults={programTitle:'برنامج الأمسية',programDate:'الثلاثاء 27 يوليو 2027',program1Time:'17:00',program1Name:'استقبال الضيوف ومشروبات الترحيب',program2Time:'17:30',program2Name:'مراسم الزفاف',program3Time:'19:15',program3Name:'الكوكتيلات والمقبلات',program4Time:'20:30',program4Name:'مأدبة العشاء',program5Time:'22:30',program5Name:'تقطيع كعكة الزفاف وكلمات التهنئة',program6Time:'23:00',program6Name:'الرقصة الأولى'};
 const applyProgram=data=>Object.entries(programDefaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=data&&data[k]!=null&&data[k]!==''?data[k]:v});
 try{applyProgram(JSON.parse(localStorage.getItem('nova-cupid-program-v1')||'null'))}catch(e){applyProgram(programDefaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_PROGRAM_PREVIEW')applyProgram(e.data.payload||programDefaults)});
