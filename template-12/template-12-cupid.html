@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f3eb;--olive:#56563d;--serif:"Cormorant Garamond",Georgia,serif;--ruqaa:"Aref Ruqaa",serif}
+:root{--paper:#f7f3eb;--olive:#465633;--serif:"Cormorant Garamond",Georgia,serif;--ruqaa:"Aref Ruqaa",serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper)}
 body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .invitation{width:100%;max-width:520px;margin:0 auto;min-height:100svh;background:var(--paper);box-shadow:0 0 34px rgba(56,49,35,.12)}
@@ -16,18 +16,18 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .hero__copy{position:absolute;left:9%;right:9%;top:48%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--olive);opacity:0;filter:blur(5px);transition:opacity 1.25s ease,filter 1.25s ease}
 .hero.is-revealed .hero__copy{opacity:1;filter:blur(0)}
 .names{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 0 clamp(12px,3vh,24px);direction:rtl}
-.name{font-family:var(--ruqaa);font-weight:400;font-size:clamp(48px,13vw,72px);line-height:1.06;color:#57563d;text-shadow:0 1px 0 rgba(255,255,255,.52);white-space:nowrap}
+.name{font-family:var(--ruqaa);font-weight:400;font-size:clamp(48px,13vw,72px);line-height:1.06;color:#465633;text-shadow:0 1px 0 rgba(255,255,255,.52);white-space:nowrap}
 .name-join{font-family:var(--ruqaa);font-size:clamp(24px,6vw,32px);line-height:1.1;color:#77745b;margin:-2px 0}
-.invite-copy{font:500 clamp(10px,2.8vw,14px)/1.75 var(--serif);letter-spacing:.19em;text-transform:uppercase;color:#65634a;text-wrap:balance}
+.invite-copy{font:500 clamp(10px,2.8vw,14px)/1.75 var(--serif);letter-spacing:.19em;text-transform:uppercase;color:#566744;text-wrap:balance}
 .date-block{margin-top:clamp(22px,4vh,38px);display:flex;flex-direction:column;align-items:center;gap:3px}
 .date-month{font:500 clamp(12px,3.2vw,16px)/1.4 var(--serif);letter-spacing:.28em;text-transform:uppercase}
-.date-day{font:400 clamp(48px,13vw,68px)/.95 var(--serif);color:#5b5940}
+.date-day{font:400 clamp(48px,13vw,68px)/.95 var(--serif);color:#465633}
 .date-weekday{font:500 clamp(10px,2.6vw,13px)/1.5 var(--serif);letter-spacing:.27em;text-transform:uppercase}
 .date-year{font:500 clamp(11px,2.8vw,14px)/1.5 var(--serif);letter-spacing:.3em;margin-top:8px}
 .venue-block{margin-top:clamp(24px,5vh,48px);display:flex;flex-direction:column;align-items:center;gap:6px}
 .venue-label{font:500 clamp(10px,2.6vw,13px)/1.4 var(--serif);letter-spacing:.24em;text-transform:uppercase}
-.venue-name{font:500 clamp(23px,6.2vw,34px)/1.15 var(--serif);color:#56543d}
-.hero__scroll{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:38px;height:38px;border:1px solid rgba(91,87,63,.35);border-radius:50%;display:grid;place-items:center;background:rgba(250,247,240,.55);color:#5b5940;opacity:0;transition:opacity .8s ease 1.2s}
+.venue-name{font:500 clamp(23px,6.2vw,34px)/1.15 var(--serif);color:#465633}
+.hero__scroll{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:38px;height:38px;border:1px solid rgba(70,86,51,.35);border-radius:50%;display:grid;place-items:center;background:rgba(250,247,240,.55);color:#5b5940;opacity:0;transition:opacity .8s ease 1.2s}
 .hero.is-revealed .hero__scroll{opacity:1}.hero__scroll svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
 @media(min-width:700px){.invitation{box-shadow:0 0 42px rgba(56,49,35,.13)}}
 @media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:18px}}
@@ -51,7 +51,7 @@ const apply=data=>Object.entries(defaults).forEach(([k,v])=>{const el=document.g
 try{apply(JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null'))}catch(e){apply(defaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_HERO_PREVIEW')apply(e.data.payload||defaults)});
 let shown=false;const reveal=()=>{if(shown)return;shown=true;hero.classList.add('is-revealed')};
-video.addEventListener('timeupdate',()=>{if(video.currentTime>=3.35)reveal()});video.addEventListener('ended',()=>{reveal();try{video.currentTime=Math.max(0,video.duration-.04)}catch(e){}});
-video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=3.1)reveal()},5200);
+video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});video.addEventListener('ended',()=>{reveal();try{video.currentTime=Math.max(0,video.duration-.04)}catch(e){}});
+video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)reveal()},5200);
 })();
 </script></body></html>
