@@ -75,11 +75,11 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 
 .gifts-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#faf6f0;color:#55543d}
 .gifts-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
-.gifts-heading{position:absolute;z-index:1;top:5.5%;left:9%;right:9%;text-align:center;direction:rtl}
-.gifts-title{font:400 clamp(31px,8.2vw,43px)/1.1 var(--serif);color:#55543d;margin:0;letter-spacing:.01em}
-.gifts-subtitle{font:italic 400 clamp(15px,4vw,20px)/1.5 var(--serif);color:#88816f;margin-top:7px}
-.gifts-message{position:absolute;z-index:1;top:27%;left:27%;right:27%;min-height:19%;display:flex;align-items:center;justify-content:center;text-align:center;direction:rtl;font:400 clamp(16px,4.25vw,21px)/1.8 var(--ruqaa);color:#827c6d;text-wrap:balance}
-.gifts-button{position:absolute;z-index:1;top:57.5%;left:24%;right:24%;min-height:54px;display:flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid rgba(126,119,99,.68);background:rgba(250,247,241,.62);color:#77715f;text-decoration:none;font:400 clamp(14px,3.5vw,17px)/1.4 var(--serif);letter-spacing:.1em;cursor:pointer}
+.gifts-heading{position:absolute;z-index:1;top:2.2%;left:8%;right:8%;text-align:center;direction:rtl}
+.gifts-title{font:400 clamp(29px,7.5vw,38px)/1.08 var(--ruqaa);color:#55543d;margin:0;letter-spacing:0}
+.gifts-subtitle{font:400 clamp(14px,3.6vw,17px)/1.35 var(--ruqaa);color:#88816f;margin-top:2px}
+.gifts-message{position:absolute;z-index:1;top:21.5%;left:28%;right:28%;height:18%;display:flex;align-items:center;justify-content:center;text-align:center;direction:rtl;font:400 clamp(14px,3.7vw,18px)/1.6 var(--ruqaa);color:#77715f;text-wrap:balance;padding:0 2px}
+.gifts-button{position:absolute;z-index:1;top:57.5%;left:24%;right:24%;min-height:54px;display:flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid rgba(126,119,99,.68);background:rgba(250,247,241,.72);color:#77715f;text-decoration:none;font:400 clamp(14px,3.5vw,17px)/1.4 var(--ruqaa);letter-spacing:0;cursor:pointer}
 .gifts-button:active{background:rgba(255,255,255,.86)}
 .gifts-modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(35,35,26,.46)}
 .gifts-modal.is-open{display:flex}
@@ -87,7 +87,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .gifts-modal-title{font:400 27px/1.2 var(--ruqaa);margin:0 0 14px}
 .gifts-bank-details{font:400 16px/1.9 var(--ruqaa);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 .gifts-modal-close{margin-top:20px;border:1px solid #a49b87;background:transparent;color:#655f50;padding:9px 24px;font:400 15px var(--ruqaa);cursor:pointer}
-@media(max-width:360px){.gifts-message{left:25%;right:25%;font-size:15px;line-height:1.65}.gifts-button{left:20%;right:20%;font-size:13px}}
+@media(max-width:360px){.gifts-heading{top:2%}.gifts-title{font-size:28px}.gifts-subtitle{font-size:13px}.gifts-message{left:27%;right:27%;font-size:13px;line-height:1.5}.gifts-button{left:20%;right:20%;font-size:13px}}
 
 .welcome-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;color:#f8f1df}
 .welcome-copy{position:absolute;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
