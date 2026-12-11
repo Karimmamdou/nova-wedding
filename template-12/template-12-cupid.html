@@ -89,8 +89,8 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .gifts-modal-close{margin-top:20px;border:1px solid #a49b87;background:transparent;color:#655f50;padding:9px 24px;font:400 15px var(--ruqaa);cursor:pointer}
 @media(max-width:360px){.gifts-heading{top:2%}.gifts-title{font-size:28px}.gifts-subtitle{font-size:13px}.gifts-message{left:27%;right:27%;font-size:13px;line-height:1.5}.gifts-button{left:20%;right:20%;font-size:13px}}
 
-.welcome-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;color:#f8f1df}
-.welcome-copy{position:absolute;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
+.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 150px);mask-image:linear-gradient(to bottom,transparent 0,black 150px)}
+.welcome-copy{position:absolute;z-index:1;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
 .welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
 .welcome-title{font:400 clamp(35px,9.5vw,49px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
 .welcome-venue{font:400 clamp(26px,7vw,36px)/1.2 var(--ruqaa);color:#f8f0dd}
@@ -98,8 +98,8 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .welcome-description{font:400 clamp(17px,4.5vw,22px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
 @media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:16px;line-height:1.65}}
 
-.welcome-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;color:#f8f1df}
-.welcome-copy{position:absolute;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
+.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 150px);mask-image:linear-gradient(to bottom,transparent 0,black 150px)}
+.welcome-copy{position:absolute;z-index:1;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
 .welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
 .welcome-title{font:400 clamp(35px,9.5vw,49px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
 .welcome-venue{font:400 clamp(26px,7vw,36px)/1.2 var(--ruqaa);color:#f8f0dd}
@@ -139,7 +139,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
-<video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
+<video class="hero__video" id="heroVideo" autoplay muted playsinline loop preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
 <div class="hero__veil"></div>
 <div class="hero__copy" id="heroCopy">
 <div class="names"><span class="name" id="groomName">أحمد</span><span class="name-join" aria-hidden="true">و</span><span class="name" id="brideName">ياسمين</span></div>
@@ -252,9 +252,9 @@ const apply=data=>{
 };
 try{apply(JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null'))}catch(e){apply(defaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_HERO_PREVIEW')apply(e.data.payload||defaults)});
-let shown=false;const revealAndHold=()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}video.pause()};
-video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)revealAndHold()});video.addEventListener('ended',revealAndHold);
-video.addEventListener('error',()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}});video.play().catch(()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}});setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)revealAndHold()},5200);
+let shown=false;const reveal=()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}};
+video.loop=true;video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});
+video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)reveal()},5200);
 
 let countdownTarget='2027-07-27';
 const parseTarget=value=>{const parts=String(value||'2027-07-27').split('-').map(Number);return new Date(parts[0],parts[1]-1,parts[2],0,0,0,0).getTime()};
