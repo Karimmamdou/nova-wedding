@@ -125,6 +125,14 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .rsvp-status{position:absolute;z-index:3;top:94%;left:12%;right:12%;text-align:center;direction:rtl;font:400 13px/1.4 var(--ruqaa);color:#68694f}
 @media(max-width:360px){.rsvp-title{font-size:28px}.rsvp-deadline{font-size:13px}.rsvp-question{font-size:15px}.rsvp-choice{font-size:13px}.rsvp-name-label,.rsvp-message-label{font-size:14px}.rsvp-name-input,.rsvp-message-input{font-size:13px}.rsvp-choice input{width:21px;height:21px}}
 
+
+.closing-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#faf6f0 url("assets/cupid-closing-bg.webp?v=1") center/100% 100% no-repeat;color:#5b6042}
+.closing-names{position:absolute;z-index:1;top:35.5%;left:18%;right:18%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;direction:rtl;color:#555b3e;font:400 clamp(32px,8.5vw,43px)/1.22 var(--serif)}
+.closing-name-join{font:400 clamp(23px,6vw,30px)/1.15 var(--serif);color:#777760}
+.closing-date{position:absolute;z-index:1;top:49.5%;left:16%;right:16%;text-align:center;direction:ltr;font:400 clamp(16px,4.2vw,21px)/1.35 var(--serif);letter-spacing:.08em;color:#85816f}
+.closing-credit{position:absolute;z-index:1;left:10%;right:10%;bottom:6.5%;text-align:center;direction:ltr;font:400 clamp(12px,3.2vw,16px)/1.4 var(--serif);letter-spacing:.035em;color:rgba(117,111,96,.48)}
+@media(max-width:360px){.closing-names{font-size:30px;top:35%}.closing-name-join{font-size:22px}.closing-date{font-size:15px}.closing-credit{font-size:11px;bottom:6%}}
+
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
@@ -215,11 +223,29 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 <p class="rsvp-status" id="rsvpStatus" aria-live="polite"></p>
 </section>
 
+
+<section class="closing-section" id="closing" aria-label="ختام الدعوة">
+  <div class="closing-names" aria-label="أسماء العروسين">
+    <span id="closingGroomName">أحمد</span>
+    <span class="closing-name-join" aria-hidden="true">&amp;</span>
+    <span id="closingBrideName">ياسمين</span>
+  </div>
+  <div class="closing-date" id="closingDate">27 JULY 2027</div>
+  <div class="closing-credit">Made with love by Nova Wedding</div>
+</section>
+
 </main>
 <script>
 (()=>{const hero=document.getElementById('hero'),video=document.getElementById('heroVideo');
 const defaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
-const apply=data=>Object.entries(defaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=data&&data[k]!=null&&data[k]!==''?data[k]:v});
+const apply=data=>{
+ const current={...defaults,...(data||{})};
+ Object.entries(defaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=current[k]!=null&&current[k]!==''?current[k]:v});
+ const groom=document.getElementById('closingGroomName'),bride=document.getElementById('closingBrideName'),date=document.getElementById('closingDate');
+ if(groom)groom.textContent=current.groomName||defaults.groomName;
+ if(bride)bride.textContent=current.brideName||defaults.brideName;
+ if(date)date.textContent=`${current.dateDay||defaults.dateDay} ${String(current.dateMonth||defaults.dateMonth).toUpperCase()} ${current.dateYear||defaults.dateYear}`;
+};
 try{apply(JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null'))}catch(e){apply(defaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_HERO_PREVIEW')apply(e.data.payload||defaults)});
 let shown=false;const reveal=()=>{if(shown)return;shown=true;hero.classList.add('is-revealed')};
