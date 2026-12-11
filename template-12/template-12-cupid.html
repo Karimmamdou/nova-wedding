@@ -44,11 +44,12 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 @media(max-height:740px){.countdown-section{min-height:620px}.countdown-heading{top:9%}.countdown-values{top:35%;height:37%}.countdown-number{font-size:clamp(30px,8vw,42px)}.countdown-label{font-size:16px}}
 
 .location-section{position:relative;width:100%;height:100svh;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b;color:#f7f1df}
+.location-section::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:150px;pointer-events:none;background:linear-gradient(180deg,#f7f3eb 0%,rgba(247,243,235,.78) 24%,rgba(247,243,235,.28) 62%,rgba(247,243,235,0) 100%)}
 .location-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
-.location-heading{position:absolute;z-index:1;top:43%;left:8%;right:8%;text-align:center;direction:rtl}
+.location-heading{position:absolute;z-index:2;top:40%;left:8%;right:8%;text-align:center;direction:rtl}
 .location-title{font:400 clamp(36px,10vw,52px)/1.05 var(--ruqaa);color:#f7f1df;margin:0;text-shadow:0 1px 5px rgba(0,0,0,.18)}
 .location-subtitle{font:400 clamp(15px,4.2vw,21px)/1.4 var(--ruqaa);letter-spacing:.08em;color:#e5ddc6;margin-top:8px}
-.location-details{position:absolute;z-index:1;top:61%;left:19%;right:19%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;direction:rtl}
+.location-details{position:absolute;z-index:2;top:57%;left:19%;right:19%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;direction:rtl}
 .location-venue{font:400 clamp(29px,8vw,39px)/1.05 var(--ruqaa);color:#f7f1df}
 .location-place{font:400 clamp(14px,3.7vw,18px)/1.3 var(--ruqaa);letter-spacing:.12em;color:#d8d3b8}
 .location-description{font:400 clamp(15px,4vw,19px)/1.7 var(--ruqaa);color:#f0ead8;text-wrap:balance;max-width:100%;margin:8px 0}
@@ -56,7 +57,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .location-time{font:400 clamp(23px,6.5vw,30px)/1.1 var(--ruqaa);color:#f7f1df;direction:ltr}
 .location-map{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 24px;border:1px solid rgba(242,235,215,.72);background:rgba(27,39,18,.24);color:#f7f1df;text-decoration:none;font:400 clamp(14px,3.7vw,18px)/1.3 var(--ruqaa);letter-spacing:.04em}
 .location-map:active{background:rgba(255,255,255,.12)}
-@media(max-height:760px){.location-section{min-height:680px}.location-heading{top:42%}.location-details{top:60%;bottom:3%}.location-description{font-size:15px;line-height:1.5}}
+@media(max-height:760px){.location-section{min-height:680px}.location-section::before{height:120px}.location-heading{top:39%}.location-details{top:55%;bottom:4%}.location-description{font-size:15px;line-height:1.5}}
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
