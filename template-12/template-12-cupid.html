@@ -34,6 +34,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 @media(prefers-reduced-motion:reduce){.hero__copy,.hero__scroll{transition:none}}
 
 .countdown-section{position:relative;width:100%;height:100svh;min-height:700px;max-height:1100px;overflow:hidden;background:#f7f3eb;color:var(--olive);isolation:isolate}.countdown-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}.countdown-heading,.countdown-values{z-index:1}
+.countdown-section::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:132px;pointer-events:none;background:linear-gradient(180deg,rgba(247,243,235,0) 0%,rgba(247,243,235,.58) 54%,#f7f3eb 100%)}
 .countdown-heading{position:absolute;top:10.5%;left:8%;right:8%;text-align:center}
 .countdown-title{font:500 clamp(34px,9vw,48px)/1.05 var(--serif);letter-spacing:.01em;color:#465633;margin:0}
 .countdown-until{font:400 clamp(17px,4.5vw,22px)/1.35 var(--serif);color:#77745f;margin-top:12px}
@@ -44,7 +45,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 @media(max-height:740px){.countdown-section{min-height:620px}.countdown-heading{top:9%}.countdown-values{top:35%;height:37%}.countdown-number{font-size:clamp(30px,8vw,42px)}.countdown-label{font-size:16px}}
 
 .location-section{position:relative;width:100%;height:100svh;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b;color:#f7f1df}
-.location-section::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:150px;pointer-events:none;background:linear-gradient(180deg,#f7f3eb 0%,rgba(247,243,235,.78) 24%,rgba(247,243,235,.28) 62%,rgba(247,243,235,0) 100%)}
+.location-section::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:230px;pointer-events:none;background:linear-gradient(180deg,#f7f3eb 0%,rgba(247,243,235,.9) 22%,rgba(247,243,235,.58) 48%,rgba(247,243,235,.2) 76%,rgba(247,243,235,0) 100%)}
 .location-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
 .location-heading{position:absolute;z-index:2;top:40%;left:8%;right:8%;text-align:center;direction:rtl}
 .location-title{font:400 clamp(36px,10vw,52px)/1.05 var(--ruqaa);color:#f7f1df;margin:0;text-shadow:0 1px 5px rgba(0,0,0,.18)}
@@ -57,7 +58,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .location-time{font:400 clamp(23px,6.5vw,30px)/1.1 var(--ruqaa);color:#f7f1df;direction:ltr}
 .location-map{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 24px;border:1px solid rgba(242,235,215,.72);background:rgba(27,39,18,.24);color:#f7f1df;text-decoration:none;font:400 clamp(14px,3.7vw,18px)/1.3 var(--ruqaa);letter-spacing:.04em}
 .location-map:active{background:rgba(255,255,255,.12)}
-@media(max-height:760px){.location-section{min-height:680px}.location-section::before{height:120px}.location-heading{top:39%}.location-details{top:51%;bottom:10%}.location-description{font-size:15px;line-height:1.5}}
+@media(max-height:760px){.location-section{min-height:680px}.location-section::before{height:185px}.location-heading{top:39%}.location-details{top:51%;bottom:10%}.location-description{font-size:15px;line-height:1.5}}
 
 .program-section{position:relative;z-index:1;width:100%;aspect-ratio:9/16;min-height:680px;max-height:1000px;overflow:hidden;isolation:isolate;background:#faf7f2;color:#465633}
 .program-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
@@ -248,9 +249,9 @@ const apply=data=>{
 };
 try{apply(JSON.parse(localStorage.getItem('nova-cupid-hero-v1')||'null'))}catch(e){apply(defaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_HERO_PREVIEW')apply(e.data.payload||defaults)});
-let shown=false;const reveal=()=>{if(shown)return;shown=true;hero.classList.add('is-revealed')};
-video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)reveal()});video.addEventListener('ended',()=>{reveal();try{video.currentTime=Math.max(0,video.duration-.04)}catch(e){}});
-video.addEventListener('error',reveal);video.play().catch(reveal);setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)reveal()},5200);
+let shown=false;const revealAndHold=()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}video.pause()};
+video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.35)revealAndHold()});video.addEventListener('ended',revealAndHold);
+video.addEventListener('error',()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}});video.play().catch(()=>{if(!shown){shown=true;hero.classList.add('is-revealed')}});setTimeout(()=>{if(video.readyState>=2&&video.currentTime>=4.1)revealAndHold()},5200);
 
 let countdownTarget='2027-07-27';
 const parseTarget=value=>{const parts=String(value||'2027-07-27').split('-').map(Number);return new Date(parts[0],parts[1]-1,parts[2],0,0,0,0).getTime()};
