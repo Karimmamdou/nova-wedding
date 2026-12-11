@@ -96,7 +96,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-b
 <div class="field"><label for="welcomePlace">اسم المنتجع</label><input id="welcomePlace" value="سون بونيولا"></div>
 <div class="field"><label for="welcomeDescription">وصف الأمسية</label><textarea id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</textarea></div>
 <p class="hint">خلفية القسم: assets/cupid-welcome-bg.webp — الإطار الأخضر والزهور والملائكة كما في التصميم المرفق.</p>
-\n<div class="status" id="status" role="status"></div>
+
+<div class="status" id="status" role="status"></div>
 </section>
 <section class="panel preview"><h1>Live Preview</h1><p class="hint">المعاينة تتحدث فور تغيير أي حقل.</p>
 <iframe id="previewFrame" src="template-12-cupid.html?v=21" title="Cupid invitation preview"></iframe></section>
@@ -107,14 +108,16 @@ const heroKeys=['groomName','brideName','inviteLine1','inviteLine2','dateMonth',
 const locationKeys=['locationTitle','locationSubtitle','locationVenue','locationPlace','locationDate','locationTime','locationMapUrl'];
 const giftsKeys=["giftsTitle","giftsSubtitle","giftsMessage","giftsBankDetails"];
 const welcomeKeys=["welcomeDate","welcomeTitle","welcomeVenue","welcomePlace","welcomeDescription"];
-const rsvpKeys=["rsvpTitle","rsvpDeadline","rsvpQuestion","rsvpYesLabel","rsvpNoLabel","rsvpNameLabel","rsvpNamePlaceholder","rsvpMessageLabel","rsvpMessagePlaceholder","rsvpSubmit"];\nconst programKeys=["programTitle","programDate","program1Time","program1Name","program2Time","program2Name","program3Time","program3Name","program4Time","program4Name","program5Time","program5Name","program6Time","program6Name"];
+const rsvpKeys=["rsvpTitle","rsvpDeadline","rsvpQuestion","rsvpYesLabel","rsvpNoLabel","rsvpNameLabel","rsvpNamePlaceholder","rsvpMessageLabel","rsvpMessagePlaceholder","rsvpSubmit"];
+const programKeys=["programTitle","programDate","program1Time","program1Name","program2Time","program2Name","program3Time","program3Name","program4Time","program4Name","program5Time","program5Name","program6Time","program6Name"];
 const countdownField=document.getElementById('countdownTargetDate');
 const heroDefaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
 const programDefaults={"programTitle":"برنامج الأمسية","programDate":"الثلاثاء 27 يوليو 2027","program1Time":"17:00","program1Name":"استقبال الضيوف ومشروبات الترحيب","program2Time":"17:30","program2Name":"مراسم الزفاف","program3Time":"19:15","program3Name":"الكوكتيلات والمقبلات","program4Time":"20:30","program4Name":"مأدبة العشاء","program5Time":"22:30","program5Name":"تقطيع كعكة الزفاف وكلمات التهنئة","program6Time":"23:00","program6Name":"الرقصة الأولى"};
 const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
 const giftsDefaults={giftsTitle:'هدية الزفاف',giftsSubtitle:'وجودكم معنا هو أجمل هدية.',giftsMessage:'وإن رغبتم في تقديم هدية لنا، فنفضّل أن تكون مساهمة نقدية.',giftsBankDetails:''};
 const rsvpDefaults={rsvpTitle:'تأكيد الحضور',rsvpDeadline:'نرجو تأكيد الحضور في موعد أقصاه 15 مايو 2027.',rsvpQuestion:'هل ستتمكنون من الحضور؟',rsvpYesLabel:'يسعدنا الحضور',rsvpNoLabel:'نعتذر عن الحضور',rsvpNameLabel:'الاسم بالكامل',rsvpNamePlaceholder:'اكتبوا أسماءكم هنا',rsvpMessageLabel:'رسالة للعروسين',rsvpMessagePlaceholder:'يسعدنا أن نسمع منكم.',rsvpSubmit:'إرسال الرد'};
-const welcomeDefaults={'٢٦ يوليو',welcomeTitle:'أمسية ترحيبية',welcomeVenue:'سا تيراسا',welcomePlace:'سون بونيولا',welcomeDescription:'ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.'};\nconst allKeys=[...heroKeys,...locationKeys,...programKeys,...giftsKeys,...welcomeKeys,...rsvpKeys];
+const welcomeDefaults={welcomeDate:'٢٦ يوليو',welcomeTitle:'أمسية ترحيبية',welcomeVenue:'سا تيراسا',welcomePlace:'سون بونيولا',welcomeDescription:'ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.'};
+const allKeys=[...heroKeys,...locationKeys,...programKeys,...giftsKeys,...welcomeKeys,...rsvpKeys];
 const fields=Object.fromEntries(allKeys.map(k=>[k,document.getElementById(k)]));
 const frame=document.getElementById('previewFrame'),status=document.getElementById('status');
 const values=keys=>Object.fromEntries(keys.map(k=>[k,fields[k].value.trim()]));
@@ -123,10 +126,12 @@ const sendLocation=()=>{const d=values(locationKeys);try{localStorage.setItem('n
 const sendProgram=()=>{const d=values(programKeys);try{localStorage.setItem('nova-cupid-program-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_PROGRAM_PREVIEW',payload:d},location.origin)};
 const sendGifts=()=>{const d=values(giftsKeys);try{localStorage.setItem('nova-cupid-gifts-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_GIFTS_PREVIEW',payload:d},location.origin)};
 const sendRsvp=()=>{const d=values(rsvpKeys);try{localStorage.setItem('nova-cupid-rsvp-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_RSVP_PREVIEW',payload:d},location.origin)};
-const sendWelcome=()=>{const d=values(welcomeKeys);try{localStorage.setItem('nova-cupid-welcome-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_WELCOME_PREVIEW',payload:d},location.origin)};\nconst sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};
+const sendWelcome=()=>{const d=values(welcomeKeys);try{localStorage.setItem('nova-cupid-welcome-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_WELCOME_PREVIEW',payload:d},location.origin)};
+const sendCountdown=()=>{const d={targetDate:countdownField.value||'2027-07-27'};try{localStorage.setItem('nova-cupid-countdown-v1',JSON.stringify(d))}catch(e){}frame.contentWindow?.postMessage({type:'NOVA_CUPID_COUNTDOWN_PREVIEW',payload:d},location.origin)};
 heroKeys.forEach(k=>fields[k].addEventListener('input',sendHero));
 locationKeys.forEach(k=>fields[k].addEventListener('input',sendLocation));
-programKeys.forEach(k=>fields[k].addEventListener('input',sendProgram));\ngiftsKeys.forEach(k=>fields[k].addEventListener('input',sendGifts));
+programKeys.forEach(k=>fields[k].addEventListener('input',sendProgram));
+giftsKeys.forEach(k=>fields[k].addEventListener('input',sendGifts));
 welcomeKeys.forEach(k=>fields[k].addEventListener('input',sendWelcome));
 rsvpKeys.forEach(k=>fields[k].addEventListener('input',sendRsvp));
 countdownField.addEventListener('input',sendCountdown);
@@ -144,7 +149,8 @@ const l=JSON.parse(localStorage.getItem('nova-cupid-location-v1')||'null');if(l)
 const p=JSON.parse(localStorage.getItem('nova-cupid-program-v1')||'null');if(p)programKeys.forEach(k=>{if(p[k]!=null)fields[k].value=p[k]});
 const g=JSON.parse(localStorage.getItem('nova-cupid-gifts-v1')||'null');if(g)giftsKeys.forEach(k=>{if(g[k]!=null)fields[k].value=g[k]});
 const w=JSON.parse(localStorage.getItem('nova-cupid-welcome-v1')||'null');if(w)welcomeKeys.forEach(k=>{if(w[k]!=null)fields[k].value=w[k]});
-const rv=JSON.parse(localStorage.getItem('nova-cupid-rsvp-v1')||'null');if(rv)rsvpKeys.forEach(k=>{if(rv[k]!=null)fields[k].value=rv[k]});\nconst d=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(d?.targetDate)countdownField.value=d.targetDate;
+const rv=JSON.parse(localStorage.getItem('nova-cupid-rsvp-v1')||'null');if(rv)rsvpKeys.forEach(k=>{if(rv[k]!=null)fields[k].value=rv[k]});
+const d=JSON.parse(localStorage.getItem('nova-cupid-countdown-v1')||'null');if(d?.targetDate)countdownField.value=d.targetDate;
 }catch(e){}
 })();
 </script>
