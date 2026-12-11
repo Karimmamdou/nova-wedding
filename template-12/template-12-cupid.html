@@ -24,13 +24,13 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .date-day{font:400 clamp(48px,13vw,68px)/.95 var(--serif);color:#465633}
 .date-weekday{font:500 clamp(10px,2.6vw,13px)/1.5 var(--serif);letter-spacing:.27em;text-transform:uppercase}
 .date-year{font:500 clamp(11px,2.8vw,14px)/1.5 var(--serif);letter-spacing:.3em;margin-top:8px}
-.venue-block{margin-top:clamp(24px,5vh,48px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.venue-block{margin-top:clamp(12px,2.8vh,28px);display:flex;flex-direction:column;align-items:center;gap:6px}
 .venue-label{font:500 clamp(10px,2.6vw,13px)/1.4 var(--serif);letter-spacing:.24em;text-transform:uppercase}
 .venue-name{font:500 clamp(23px,6.2vw,34px)/1.15 var(--serif);color:#465633}
 .hero__scroll{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:38px;height:38px;border:1px solid rgba(70,86,51,.35);border-radius:50%;display:grid;place-items:center;background:rgba(250,247,240,.55);color:#5b5940;opacity:0;transition:opacity .8s ease 1.2s}
 .hero.is-revealed .hero__scroll{opacity:1}.hero__scroll svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
 @media(min-width:700px){.invitation{box-shadow:0 0 42px rgba(56,49,35,.13)}}
-@media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:18px}}
+@media(max-height:700px){.hero{min-height:560px}.hero__copy{top:47%}.name{font-size:clamp(42px,11vw,58px)}.date-block{margin-top:16px}.venue-block{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.hero__copy,.hero__scroll{transition:none}}
 
 .countdown-section{position:relative;width:100%;height:100svh;min-height:700px;max-height:1100px;overflow:hidden;background:#f7f3eb;color:var(--olive);isolation:isolate}.countdown-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}.countdown-heading,.countdown-values{z-index:1}
@@ -89,7 +89,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .gifts-modal-close{margin-top:20px;border:1px solid #a49b87;background:transparent;color:#655f50;padding:9px 24px;font:400 15px var(--ruqaa);cursor:pointer}
 @media(max-width:360px){.gifts-heading{top:2%}.gifts-title{font-size:30.2px}.gifts-subtitle{font-size:14.0px}.gifts-message{left:27%;right:27%;font-size:14.0px;line-height:1.5}.gifts-button{left:20%;right:20%;font-size:14.0px}}
 
-.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 150px);mask-image:linear-gradient(to bottom,transparent 0,black 150px)}
+.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 78px);mask-image:linear-gradient(to bottom,transparent 0,black 78px)}
 .welcome-copy{position:absolute;z-index:1;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
 .welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
 .welcome-title{font:400 clamp(37.8px,10.26vw,52.9px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
@@ -98,7 +98,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 .welcome-description{font:400 clamp(18.4px,4.86vw,23.8px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
 @media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:17.3px;line-height:1.65}}
 
-.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 150px);mask-image:linear-gradient(to bottom,transparent 0,black 150px)}
+.welcome-section{position:relative;z-index:2;width:100%;margin-top:-120px;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:transparent;color:#f8f1df}.welcome-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 78px);mask-image:linear-gradient(to bottom,transparent 0,black 78px)}
 .welcome-copy{position:absolute;z-index:1;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
 .welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
 .welcome-title{font:400 clamp(37.8px,10.26vw,52.9px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
