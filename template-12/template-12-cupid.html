@@ -72,6 +72,24 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 @media(max-height:740px){.program-section{min-height:620px}.program-title{font-size:clamp(27px,7.5vw,38px)}.program-name{font-size:clamp(14px,3.8vw,18px)}}
 @media(max-width:360px){.program-item{width:38%;}.program-name{font-size:14px}}
 
+
+.welcome-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;color:#f8f1df}
+.welcome-copy{position:absolute;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
+.welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
+.welcome-title{font:400 clamp(35px,9.5vw,49px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
+.welcome-venue{font:400 clamp(26px,7vw,36px)/1.2 var(--ruqaa);color:#f8f0dd}
+.welcome-place{font:400 clamp(15px,4vw,20px)/1.3 var(--ruqaa);color:#e8dfc8;letter-spacing:.08em}
+.welcome-description{font:400 clamp(17px,4.5vw,22px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
+@media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:16px;line-height:1.65}}
+
+.welcome-section{position:relative;width:100%;aspect-ratio:9/16;min-height:760px;max-height:1100px;overflow:hidden;isolation:isolate;background:#26351b url("assets/cupid-welcome-bg.webp?v=1") center/100% 100% no-repeat;color:#f8f1df}
+.welcome-copy{position:absolute;top:34%;left:14%;right:14%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;gap:clamp(8px,2.2vh,18px);text-shadow:0 1px 5px rgba(24,31,13,.2)}
+.welcome-date{font:400 clamp(15px,4vw,20px)/1.3 var(--serif);letter-spacing:.16em;color:#eee5cc}
+.welcome-title{font:400 clamp(35px,9.5vw,49px)/1.15 var(--ruqaa);color:#fff8e8;margin:0}
+.welcome-venue{font:400 clamp(26px,7vw,36px)/1.2 var(--ruqaa);color:#f8f0dd}
+.welcome-place{font:400 clamp(15px,4vw,20px)/1.3 var(--ruqaa);color:#e8dfc8;letter-spacing:.08em}
+.welcome-description{font:400 clamp(17px,4.5vw,22px)/1.8 var(--ruqaa);color:#f5eedc;max-width:100%;margin:clamp(8px,2vh,16px) 0 0;text-wrap:balance}
+@media(max-height:740px){.welcome-section{min-height:680px}.welcome-copy{top:32%;height:50%;gap:8px}.welcome-description{font-size:16px;line-height:1.65}}
 </style></head>
 <body><main class="invitation"><section class="hero" id="hero" aria-label="Wedding invitation hero">
 <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="auto" poster="assets/cupid-hero-poster.jpg"><source src="assets/cupid-hero.mp4" type="video/mp4"></video>
@@ -128,6 +146,7 @@ body{overflow-x:hidden;color:var(--olive);font-family:var(--serif)}
 <div class="program-item program-item--left" style="--item-top:85.3%"><span class="program-time" id="program5Time">22:30</span><span class="program-name" id="program5Name">تقطيع الكعكة وكلمات التهنئة</span></div>
 <div class="program-item program-item--right" style="--item-top:94.3%"><span class="program-time" id="program6Time">23:00</span><span class="program-name" id="program6Name">الرقصة الأولى</span></div>
 </section>
+<section class="welcome-section" id="welcome" aria-label="الأمسية الترحيبية"><div class="welcome-copy"><div class="welcome-date" id="welcomeDate">٢٦ يوليو</div><h2 class="welcome-title" id="welcomeTitle">أمسية ترحيبية</h2><div class="welcome-venue" id="welcomeVenue">سا تيراسا</div><div class="welcome-place" id="welcomePlace">سون بونيولا</div><p class="welcome-description" id="welcomeDescription">ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.</p></div></section>
 </main>
 <script>
 (()=>{const hero=document.getElementById('hero'),video=document.getElementById('heroVideo');
@@ -158,6 +177,10 @@ const applyProgram=data=>Object.entries(programDefaults).forEach(([k,v])=>{const
 try{applyProgram(JSON.parse(localStorage.getItem('nova-cupid-program-v1')||'null'))}catch(e){applyProgram(programDefaults)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_PROGRAM_PREVIEW')applyProgram(e.data.payload||programDefaults)});
 
+const welcomeDefaults={welcomeDate:'٢٦ يوليو',welcomeTitle:'أمسية ترحيبية',welcomeVenue:'سا تيراسا',welcomePlace:'سون بونيولا',welcomeDescription:'ندعوكم لقضاء أمسية مميزة نستمتع خلالها بالكوكتيلات والإطلالات الساحرة على البحر الأبيض المتوسط، لنبدأ معًا احتفالاتنا في سون بونيولا.'};
+const applyWelcome=data=>Object.entries(welcomeDefaults).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=data&&data[k]!=null&&data[k]!==''?data[k]:v});
+try{applyWelcome(JSON.parse(localStorage.getItem('nova-cupid-welcome-v1')||'null'))}catch(e){applyWelcome(welcomeDefaults)}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='NOVA_CUPID_WELCOME_PREVIEW')applyWelcome(e.data.payload||welcomeDefaults)});
 const pad=n=>String(n).padStart(2,'0');
 function updateCountdown(){
  let diff=Math.max(0,targetDate-Date.now());
