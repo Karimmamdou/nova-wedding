@@ -49,7 +49,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-b
 <div class="field"><label for="locationSubtitle">العنوان الفرعي</label><input id="locationSubtitle" value="مراسم الزفاف والعشاء"></div>
 <div class="field"><label for="locationVenue">اسم القاعة / المكان</label><input id="locationVenue" value="سا تافونا"></div>
 <div class="field"><label for="locationPlace">اسم المنتجع</label><input id="locationPlace" value="سون بونيولا"></div>
-<div class="field"><label for="locationDescription">وصف المكان</label><textarea id="locationDescription">مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.</textarea></div>
+
 <div class="field"><label for="locationDate">تاريخ المناسبة</label><input id="locationDate" value="الثلاثاء 27 يوليو 2027"></div>
 <div class="field"><label for="locationTime">موعد المناسبة</label><input id="locationTime" value="5:30 مساءً"></div>
 <div class="field"><label for="locationMapUrl">رابط الموقع على الخريطة</label><input id="locationMapUrl" type="url" value="https://www.google.com/maps/search/?api=1&amp;query=Sa+Tafona+Son+Bunyola+Mallorca" dir="ltr"></div>
@@ -63,10 +63,10 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}.section-title{border-b
 <script>
 (()=>{
 const heroKeys=['groomName','brideName','inviteLine1','inviteLine2','dateMonth','dateDay','dateWeekday','dateYear','venueLabel','venueName'];
-const locationKeys=['locationTitle','locationSubtitle','locationVenue','locationPlace','locationDescription','locationDate','locationTime','locationMapUrl'];
+const locationKeys=['locationTitle','locationSubtitle','locationVenue','locationPlace','locationDate','locationTime','locationMapUrl'];
 const countdownField=document.getElementById('countdownTargetDate');
 const heroDefaults={groomName:'أحمد',brideName:'ياسمين',inviteLine1:'WE INVITE YOU TO',inviteLine2:'CELEBRATE OUR WEDDING',dateMonth:'JULY',dateDay:'27',dateWeekday:'TUESDAY',dateYear:'2027',venueLabel:'TO BE HELD AT',venueName:'Son Bunyola, Mallorca'};
-const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDescription:'مراسم زفاف في الحدائق وقت الغروب، بإطلالة على جبال ترامونتانا، يليها العشاء والرقص.',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
+const locationDefaults={locationTitle:'الاحتفال',locationSubtitle:'مراسم الزفاف والعشاء',locationVenue:'سا تافونا',locationPlace:'سون بونيولا',locationDate:'الثلاثاء 27 يوليو 2027',locationTime:'5:30 مساءً',locationMapUrl:'https://www.google.com/maps/search/?api=1&query=Sa+Tafona+Son+Bunyola+Mallorca'};
 const allKeys=[...heroKeys,...locationKeys];
 const fields=Object.fromEntries(allKeys.map(k=>[k,document.getElementById(k)]));
 const frame=document.getElementById('previewFrame'),status=document.getElementById('status');
