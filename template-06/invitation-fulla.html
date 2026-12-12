@@ -210,7 +210,7 @@ main{width:100%;overflow:hidden}
 /* Staggered section reveals */
 .reveal{transition:opacity .9s ease,transform 1s var(--ease-out)}
 .reveal .stagger-item{opacity:0}
-.reveal.visible .stagger-item{opacity:1;animation:riseIn .7s var(--ease-out) backwards;animation-delay:var(--d,0s)}
+.reveal.visible .stagger-item{opacity:1;animation:riseIn .85s var(--ease-out) backwards;animation-delay:var(--d,0s)}
 .reveal.visible .stagger-pop{animation-name:popIn}
 @keyframes riseIn{from{opacity:0;transform:translateY(28px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes popIn{from{opacity:0;transform:scale(.55) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
@@ -582,11 +582,11 @@ function celebrateRsvp(button){
   document.querySelectorAll('.reveal').forEach(section=>{
    section.querySelectorAll(selector).forEach((el,index)=>{
     el.classList.add('stagger-item');
-    el.style.setProperty('--d',Math.min(index*.07,.45)+'s');
+    el.style.setProperty('--d',Math.min(index*.1,.6)+'s');
    });
    section.querySelectorAll('.palette .swatch').forEach((el,index)=>{
     el.classList.add('stagger-item','stagger-pop');
-    el.style.setProperty('--d',Math.min(.2+index*.08,.55)+'s');
+    el.style.setProperty('--d',Math.min(.25+index*.1,.65)+'s');
    });
   });
  }
@@ -597,10 +597,10 @@ function celebrateRsvp(button){
 
  const progress=$('scrollProgress'),backToTop=$('backToTop'),musicToggle=$('musicToggle'),music=$('music');
  const parallax=[
-  {el:document.querySelector('.top-corner-flowers'),speed:.1,mode:'transform'},
-  {el:$('heroInner'),speed:.16,mode:'hero'},
-  {el:document.querySelector('.scroll-art'),speed:.045,mode:'transform'},
-  ...[...document.querySelectorAll('.venue-illustration,.family-art')].map(el=>({el,speed:.05,mode:'var'}))
+  {el:document.querySelector('.top-corner-flowers'),speed:.05,mode:'transform'},
+  {el:$('heroInner'),speed:.08,mode:'hero'},
+  {el:document.querySelector('.scroll-art'),speed:.025,mode:'transform'},
+  ...[...document.querySelectorAll('.venue-illustration,.family-art')].map(el=>({el,speed:.025,mode:'var'}))
  ].filter(item=>item.el);
  let targetY=window.scrollY,currentY=targetY,rafId=null;
  function paint(){
@@ -624,7 +624,7 @@ function celebrateRsvp(button){
   }
  }
  function loop(){
-  currentY+=(targetY-currentY)*.085;
+  currentY+=(targetY-currentY)*.06;
   if(Math.abs(targetY-currentY)<.08){currentY=targetY;paint();rafId=null;return}
   paint();rafId=requestAnimationFrame(loop);
  }
