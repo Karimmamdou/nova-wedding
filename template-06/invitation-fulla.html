@@ -169,10 +169,13 @@ main{width:100%;overflow:hidden}
 .reveal.visible .section-kicker,.reveal.visible h2,.reveal.visible .script-heading,.reveal.visible .date-plaque,.reveal.visible .welcome-copy{animation:contentSettle .8s ease both}
 @keyframes contentSettle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .hero-inner{transition:opacity 1.4s ease}
-.intro.copy-ready .intro-names,.intro.copy-ready .intro-message,.intro.copy-ready .intro-kicker,.intro.copy-ready .intro-date{animation:cinematicReveal 2.4s cubic-bezier(.18,.72,.2,1) both}
-.intro.copy-ready .intro-names{animation-delay:.55s}
-.intro.copy-ready .intro-message{animation-delay:1.35s}
-.intro.copy-ready .intro-date{animation-delay:2s}
+.intro.copy-ready .intro-names,.intro.copy-ready .intro-message,.intro.copy-ready .intro-kicker,.intro.copy-ready .intro-date{animation:cinematicReveal 1.9s cubic-bezier(.18,.72,.2,1) both}
+.intro.copy-ready .intro-names{animation-delay:.3s}
+.intro.copy-ready .intro-message{animation-delay:.95s}
+.intro.copy-ready .intro-date{animation-delay:1.55s}
+.intro{cursor:pointer}
+.intro-skip-hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:4;text-align:center;font:12px var(--body-font),serif;color:#8d866f;opacity:0;transition:opacity .8s ease 1.2s;pointer-events:none}
+.intro.copy-ready .intro-skip-hint{opacity:.75}
 @keyframes cinematicReveal{0%{opacity:0;filter:blur(9px);transform:translateY(22px) scale(.985);letter-spacing:.12em}45%{opacity:.42;filter:blur(4px)}100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1);letter-spacing:normal}}
 .petal-layer{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-8vh;width:10px;height:15px;border-radius:80% 10% 80% 10%;background:linear-gradient(145deg,#fffdf7,#e8ddca);box-shadow:0 1px 4px #86785a22;opacity:.72;animation:petalFall linear infinite}
@@ -260,6 +263,7 @@ main{width:100%;overflow:hidden}
   <div class="intro-message" id="introMessage"></div>
   <div class="intro-date" id="introDate"></div>
  </div>
+ <div class="intro-skip-hint">اضغط في أي مكان للتخطي</div>
 </div>
 <section class="hero" id="hero">
  <img class="hero-top-bouquet" src="assets/fulla/top-bouquet.png" alt="" aria-hidden="true">
@@ -465,7 +469,11 @@ async function showIntroCopy(){
  $('introGroom').textContent=$('groom').textContent;
  $('introBride').textContent=$('bride').textContent;
  intro.classList.add('copy-ready');
- await new Promise(r=>setTimeout(r,3000));
+ /* Hold the names long enough to read them; a tap skips ahead. */
+ await new Promise(resolve=>{
+  const timer=setTimeout(resolve,5200);
+  intro.addEventListener('click',()=>{clearTimeout(timer);resolve()},{once:true});
+ });
  intro.classList.add('done');$('hero').classList.add('ready');
 }
 function makePetals(){
@@ -481,7 +489,7 @@ function startIntro(){
  const preload=[];
  const finish=()=>{if(finished)return;finished=true;showIntroCopy()};
  /* Fail-safe: the intro must never trap the whole invitation. */
- setTimeout(finish,9500);
+ setTimeout(finish,8500);
  for(let n=1;n<=total;n++){
   const p=new Image();
   p.decoding='async';
