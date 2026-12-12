@@ -102,10 +102,21 @@ main{width:100%;overflow:hidden}
 .swatch{width:68px;height:68px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 13px #615b4c20}
 .swatch:nth-child(1){background:#c9c9c7}.swatch:nth-child(2){background:#c8ceb5}.swatch:nth-child(3){background:#e0d2c3}.swatch:nth-child(4){background:#b4a594}.swatch:nth-child(5){background:#d4e0e2}
 .gallery-section{padding-top:76px;padding-bottom:80px}
-.gallery{display:grid;grid-template-columns:1.15fr .85fr;grid-auto-rows:150px;gap:9px;margin:26px auto 0;max-width:540px}
-.gallery img{width:100%;height:100%;object-fit:cover;border-radius:2px;box-shadow:0 7px 18px #70674f16}
-.gallery img:first-child{grid-row:span 2}
-.gallery-placeholder{grid-column:1/-1;min-height:155px;border:1px solid #e8e0d2;background:#fffdf9;display:grid;place-items:center;color:#a29a88;font:13px "Cormorant Garamond";padding:20px}
+.gallery{position:relative;margin:26px auto 0;max-width:540px;direction:ltr;outline:none}
+.gallery-viewport{overflow:hidden;border:1px solid #e8e0d2;border-radius:30px 30px 24px 24px;background:#fffdf9;box-shadow:0 14px 34px #70674f1c;touch-action:pan-y;cursor:grab}
+.gallery-viewport:active{cursor:grabbing}
+.gallery-track{display:flex;transition:transform .68s cubic-bezier(.22,.75,.22,1);will-change:transform}
+.gallery-slide{flex:0 0 100%;aspect-ratio:4/3;overflow:hidden;background:#f3efe5}
+.gallery-slide img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.gallery-button{position:absolute;top:calc(50% - 47px);z-index:2;width:44px;height:44px;border:1px solid #e4dccb;border-radius:50%;background:#fffdf9e8;color:#65745a;box-shadow:0 6px 18px #70674f24;font:28px/1 "Cormorant Garamond",serif;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);transition:transform .25s ease,background .25s ease}
+.gallery-button:hover{background:#fff;transform:scale(1.06)}
+.gallery-button:focus-visible,.gallery-dot:focus-visible{outline:2px solid #65745a;outline-offset:3px}
+.gallery-prev{left:14px}.gallery-next{right:14px}
+.gallery-counter{position:absolute;left:16px;bottom:48px;z-index:2;padding:4px 10px;border-radius:999px;background:#4f5947b8;color:#fff;font:11px "Cormorant Garamond",serif;letter-spacing:.12em;backdrop-filter:blur(5px)}
+.gallery-dots{display:flex;justify-content:center;align-items:center;gap:7px;min-height:36px;padding-top:14px}
+.gallery-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#d8d0bd;cursor:pointer;transition:width .3s ease,background .3s ease}
+.gallery-dot.active{width:26px;background:#65745a}
+.gallery-placeholder{min-height:220px;border:1px solid #e8e0d2;border-radius:30px 30px 24px 24px;background:#fffdf9;display:grid;place-items:center;color:#a29a88;font:15px var(--body-font);padding:20px;direction:rtl}
 .location-section{background:#f0f0e8;max-width:none;padding:78px 22px}
 .location-card{width:min(100%,500px);margin:24px auto 0;background:#fffdf9;padding:25px 20px;border:1px solid #e4ded2}
 .location-name{font:29px "Cormorant Garamond";color:#56554d;margin:4px 0}
@@ -162,7 +173,7 @@ main{width:100%;overflow:hidden}
  .section{padding:65px 20px}.scroll-copy{left:16%;right:16%;top:7%;height:24%;font-size:clamp(12px,3.4vw,17px)}
  .date-plaque{padding:22px 12px}.countdown{gap:5px}.countdown-item{padding:14px 2px 11px}.countdown-item strong{font-size:27px}
  .timeline-item{grid-template-columns:62px 1fr;gap:13px}.timeline:before{right:30px}.timeline-icon{width:60px;height:60px}
- .swatch{width:61px;height:61px}.gallery{grid-auto-rows:125px}
+ .swatch{width:61px;height:61px}.gallery-slide{aspect-ratio:4/5}.gallery-button{width:40px;height:40px}.gallery-prev{left:10px}.gallery-next{right:10px}.gallery-counter{left:12px;bottom:46px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
@@ -245,6 +256,95 @@ main{width:100%;overflow:hidden}
 const KEY='nova_fulla_template06_v1',DB='nova_fulla_media_v1';const $=id=>document.getElementById(id);
 function getDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function getMedia(k){try{const d=await getDB();return await new Promise((res,rej)=>{const q=d.transaction('media').objectStore('media').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+function renderGallery(imgs){
+ const gallery=$('gallery');if(!gallery||!imgs.length)return;
+ gallery.classList.add('gallery-carousel');
+ gallery.setAttribute('role','region');
+ gallery.setAttribute('aria-roledescription','carousel');
+ gallery.setAttribute('aria-label','معرض الصور');
+ gallery.tabIndex=0;
+ gallery.replaceChildren();
+
+ const viewport=document.createElement('div');viewport.className='gallery-viewport';
+ const track=document.createElement('div');track.className='gallery-track';
+ const slides=imgs.map((src,index)=>{
+  const slide=document.createElement('div');slide.className='gallery-slide';
+  slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');
+  slide.setAttribute('aria-label',(index+1)+' من '+imgs.length);
+  const img=document.createElement('img');img.src=src;img.alt='صورة '+(index+1)+' من حكايتنا';
+  img.loading=index===0?'eager':'lazy';img.decoding='async';img.draggable=false;
+  slide.appendChild(img);track.appendChild(slide);return slide;
+ });
+ viewport.appendChild(track);gallery.appendChild(viewport);
+
+ let current=0,timer=null,inView=false,paused=false;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const counter=document.createElement('div');counter.className='gallery-counter';counter.setAttribute('aria-hidden','true');
+ const dots=document.createElement('div');dots.className='gallery-dots';
+ const dotButtons=imgs.map((_,index)=>{
+  const dot=document.createElement('button');dot.type='button';dot.className='gallery-dot';
+  dot.setAttribute('aria-label','عرض الصورة '+(index+1));
+  dot.addEventListener('click',()=>{goTo(index);restartAutoplay()});
+  dots.appendChild(dot);return dot;
+ });
+
+ function update(){
+  track.style.transform='translateX('+(-current*100)+'%)';
+  counter.textContent=(current+1)+' / '+imgs.length;
+  slides.forEach((slide,index)=>slide.setAttribute('aria-hidden',index===current?'false':'true'));
+  dotButtons.forEach((dot,index)=>{
+   dot.classList.toggle('active',index===current);
+   if(index===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
+  });
+ }
+ function goTo(index){current=(index+imgs.length)%imgs.length;update()}
+ function stopAutoplay(){if(timer){clearInterval(timer);timer=null}}
+ function startAutoplay(){
+  stopAutoplay();
+  if(imgs.length<2||reduceMotion||paused||!inView||document.hidden)return;
+  timer=setInterval(()=>goTo(current+1),4500);
+ }
+ function restartAutoplay(){startAutoplay()}
+
+ if(imgs.length>1){
+  const prev=document.createElement('button');prev.type='button';prev.className='gallery-button gallery-prev';
+  prev.textContent='‹';prev.setAttribute('aria-label','الصورة السابقة');
+  prev.addEventListener('click',()=>{goTo(current-1);restartAutoplay()});
+  const next=document.createElement('button');next.type='button';next.className='gallery-button gallery-next';
+  next.textContent='›';next.setAttribute('aria-label','الصورة التالية');
+  next.addEventListener('click',()=>{goTo(current+1);restartAutoplay()});
+  gallery.append(prev,next,counter,dots);
+ }
+
+ let startX=null,startY=null;
+ viewport.addEventListener('pointerdown',event=>{
+  startX=event.clientX;startY=event.clientY;paused=true;stopAutoplay();
+ });
+ viewport.addEventListener('pointerup',event=>{
+  if(startX===null)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))goTo(current+(dx<0?1:-1));
+  startX=null;startY=null;paused=false;restartAutoplay();
+ });
+ viewport.addEventListener('pointercancel',()=>{startX=null;startY=null;paused=false;restartAutoplay()});
+ gallery.addEventListener('mouseenter',()=>{paused=true;stopAutoplay()});
+ gallery.addEventListener('mouseleave',()=>{paused=false;restartAutoplay()});
+ gallery.addEventListener('focusin',()=>{paused=true;stopAutoplay()});
+ gallery.addEventListener('focusout',event=>{
+  if(!gallery.contains(event.relatedTarget)){paused=false;restartAutoplay()}
+ });
+ gallery.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'){event.preventDefault();goTo(current-1);restartAutoplay()}
+  if(event.key==='ArrowRight'){event.preventDefault();goTo(current+1);restartAutoplay()}
+ });
+ document.addEventListener('visibilitychange',startAutoplay);
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   inView=entries[0].isIntersecting;startAutoplay();
+  },{threshold:.35}).observe(gallery);
+ }else{inView=true}
+ update();startAutoplay();
+}
 function applyData(d){if(!d)return;
  const groom=d.groom||'Adam',bride=d.bride||'Lily',date=d.dateDisplay||'Saturday, 5 June 2027',time=d.time||'5 PM',venue=d.venue||'Villa Mare',address=d.address||'Riyadh, Saudi Arabia';
  $('groom').textContent=groom;$('bride').textContent=bride;$('footerNames').textContent=groom+' & '+bride;$('introGroom').textContent=groom;$('introBride').textContent=bride;$('introDate').textContent=date+' · '+time;
@@ -263,7 +363,7 @@ async function initMedia(d={}){
  if(cloud.heroVideo){$('heroVideo').src=cloud.heroVideo;$('heroVideo').style.display='block';$('heroVideo').play().catch(()=>{})}else{const hv=await getMedia('heroVideo');if(hv){$('heroVideo').src=URL.createObjectURL(hv);$('heroVideo').style.display='block';$('heroVideo').play().catch(()=>{})}}
  if(cloud.musicFile)$('music').src=cloud.musicFile;else{const mf=await getMedia('musicFile');if(mf)$('music').src=URL.createObjectURL(mf)}
  const imgs=[];for(let i=1;i<=3;i++){const key='gallery'+i;if(cloud[key])imgs.push(cloud[key]);else{const f=await getMedia(key);if(f)imgs.push(URL.createObjectURL(f))}}
- if(imgs.length)$('gallery').innerHTML=imgs.map(u=>`<img src="${u}" alt="صورة من حكايتنا">`).join('')
+ renderGallery(imgs)
 }
 async function showIntroCopy(){
  const intro=$('intro');
