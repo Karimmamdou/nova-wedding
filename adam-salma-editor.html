@@ -7,7 +7,8 @@
 <section class="panel"><h2>الخطوط</h2><div class="grid"><div><label for="nameFont">خط أسماء العروسين</label><select id="nameFont"><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Cairo">Cairo</option></select></div><div><label for="headingFont">خط عناوين الأقسام</label><select id="headingFont"><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Amiri">Amiri</option><option value="El Messiri">El Messiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Cairo">Cairo</option></select></div></div><p class="hint">الخطوط تؤثر على أسماء العروسين وعناوين الأقسام في المعاينة.</p></section>
 <section class="panel"><h2>معرض الصور</h2><label for="galleryFiles">إضافة صور للمعرض (يمكن اختيار أكثر من صورة)</label><input id="galleryFiles" type="file" accept="image/*" multiple><p class="hint">تُرفع الصور إلى مساحة تخزين الدعوة. الحد الأقصى 8 صور إجمالاً، وحجم الصورة الواحدة 8MB.</p><div class="galleryList" id="galleryList"></div><div class="status" id="galleryStatus">لم يتم تحميل صور المعرض بعد.</div></section>
 <section class="panel"><div class="actions"><button class="btn" id="saveBtn">حفظ وتحديث الدعوة المنشورة</button><button class="btn alt" id="previewBtn">فتح المعاينة</button></div><div class="status" id="saveStatus">لم يتم تحميل بيانات الدعوة بعد.</div></section>
-<section class="panel"><h2>رابط المشاركة</h2><input id="shareUrl" readonly><div class="actions" style="margin-top:10px"><button class="btn alt" id="copyBtn">نسخ الرابط</button></div><p class="hint">أي تعديل يتم حفظه هنا يظهر على نفس رابط الدعوة.</p></section></main>
+<section class="panel"><h2>رابط المشاركة</h2><input id="shareUrl" readonly><div class="actions" style="margin-top:10px"><button class="btn alt" id="copyBtn">نسخ الرابط</button></div><p class="hint">أي تعديل يتم حفظه هنا يظهر على نفس رابط الدعوة.</p></section>
+<section class="panel"><h2>ردود تأكيد الحضور</h2><p class="hint">الردود اللي بتوصل من رابط الدعوة المنشورة بتظهر هنا بعد تسجيل الدخول. لو الجدول لسه مش موجود، شغّل ملف supabase-rsvps.sql مرة واحدة من Supabase SQL Editor.</p><div class="actions"><button class="btn" id="rsvpRefreshBtn">تحديث الردود</button><button class="btn alt" id="rsvpCsvBtn">تصدير CSV</button></div><div class="status" id="rsvpStatus">سجّل الدخول ثم اضغط تحديث الردود.</div><div id="rsvpList" style="margin-top:12px;display:grid;gap:10px"></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="template-02/supabase-config.js"></script><script>
 (()=>{'use strict';
 const SLUG='adam-salma-demo',MAX_GALLERY=8,MAX_FILE=8*1024*1024,cfg=window.NOVA_SUPABASE_CONFIG||{},ready=!!(window.supabase?.createClient&&cfg.url&&cfg.anonKey),sb=ready?window.supabase.createClient(cfg.url,cfg.anonKey):null,$=id=>document.getElementById(id);
@@ -25,5 +26,50 @@ $('saveBtn').addEventListener('click',async()=>{try{const {data}=await sb.auth.g
 $('previewBtn').addEventListener('click',()=>window.open('preview.html?invite='+encodeURIComponent(SLUG),'_blank'));
 $('copyBtn').addEventListener('click',async()=>{const value=$('shareUrl').value;if(!value){status('saveStatus','حمّل بيانات الدعوة أولاً.',true);return}try{await navigator.clipboard.writeText(value);status('saveStatus','تم نسخ الرابط.')}catch(e){$('shareUrl').select();document.execCommand('copy');status('saveStatus','تم نسخ الرابط.')}});
 $('shareUrl').value=new URL('preview.html?invite='+encodeURIComponent(SLUG),location.href).href;if(!ready)status('authStatus','تعذر تهيئة Supabase. راجع إعدادات الاتصال.',true);
+let rsvpRows=[];
+async function loadRsvps(){
+ if(!sb){status('rsvpStatus','تعذر تهيئة Supabase.',true);return}
+ const {data:sessionData}=await sb.auth.getSession();
+ if(!sessionData.session){status('rsvpStatus','سجّل الدخول أولاً لعرض الردود.',true);return}
+ status('rsvpStatus','جارٍ تحميل الردود...');
+ const {data,error}=await sb.from('rsvps').select('id,guest_name,attending,guests_count,note,created_at').eq('invite_slug',SLUG).order('created_at',{ascending:false});
+ if(error){status('rsvpStatus','تعذر تحميل الردود: '+error.message+' — لو الجدول مش موجود، شغّل supabase-rsvps.sql مرة واحدة.',true);return}
+ rsvpRows=data||[];
+ const attending=rsvpRows.filter(r=>r.attending);
+ const people=attending.reduce((sum,r)=>sum+(r.guests_count||0),0);
+ status('rsvpStatus','إجمالي الردود: '+rsvpRows.length+' · هيحضروا: '+attending.length+' رد ('+people+' شخص) · اعتذروا: '+(rsvpRows.length-attending.length));
+ const list=$('rsvpList');list.innerHTML='';
+ rsvpRows.forEach(row=>{
+  const card=document.createElement('div');
+  card.style.cssText='border:1px solid #e4dac8;border-radius:12px;background:#f7f1e7;padding:12px 14px';
+  const title=document.createElement('b');
+  title.textContent=row.guest_name+(row.attending?' — هيحضر ('+row.guests_count+')':' — اعتذر');
+  const meta=document.createElement('div');
+  meta.className='hint';
+  meta.textContent=new Date(row.created_at).toLocaleString('ar-EG');
+  card.append(title,meta);
+  if(row.note){const note=document.createElement('div');note.textContent=row.note;card.appendChild(note)}
+  const del=document.createElement('button');
+  del.type='button';del.className='btn alt';del.textContent='حذف الرد';del.style.marginTop='8px';
+  del.addEventListener('click',async()=>{
+   if(!confirm('حذف رد '+row.guest_name+'؟'))return;
+   const {error:delError}=await sb.from('rsvps').delete().eq('id',row.id);
+   if(delError){status('rsvpStatus','تعذر حذف الرد: '+delError.message,true);return}
+   loadRsvps();
+  });
+  card.appendChild(del);
+  list.appendChild(card);
+ });
+}
+$('rsvpRefreshBtn').addEventListener('click',loadRsvps);
+$('rsvpCsvBtn').addEventListener('click',()=>{
+ if(!rsvpRows.length){status('rsvpStatus','لا توجد ردود محملة للتصدير. اضغط تحديث الردود أولاً.',true);return}
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const lines=[['الاسم','هيحضر','عدد الأشخاص','الرسالة','التاريخ'].map(cell).join(',')];
+ rsvpRows.forEach(r=>lines.push([r.guest_name,r.attending?'نعم':'لا',r.guests_count,r.note||'',r.created_at].map(cell).join(',')));
+ const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rsvps-'+SLUG+'.csv';a.click();
+ URL.revokeObjectURL(a.href);
+});
 })();
 </script></body></html>

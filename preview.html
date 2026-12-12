@@ -112,6 +112,11 @@ main > section.content:first-of-type{
  html{scroll-behavior:auto}
  .heroContent,.motion-section .motion-item{animation:none!important;transition:none!important;filter:none!important;transform:none!important;opacity:1!important}
 }
+.skipIntro{position:absolute;z-index:5;bottom:calc(24px + env(safe-area-inset-bottom));inset-inline-end:20px;border:1px solid #d6bd8baa;border-radius:30px;background:#241d16b8;color:#f3e8d2;padding:10px 18px;font:13px "El Messiri",serif;cursor:pointer;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.intro.playing .skipIntro{opacity:1;pointer-events:auto}
+.rsvpStatus{margin-top:12px;font-size:13px;line-height:1.8;color:#718064;min-height:1.8em}
+.rsvpStatus.error{color:#a33}
+.goldBtn[disabled]{opacity:.6;cursor:wait}
 
 </style></head>
 <body>
@@ -121,6 +126,7 @@ main > section.content:first-of-type{
   <div class="kicker">دعوة زفاف</div><h1>لحظة جميلة تبدأ هنا</h1><p>اضغط لفتح الدعوة واكتشاف تفاصيل يومنا المميز</p>
   <button class="goldBtn" id="openBtn">افتح الدعوة ✦</button><div id="playStatus" aria-live="polite"></div>
  </div>
+ <button class="skipIntro" id="skipIntro" type="button">تخطي الانترو ←</button>
 </div>
 <main id="wedding">
  <header class="hero" id="home" aria-label="كارت دعوة زفاف آدم وسلمى">
@@ -150,11 +156,11 @@ main > section.content:first-of-type{
   <div class="gallery" id="galleryGrid"><div class="photo">Our Story</div><div class="photo">Together</div><div class="photo">Forever</div><div class="photo">The Day</div></div>
  </div></section>
  <section class="content alt"><div class="sectionInner"><div class="rings-art" aria-hidden="true"><img src="assets/Rings.png" alt="" loading="eager" decoding="async"></div><div class="eyebrow">ننتظركم بكل حب</div><h2 class="sectionTitle">تأكيد الحضور</h2><p class="invite">فضلاً أخبرونا إذا كنتم ستشاركوننا فرحتنا.</p>
-  <form class="rsvp" id="rsvp"><div class="field"><label>الاسم</label><input required placeholder="اكتب اسمك"></div>
-  <div class="field"><label>هل ستتمكن من الحضور؟</label><div class="choices"><label><input type="radio" name="attendance" value="سأحضر" checked> بكل سرور، سأحضر</label><label><input type="radio" name="attendance" value="أعتذر"> أعتذر عن الحضور</label></div></div>
-  <div class="field"><label>عدد الأشخاص</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-  <div class="field"><label>رسالة للعروسين (اختياري)</label><textarea placeholder="اكتب تهنئتك هنا..."></textarea></div>
-  <button class="goldBtn" type="submit" style="width:100%">إرسال التأكيد</button></form>
+  <form class="rsvp" id="rsvp"><div class="field"><label for="rsvpName">الاسم</label><input id="rsvpName" name="guest_name" required maxlength="120" autocomplete="name" placeholder="اكتب اسمك"></div>
+  <div class="field"><label>هل ستتمكن من الحضور؟</label><div class="choices"><label><input type="radio" name="attendance" value="yes" checked> بكل سرور، سأحضر</label><label><input type="radio" name="attendance" value="no"> أعتذر عن الحضور</label></div></div>
+  <div class="field"><label for="rsvpGuests">عدد الأشخاص</label><select id="rsvpGuests" name="guests_count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+  <div class="field"><label for="rsvpNote">رسالة للعروسين (اختياري)</label><textarea id="rsvpNote" name="note" maxlength="1000" placeholder="اكتب تهنئتك هنا..."></textarea></div>
+  <button class="goldBtn" id="rsvpSubmit" type="submit" style="width:100%">إرسال التأكيد</button><div class="rsvpStatus" id="rsvpStatus" aria-live="polite"></div></form>
  </div></section>
  <section class="content"><div class="sectionInner"><div class="eyebrow">معلومات تهمكم</div><h2 class="sectionTitle">أسئلة شائعة</h2><div class="faq">
   <details><summary>هل توجد مواقف للسيارات؟</summary><p>يمكن إضافة تفاصيل مواقف السيارات هنا.</p></details>
@@ -310,6 +316,7 @@ function startCountdown(dateISO,time24){
 }
 let project=readProject();
 const inviteSlug=params.get('invite');
+let publishedTemplateId=null;
 if(inviteSlug==='adam-salma-demo')document.body.classList.add('pearl-shimmer');
 async function loadPublishedInvitation(){
  if(!inviteSlug)return;
@@ -320,6 +327,7 @@ async function loadPublishedInvitation(){
   const response=await fetch(url,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey}});
   if(!response.ok)throw new Error('تعذر تحميل الدعوة المنشورة ('+response.status+')');
   const rows=await response.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود أو غير منشور');
+  publishedTemplateId=rows[0].template_id||null;
   project={data:rows[0].data||{},template:rows[0].data?.theme||'cinematic'};
   applyProject(project);
  }catch(e){console.error(e);const el=document.getElementById('playStatus');if(el)el.textContent=e.message||'تعذر تحميل الدعوة'}
@@ -341,7 +349,7 @@ function initInvitationMotion(){
   inner.classList.add('motion-section');
   [...inner.children].forEach((item,index)=>{
    item.classList.add('motion-item');
-   item.style.setProperty('--motion-delay',Math.min(index*115,460)+'ms');
+   item.style.setProperty('--motion-delay',Math.min(index*100,600)+'ms');
   });
  });
  if(!('IntersectionObserver' in window)){
@@ -355,13 +363,19 @@ function initInvitationMotion(){
     observer.unobserve(entry.target);
    }
   });
- },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
+ },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
  sections.forEach(inner=>observer.observe(inner));
 }
+let introFinished=false,introCapTimer=null,introStallTimer=null;
 function finishIntro(){
+ if(introFinished)return;
+ introFinished=true;
+ clearTimeout(introCapTimer);clearTimeout(introStallTimer);
  const intro=document.getElementById('intro');
  const wedding=document.getElementById('wedding');
  const heroVideo=document.getElementById('heroVideo');
+ try{introVideo.pause()}catch(e){}
+ intro.classList.remove('playing');
  intro.style.transition='opacity 1s ease';
  intro.style.opacity='0';
  setTimeout(()=>{
@@ -373,30 +387,78 @@ function finishIntro(){
   window.scrollTo(0,0);
  },1000);
 }
+/* The intro must never trap the guest: hard cap, stall detection,
+   a visible skip button, and any playback error opens the invitation. */
+function armIntroFailSafe(){
+ clearTimeout(introCapTimer);
+ introCapTimer=setTimeout(finishIntro,12000);
+ const armStall=()=>{
+  clearTimeout(introStallTimer);
+  introStallTimer=setTimeout(()=>{if(!introFinished&&introVideo.readyState<3)finishIntro()},4500);
+ };
+ introVideo.addEventListener('waiting',armStall);
+ introVideo.addEventListener('stalled',armStall);
+ introVideo.addEventListener('playing',()=>clearTimeout(introStallTimer));
+ armStall();
+}
 document.getElementById('openBtn').addEventListener('click',async()=>{
  if(introStarted)return;
  introStarted=true;
  document.getElementById('introCard').style.display='none';
+ document.getElementById('intro').classList.add('playing');
+ armIntroFailSafe();
  try{
   introVideo.currentTime=0;
   await introVideo.play();
  }catch(error){
   console.error('Intro MP4 playback failed:',error);
-  const status=document.getElementById('playStatus');
-  if(status)status.textContent='تعذر تشغيل الانترو. اضغط مرة أخرى أو حدّث الصفحة.';
-  introStarted=false;
-  document.getElementById('introCard').style.display='';
+  finishIntro();
  }
 });
+document.getElementById('skipIntro').addEventListener('click',finishIntro);
 introVideo.addEventListener('ended',finishIntro);
-introVideo.addEventListener('error',()=>{
- const status=document.getElementById('playStatus');
- if(status)status.textContent='تعذر تحميل فيديو الانترو. تحقق من اتصال الإنترنت.';
-});
+introVideo.addEventListener('error',()=>{if(introStarted)finishIntro()},true);
 window.addEventListener('resize',sizeIntroVideo);
 sizeIntroVideo();
 
 function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2500)}
-document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();showToast('تم استلام ردك تجريبياً. سيتم ربط قاعدة البيانات في المرحلة التالية.')});
+/* RSVP replies are saved to Supabase public.rsvps, keyed by the published
+   ?invite=<slug> link. Setup: run supabase-rsvps.sql once (repo root).
+   The plain preview link honestly says replies are not saved there. */
+document.getElementById('rsvp').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('rsvpStatus');
+ const submit=document.getElementById('rsvpSubmit');
+ const setStatus=(msg,error)=>{status.textContent=msg;status.classList.toggle('error',!!error)};
+ const guestName=document.getElementById('rsvpName').value.trim();
+ const attending=document.querySelector('input[name="attendance"]:checked')?.value!=='no';
+ const guestsCount=attending?Math.min(20,Math.max(1,parseInt(document.getElementById('rsvpGuests').value,10)||1)):0;
+ const note=document.getElementById('rsvpNote').value.trim();
+ if(!guestName){setStatus('من فضلك اكتب اسمك أولاً.',true);return}
+ if(!inviteSlug){setStatus('هذا رابط معاينة، والردود لا تُحفظ منه. افتح رابط الدعوة المنشورة لإرسال تأكيدك.',true);return}
+ const cfg=window.NOVA_SUPABASE_CONFIG||{};
+ if(!cfg.url||!cfg.anonKey){setStatus('تعذر الاتصال بقاعدة البيانات حالياً. حاول مرة أخرى بعد قليل.',true);return}
+ submit.disabled=true;setStatus('جارٍ إرسال تأكيدك...');
+ try{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  const response=await fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rsvps',{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({invite_slug:inviteSlug,template_id:publishedTemplateId||'preview',guest_name:guestName,attending,guests_count:guestsCount,note:note||null}),
+   signal:controller.signal
+  });
+  clearTimeout(timer);
+  if(!response.ok)throw new Error('rsvp insert failed: '+response.status);
+  setStatus(attending?'تم استلام تأكيد حضورك بنجاح، ننتظرك بكل حب ♡':'تم استلام ردك، شكراً لإخبارنا ♡');
+  showToast('تم إرسال تأكيدك بنجاح ♡');
+  e.target.reset();
+ }catch(error){
+  console.error(error);
+  setStatus('تعذر إرسال التأكيد حالياً. تأكد من اتصالك وحاول مرة أخرى.',true);
+ }finally{
+  submit.disabled=false;
+ }
+});
 // Countdown is initialized exactly once by applyProject after invitation data loads.
 </script></body></html>
