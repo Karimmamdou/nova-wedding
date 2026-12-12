@@ -117,6 +117,17 @@ main > section.content:first-of-type{
 .rsvpStatus{margin-top:12px;font-size:13px;line-height:1.8;color:#718064;min-height:1.8em}
 .rsvpStatus.error{color:#a33}
 .goldBtn[disabled]{opacity:.6;cursor:wait}
+/* Sticky actions must never cover the RSVP submit button or the footer. */
+.stickyActions{bottom:calc(12px + env(safe-area-inset-bottom));transition:opacity .45s ease,transform .45s ease}
+.stickyActions.hidden{opacity:0;transform:translateY(16px);pointer-events:none}
+.stickyActions.hidden a{pointer-events:none}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#locationLink{white-space:nowrap}
+@media(max-width:640px){
+ .cards{grid-template-columns:1fr;gap:16px}
+ .event{padding:28px 22px}
+ .event p{font-size:16px}
+}
 
 </style></head>
 <body>
@@ -149,7 +160,7 @@ main > section.content:first-of-type{
  </div></section>
  <div class="floral-divider" aria-hidden="true"><img src="assets/adam-salma-floral-divider.png" alt="" loading="eager" decoding="async"></div>
  <section class="content alt"><div class="sectionInner"><div class="eyebrow">تفاصيل اليوم</div><h2 class="sectionTitle">يسعدنا حضوركم</h2>
-  <div class="cards"><article class="event"><div class="symbol">♧</div><h3>حفل الزفاف</h3><p>الجمعة، <span id="eventDateText">20 نوفمبر 2026</span><br><span id="eventTime">من 8:00 مساءً حتى 12:00</span></p></article>
+  <div class="cards"><article class="event"><div class="symbol">♧</div><h3>حفل الزفاف</h3><p><span id="eventDateText">الجمعة، 20 نوفمبر 2026</span><br><span id="eventTime">من 8:00 مساءً حتى 12:00</span></p></article>
   <article class="event"><div class="symbol">⌖</div><h3>المكان</h3><p><span id="venueName">قاعة ...</span><br><span id="venueCity">الرياض، المملكة العربية السعودية</span></p><a class="goldBtn" id="locationLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">عرض الموقع</a></article></div>
  </div></section>
  <section class="content"><div class="sectionInner"><div class="eyebrow">لحظات من حكايتنا</div><h2 class="sectionTitle">معرض الصور</h2><p class="invite">مساحة لصور العروسين واللحظات المميزة</p>
@@ -286,7 +297,7 @@ function applyProject(project){
  setText('heroDateLabel',d.dateLabel||'يوم الجمعة، 20 تشرين الثاني 2026');
  setText('heroVenue',`${d.venue||'فندق الريتز'} - ${d.city||'الرياض'}`);
  setText('eventDateLabel',d.dateLabel||'الجمعة · 20 نوفمبر 2026');
- setText('eventDateText',d.dateLabel||'20 نوفمبر 2026');
+ setText('eventDateText',d.dateLabel||'الجمعة، 20 نوفمبر 2026');
  setText('venueName',d.venue||'قاعة ...');setText('venueCity',d.city||'الرياض، المملكة العربية السعودية');
  setText('eventTime',d.time||'من 8:00 مساءً حتى 12:00');
  const locationLink=document.getElementById('locationLink'); if(locationLink){const mapQuery=[d.venue,d.city].filter(Boolean).join(' ');locationLink.href=(d.mapUrl&&d.mapUrl.trim())?d.mapUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery||'قاعة زفاف الرياض');locationLink.style.display='inline-flex';locationLink.target='_blank';locationLink.rel='noopener noreferrer';}
@@ -480,5 +491,20 @@ document.getElementById('rsvp').addEventListener('submit',async e=>{
   submit.disabled=false;
  }
 });
+/* Hide the sticky actions while the RSVP form or footer is on screen,
+   so they never sit over the submit button or the closing names. */
+(function(){
+ const bar=document.querySelector('.stickyActions');
+ if(!bar||!('IntersectionObserver' in window))return;
+ const watched=[document.getElementById('rsvp'),document.querySelector('footer')].filter(Boolean);
+ const visible=new Set();
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);
+  });
+  bar.classList.toggle('hidden',visible.size>0);
+ },{threshold:.12});
+ watched.forEach(el=>observer.observe(el));
+})();
 // Countdown is initialized exactly once by applyProject after invitation data loads.
 </script></body></html>
