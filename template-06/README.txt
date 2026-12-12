@@ -29,7 +29,7 @@ EDITOR / STORAGE
 - The invitation loads these media from the same browser and same site origin.
 - Music playback begins after the visitor's first interaction, as required by browser autoplay policies.
 - Hero video is optional and appears as a subtle background layer behind the cover typography.
-- RSVP is a front-end preview confirmation only; no server submission is configured.
+- RSVP replies are saved to the Supabase `public.rsvps` table, keyed by the published invitation slug (`?invite=<slug>`). Run `supabase-rsvps.sql` once in the Supabase SQL Editor before accepting replies. Replies can be viewed and exported as CSV from fulla-editor.html after admin sign-in. The plain preview link does not save replies.
 
 DEPLOYMENT
 Upload the entire contents of this folder to the repository root, preserving lowercase folder names and all nested asset paths. Do not upload only the HTML files.

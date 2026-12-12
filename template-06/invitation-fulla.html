@@ -128,12 +128,23 @@ main{width:100%;overflow:hidden}
 .rsvp-section{background:#f0f0e8;max-width:none;padding:75px 22px 90px}
 .rsvp-flower{width:76px;height:76px;object-fit:contain;margin:0 auto 14px}
 .rsvp button{border:0;border-radius:30px;background:#65745a;color:white;padding:14px 32px;font:14px var(--body-font);cursor:pointer;margin-top:12px}
-.rsvp input,.rsvp textarea{width:min(100%,450px);display:block;margin:9px auto;padding:13px 14px;border:1px solid #e1dacd;background:#fffdf9;border-radius:2px;font:15px var(--body-font);color:#555}
+.rsvp button:disabled{opacity:.65;cursor:wait}
+.rsvp input[type=text],.rsvp input[type=number],.rsvp textarea{width:min(100%,450px);display:block;margin:9px auto;padding:13px 14px;border:1px solid #e1dacd;background:#fffdf9;border-radius:2px;font:15px var(--body-font);color:#555}
+.rsvp-attendance{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;width:min(100%,450px);margin:14px auto 4px}
+.rsvp-attendance label{position:relative;flex:1 1 160px;cursor:pointer}
+.rsvp-attendance input{position:absolute;opacity:0;pointer-events:none}
+.rsvp-attendance span{display:block;padding:12px 10px;border:1px solid #e1dacd;border-radius:999px;background:#fffdf9;color:#77715f;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.rsvp-attendance input:checked+span{background:#65745a;border-color:#65745a;color:#fff}
+.rsvp-attendance input:focus-visible+span{outline:2px solid #65745a;outline-offset:3px}
+.rsvp-guests{width:min(100%,450px);margin:0 auto}
+.rsvp-guests label{display:block;margin-top:12px;color:#77715f;font-size:14px}
+.rsvp-guests input{text-align:center}
+#rsvpStatus{min-height:26px}
 /* Softer premium corners for invitation text panels and final message cards */
 .date-plaque{border-radius:34px 34px 26px 26px;box-shadow:0 10px 28px #786e5512;border-color:#e9e2d6}
 .countdown-item{border-radius:22px 22px 16px 16px;box-shadow:0 6px 18px #786e550d}
 .gift-card{border-radius:26px 26px 22px 22px;box-shadow:0 8px 22px #786e5510}
-.rsvp input,.rsvp textarea{border-radius:16px;box-shadow:inset 0 1px 3px #786e5508}
+.rsvp input[type=text],.rsvp input[type=number],.rsvp textarea{border-radius:16px;box-shadow:inset 0 1px 3px #786e5508}
 
 .footer{text-align:center;padding:54px 15px 34px;background:var(--paper);color:#8a8579}
 .footer strong{display:block;font:46px var(--names-font);color:#65745a;margin:8px 0}
@@ -246,7 +257,17 @@ main{width:100%;overflow:hidden}
 <section class="section rsvp-section reveal rsvp" id="rsvpSection">
  <img class="rsvp-flower" src="assets/fulla/floral-wreath.png" alt="">
  <div class="section-kicker">KINDLY REPLY</div><div class="script-heading">Will you join us?</div>
- <p>يسعدنا معرفة مشاركتكم فرحتنا</p><input placeholder="الاسم الكامل" id="rsvpName"><textarea placeholder="رسالة للعروسين (اختياري)" id="rsvpNote" rows="3"></textarea><button id="rsvpBtn">تأكيد الحضور</button><p id="rsvpStatus"></p>
+ <p>يسعدنا معرفة مشاركتكم فرحتنا</p>
+ <form id="rsvpForm">
+  <input type="text" placeholder="الاسم الكامل" id="rsvpName" maxlength="120" autocomplete="name" required aria-label="الاسم الكامل">
+  <div class="rsvp-attendance" role="radiogroup" aria-label="تأكيد الحضور">
+   <label><input type="radio" name="rsvpAttending" value="yes" checked><span>يسعدني الحضور</span></label>
+   <label><input type="radio" name="rsvpAttending" value="no"><span>لن أتمكن من الحضور</span></label>
+  </div>
+  <div class="rsvp-guests" id="rsvpGuestsWrap"><label for="rsvpGuests">عدد الحضور شاملًا حضرتك</label><input type="number" id="rsvpGuests" min="1" max="20" value="1" inputmode="numeric"></div>
+  <textarea placeholder="رسالة للعروسين (اختياري)" id="rsvpNote" rows="3" maxlength="1000" aria-label="رسالة للعروسين"></textarea>
+  <button type="submit" id="rsvpBtn">إرسال الرد</button><p id="rsvpStatus" aria-live="polite"></p>
+ </form>
 </section>
 <div class="footer"><div class="ornament"><span>✧</span><img src="assets/fulla/floral-wreath.png" alt=""><span>✧</span></div><strong id="footerNames">Adam & Lily</strong><small>NOVA WEDDING · DIGITAL INVITATION</small></div>
 </main>
@@ -390,7 +411,41 @@ async function loadSharedFonts(){
  }catch(e){console.warn('Shared font library unavailable',e)}
 }
 function countdown(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');const target=new Date(d.dateISO||'2027-06-05T17:00').getTime();const diff=Math.max(0,target-Date.now());$('days').textContent=Math.floor(diff/86400000);$('hours').textContent=Math.floor(diff%86400000/3600000);$('minutes').textContent=Math.floor(diff%3600000/60000);$('seconds').textContent=Math.floor(diff%60000/1000)}
-$('rsvpBtn').onclick=()=>{$('rsvpStatus').textContent=$('rsvpName').value?'شكراً لك، تم تسجيل ردك في هذه المعاينة.':'من فضلك اكتب الاسم أولاً.'};
+function syncRsvpGuests(){
+ const attending=document.querySelector('input[name="rsvpAttending"]:checked')?.value==='yes';
+ $('rsvpGuestsWrap').style.display=attending?'':'none';
+}
+document.querySelectorAll('input[name="rsvpAttending"]').forEach(el=>el.addEventListener('change',syncRsvpGuests));
+syncRsvpGuests();
+$('rsvpForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const status=$('rsvpStatus'),button=$('rsvpBtn');
+ const guestName=$('rsvpName').value.trim();
+ const attending=document.querySelector('input[name="rsvpAttending"]:checked')?.value==='yes';
+ const guestsCount=attending?Math.min(20,Math.max(1,parseInt($('rsvpGuests').value,10)||1)):0;
+ const note=$('rsvpNote').value.trim().slice(0,1000);
+ if(!guestName){status.textContent='من فضلك اكتب الاسم أولاً.';$('rsvpName').focus();return}
+ const slug=new URLSearchParams(location.search).get('invite');
+ if(!slug){status.textContent='هذه معاينة للدعوة، ولا يتم حفظ الرد إلا من رابط الدعوة المنشورة.';return}
+ const cfg=window.NOVA_SUPABASE_CONFIG||{};
+ if(!cfg.url||!cfg.anonKey){status.textContent='تعذر إرسال الرد حاليًا. يرجى التواصل مع أصحاب الدعوة.';return}
+ button.disabled=true;button.textContent='جارٍ إرسال الرد...';status.textContent='';
+ try{
+  const response=await fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/rsvps',{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({invite_slug:slug,template_id:'template-06',guest_name:guestName,attending,guests_count:guestsCount,note:note||null})
+  });
+  if(!response.ok)throw new Error('RSVP insert failed: '+response.status);
+  status.textContent=attending?'شكرًا لك، تم استلام ردك. يسعدنا حضورك!':'شكرًا لك، تم استلام ردك. سنفتقدك!';
+  button.textContent='تم إرسال الرد';
+  $('rsvpForm').querySelectorAll('input,textarea').forEach(el=>{el.disabled=true});
+ }catch(err){
+  console.error(err);
+  status.textContent='تعذر إرسال الرد حاليًا. حاول مرة أخرى، أو تواصل مع أصحاب الدعوة.';
+  button.disabled=false;button.textContent='إرسال الرد';
+ }
+});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('click',()=>{const m=$('music');if(m.src&&m.paused)m.play().catch(()=>{})},{once:true});
 (async()=>{let d=JSON.parse(localStorage.getItem(KEY)||'{}');const slug=new URLSearchParams(location.search).get('invite');if(slug){try{const cfg=window.NOVA_SUPABASE_CONFIG||{};const u=new URL(cfg.url+'/rest/v1/invitations');u.searchParams.set('select','data');u.searchParams.set('slug','eq.'+slug);u.searchParams.set('template_id','eq.template-06');u.searchParams.set('status','eq.published');const r=await fetch(u,{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('تعذر تحميل الدعوة');const rows=await r.json();if(!rows.length)throw new Error('رابط الدعوة غير موجود');d=rows[0].data||{};localStorage.setItem(KEY,JSON.stringify(d))}catch(err){console.error(err);document.body.insertAdjacentHTML('afterbegin','<div style="padding:16px;text-align:center;background:#f8e9e5;color:#874">تعذر تحميل الدعوة. يرجى التواصل مع أصحاب الدعوة.</div>');return}}applyData(d);await loadSharedFonts();makePetals();await initMedia(d);countdown();setInterval(countdown,1000);startIntro()})();
