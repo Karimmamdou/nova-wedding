@@ -40,8 +40,8 @@ section.content{padding:76px 20px;text-align:center}.sectionInner{max-width:760p
 footer{text-align:center;padding:45px 20px;background:#efe3d1;color:#9a805d;font-size:12px}.stickyActions{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;display:flex;justify-content:center;gap:9px;pointer-events:none}.stickyActions a{pointer-events:auto;text-decoration:none;border-radius:30px;padding:11px 17px;background:#fffaf2;color:#8c6d3f;box-shadow:0 5px 20px #49351c22;font-size:12px}.stickyActions a.primary{background:#d96c83;color:white}
 /* Adam & Salma: one continuous champagne gradient + visible pearl shimmer. */
 body.pearl-shimmer{
- background:linear-gradient(145deg,#f8e8cf 0%,#f6e4c8 48%,#f8e9d3 100%) fixed!important;
- background-color:#f6e4c8!important;
+ background:linear-gradient(180deg,#f4dcb7 0%,#f9ebd5 24%,#f2dfc3 52%,#f8e8d0 76%,#eecf9f 100%) fixed!important;
+ background-color:#f4dfc0!important;
 }
 body.pearl-shimmer main,
 body.pearl-shimmer main > section.content,
@@ -54,6 +54,11 @@ body.pearl-shimmer #pearlCanvas{
  display:block;position:fixed;inset:0;width:100%;height:100%;
  pointer-events:none;z-index:19;
 }
+body.pearl-shimmer .floral-staircase-section{padding-top:28px;padding-bottom:46px}
+.floral-staircase-wrap{width:min(100%,760px);margin:8px auto 0;overflow:visible}
+.floral-staircase{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(125,91,48,.12));transform-origin:50% 80%;animation:floralStaircaseSway 7s ease-in-out infinite}
+@keyframes floralStaircaseSway{0%,100%{transform:translateX(-5px) rotate(-.35deg)}50%{transform:translateX(5px) rotate(.35deg)}}
+@media(prefers-reduced-motion:reduce){.floral-staircase{animation:none}}
 #toast{position:fixed;z-index:10;bottom:70px;left:50%;transform:translateX(-50%);background:#5e4b35;color:white;padding:12px 18px;border-radius:30px;font-size:12px;display:none}
 @media(min-width:700px){.gallery{grid-template-columns:repeat(4,1fr)}.photo{height:260px}.cards{grid-template-columns:repeat(2,1fr)}}
 
@@ -153,6 +158,13 @@ main > section.content:first-of-type{
   <details><summary>هل الدعوة تشمل مرافقين؟</summary><p>يرجى تحديد عدد الأشخاص في نموذج تأكيد الحضور.</p></details>
   <details><summary>ما هو الوقت المناسب للوصول؟</summary><p>يسعدنا استقبالكم بداية من الساعة الثامنة مساءً.</p></details>
  </div></div></section>
+ <section class="content floral-staircase-section">
+  <div class="sectionInner">
+   <div class="eyebrow">A Beautiful Beginning</div>
+   <h2 class="sectionTitle">بداية حكايتنا</h2>
+   <div class="floral-staircase-wrap"><img class="floral-staircase" src="assets/adam-salma-floral-staircase.webp" alt="درج مزين بالورود البيضاء والأشجار الخضراء" loading="lazy"></div>
+  </div>
+ </section>
  <footer>صُنعت هذه الدعوة بكل حب ♡<br><br><span id="coupleNames">آدم &amp; سلمى</span> · 2026</footer>
  <div class="stickyActions"><a href="#rsvp" class="primary">تأكيد الحضور</a><a href="#home">بداية الدعوة ↑</a></div>
 </main><canvas id="pearlCanvas" aria-hidden="true"></canvas><canvas id="petalCanvas" aria-hidden="true"></canvas><div id="toast"></div>
@@ -207,7 +219,7 @@ if(new URLSearchParams(location.search).get('invite')==='adam-salma-demo')docume
    dpr=Math.min(window.devicePixelRatio||1,2);width=innerWidth;height=innerHeight;
    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   const n=Math.max(24,Math.min(58,Math.round(width/8)));
+   const n=Math.max(12,Math.min(30,Math.round(width/15)));
    particles=Array.from({length:n},()=>make(true));
  }
  function drawFlower(p){
