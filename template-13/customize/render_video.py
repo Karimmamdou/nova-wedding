@@ -22,12 +22,15 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 INK = (74, 44, 26)  # burnt brown #4a2c1a
 FONT_URLS = {
     "regular": "https://github.com/google/fonts/raw/main/ofl/arefruqaa/ArefRuqaa-Regular.ttf",
     "bold": "https://github.com/google/fonts/raw/main/ofl/arefruqaa/ArefRuqaa-Bold.ttf",
+    # Elegant italic serif for the decorative "&" between the names.
+    "ampersand": "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf",
 }
 
 # Fixed page-1 writing timings (start, duration) in seconds.
@@ -54,6 +57,8 @@ DEFAULTS = {
     "invite_line_2": "نتشرف بدعوتكم لمشاركتنا فرحة زفاف",
     "warm_line_1": "بحضوركم تكتمل فرحتنا",
     "warm_line_2": "وبمشاركتكم تحلو أجمل لحظاتنا",
+    "duration_seconds": 30,
+    "ampersand": True,
 }
 REQUIRED = ["groom", "bride", "time_label", "date_lines", "rsvp_label", "venue_lines"]
 
@@ -67,12 +72,12 @@ def ensure_font(explicit=None):
     if explicit:
         if not os.path.isfile(explicit):
             die(f"font file not found: {explicit}")
-        return explicit, explicit
+        return explicit, explicit, explicit
     cache = os.path.expanduser("~/.cache/nova-wedding/fonts")
     os.makedirs(cache, exist_ok=True)
     paths = {}
     for weight, url in FONT_URLS.items():
-        path = os.path.join(cache, f"ArefRuqaa-{weight}.ttf")
+        path = os.path.join(cache, f"{weight}.ttf")
         if not os.path.isfile(path) or os.path.getsize(path) < 10000:
             print(f"downloading Aref Ruqaa ({weight}) font...")
             try:
@@ -81,7 +86,7 @@ def ensure_font(explicit=None):
                 die(f"could not download the Aref Ruqaa font ({exc}). "
                     "Check your connection or pass --font /path/to/ArefRuqaa.ttf")
         paths[weight] = path
-    return paths["regular"], paths["bold"]
+    return paths["regular"], paths["bold"], paths["ampersand"]
 
 
 def load_config(path):
@@ -113,8 +118,13 @@ def probe(base):
         die(f"ffprobe could not read the base video: {out.stderr.strip()}")
     data = json.loads(out.stdout)
     stream = data["streams"][0]
+    audio = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=index", "-of", "csv=p=0", base],
+        capture_output=True, text=True)
+    has_audio = bool(audio.stdout.strip())
     num, den = stream["r_frame_rate"].split("/")
-    return stream["width"], stream["height"], float(num) / float(den), float(data["format"]["duration"])
+    return stream["width"], stream["height"], float(num) / float(den), float(data["format"]["duration"]), has_audio
 
 
 class Layer:
@@ -178,7 +188,7 @@ def icon_layer(kind, cx, cy, scale=1.0):
     return Layer(img, int(cx - s / 2), int(cy - s / 2))
 
 
-def build_layers(config, regular, bold, width, height):
+def build_layers(config, regular, bold, ampersand_font, width, height, page2_start=PAGE2_START):
     """Fixed layout, scaled from the 1080x1920 reference frame."""
     sx, sy = width / 1080.0, height / 1920.0
     s = min(sx, sy)
@@ -198,7 +208,12 @@ def build_layers(config, regular, bold, width, height):
         size, y, max_w, is_bold = specs[key]
         layer = text_layer(config[key], bold if is_bold else regular,
                            int(size * s), cx, y * sy, max_w * sx)
-        page1.append((layer, start, duration))
+        page1.append((layer, start, duration, "sweep"))
+        if key == "groom" and config.get("ampersand", True):
+            # Decorative "&" centred between the stacked names; fades in
+            # after the groom's name is written, before the bride's.
+            amp = text_layer("&", ampersand_font, int(125 * s), cx, 985 * sy, 300 * sx)
+            page1.append((amp, 9.15, 0.35, "fade"))
 
     # Page 2 grid: RTL order — time top-right, date top-left,
     # RSVP bottom-right, venue bottom-left.
@@ -215,7 +230,7 @@ def build_layers(config, regular, bold, width, height):
             size = 52 if i == 0 else 46
             layers.append(text_layer(line, regular, int(size * s),
                                      cell_x * sx, (cell_y + i * 78) * sy, 430 * sx))
-        start = PAGE2_START + index * PAGE2_CELL_STAGGER
+        start = page2_start + index * PAGE2_CELL_STAGGER
         page2.append((layers, start, PAGE2_CELL_DURATION))
     return page1, page2
 
@@ -260,25 +275,84 @@ def fade_factor(t, fade_range, entering=False):
     return min(1.0, max(0.0, (end - t) / (end - start)))
 
 
-def render(config, base, out, font=None):
+# Calm reading-hold segments in the base footage. Extending the video
+# slow-motions these two segments (petals keep drifting, nothing freezes)
+# instead of slowing the envelope or the writing.
+HOLD_A = (12.85, 14.5)    # page 1 complete, before it fades
+HOLD_B = (17.75, 20.8)    # page 2 details complete, before they fade
+
+
+def extend_base(base, target, duration, fps, has_audio):
+    """Return (path, extra_a, extra_b): a temp copy of the base stretched
+    to `target` seconds, extra time split evenly between the two holds.
+    Audio is extended by crossfade-looping a calm middle stretch, so the
+    original ending (envelope closing) still plays intact, just later."""
+    extra = target - duration
+    extra_a = extra_b = extra / 2.0
+    bounds = [0.0, HOLD_A[0], HOLD_A[1], HOLD_B[0], HOLD_B[1], duration]
+    speeds = [1.0, (HOLD_A[1] - HOLD_A[0]) / (HOLD_A[1] - HOLD_A[0] + extra_a),
+              1.0, (HOLD_B[1] - HOLD_B[0]) / (HOLD_B[1] - HOLD_B[0] + extra_b), 1.0]
+    parts = []
+    for i in range(5):
+        parts.append(
+            f"[0:v]trim={bounds[i]:.3f}:{bounds[i+1]:.3f},"
+            f"setpts=(PTS-STARTPTS)/{speeds[i]:.5f},fps={fps:g}[v{i}]")
+    graph = ";".join(parts) + ";[v0][v1][v2][v3][v4]concat=n=5:v=1:a=0[vout]"
+    if has_audio:
+        # head (to details fade) + crossfaded calm loop + original tail
+        graph += (
+            f";[0:a]asplit=3[ah][al][at]"
+            f";[ah]atrim=0:{HOLD_B[1]:.3f},asetpts=PTS-STARTPTS[a1]"
+            f";[al]atrim=9:{9 + extra + 2:.3f},asetpts=PTS-STARTPTS[a2]"
+            f";[at]atrim={HOLD_B[1]:.3f},asetpts=PTS-STARTPTS[a3]"
+            f";[a1][a2]acrossfade=d=1:c1=tri:c2=tri[ax]"
+            f";[ax][a3]acrossfade=d=1:c1=tri:c2=tri[aout]")
+    tmp = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
+    tmp.close()
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", base,
+           "-filter_complex", graph, "-map", "[vout]"]
+    if has_audio:
+        cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "160k"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+            "-pix_fmt", "yuv420p", tmp.name]
+    print(f"extending {duration:.1f}s -> {target:g}s "
+          f"(+{extra_a:.2f}s page-1 hold, +{extra_b:.2f}s page-2 hold)...")
+    if subprocess.run(cmd).returncode != 0:
+        die("ffmpeg failed while extending the base video")
+    return tmp.name, extra_a, extra_b
+
+
+def render(config, base, out, font=None, duration_override=None):
     from PIL import Image
 
     if not os.path.isfile(base):
         die(f"base video not found: {base}")
-    regular, bold = ensure_font(font)
-    width, height, fps, duration = probe(base)
-    page1, page2 = build_layers(config, regular, bold, width, height)
+    regular, bold, ampersand_font = ensure_font(font)
+    width, height, fps, duration, has_audio = probe(base)
     print(f"base: {width}x{height} @ {fps:g}fps, {duration:.1f}s")
+    target = duration_override or float(config.get("duration_seconds") or 0)
+    extra_a = extra_b = 0.0
+    work_base = base
+    if target > duration + 0.1:
+        if duration < HOLD_B[1] + 0.5:
+            die("base video is too short for the reading-hold extension; "
+                "set duration_seconds to 0 to render at natural length")
+        work_base, extra_a, extra_b = extend_base(base, target, duration, fps, has_audio)
+    page1_fade = (PAGE1_FADE[0] + extra_a, PAGE1_FADE[1] + extra_a)
+    page2_start = PAGE2_START + extra_a
+    page2_fade = (PAGE2_FADE[0] + extra_a + extra_b, PAGE2_FADE[1] + extra_a + extra_b)
+    page1, page2 = build_layers(config, regular, bold, ampersand_font,
+                                width, height, page2_start)
 
     decoder = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", base,
+        ["ffmpeg", "-v", "error", "-i", work_base,
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
         stdout=subprocess.PIPE)
     encoder = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error",
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
          "-r", str(fps), "-i", "-",
-         "-i", base, "-map", "0:v", "-map", "1:a?",
+         "-i", work_base, "-map", "0:v", "-map", "1:a?",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
          "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", out],
         stdin=subprocess.PIPE)
@@ -291,15 +365,19 @@ def render(config, base, out, font=None):
             if len(raw) < frame_bytes:
                 break
             t = index / fps
-            if PAGE1[0][1] <= t <= PAGE2_FADE[1]:
+            if PAGE1[0][1] <= t <= page2_fade[1]:
                 frame = Image.frombytes("RGB", (width, height), raw).convert("RGBA")
-                if t < PAGE1_FADE[1]:
-                    fade = fade_factor(t, PAGE1_FADE) if t > PAGE1_FADE[0] else 1.0
-                    for layer, start, dur in page1:
+                if t < page1_fade[1]:
+                    fade = fade_factor(t, page1_fade) if t > page1_fade[0] else 1.0
+                    for layer, start, dur, kind in page1:
                         if t >= start:
-                            frame = composite(frame, layer, min(1.0, (t - start) / dur), fade)
-                if t >= PAGE2_START:
-                    fade = fade_factor(t, PAGE2_FADE) if t > PAGE2_FADE[0] else 1.0
+                            progress = min(1.0, (t - start) / dur)
+                            if kind == "fade":  # the "&" fades in, no sweep
+                                frame = composite(frame, layer, 1.0, fade * progress)
+                            else:
+                                frame = composite(frame, layer, progress, fade)
+                if t >= page2_start:
+                    fade = fade_factor(t, page2_fade) if t > page2_fade[0] else 1.0
                     for layers, start, dur in page2:
                         if t >= start:
                             for layer in layers:
@@ -308,6 +386,8 @@ def render(config, base, out, font=None):
             encoder.stdin.write(raw)
             index += 1
     finally:
+        if work_base != base:
+            os.unlink(work_base)
         decoder.stdout.close()
         encoder.stdin.close()
         decoder.wait()
@@ -325,8 +405,11 @@ def main():
     parser.add_argument("--base", required=True, help="your text-free base video (mp4)")
     parser.add_argument("--out", required=True, help="output mp4 path")
     parser.add_argument("--font", help="optional Aref Ruqaa .ttf path (else auto-downloaded)")
+    parser.add_argument("--duration", type=float,
+                        help="target seconds (default: config duration_seconds, 30; "
+                             "extra time becomes reading holds)")
     args = parser.parse_args()
-    render(load_config(args.config), args.base, args.out, args.font)
+    render(load_config(args.config), args.base, args.out, args.font, args.duration)
 
 
 if __name__ == "__main__":
