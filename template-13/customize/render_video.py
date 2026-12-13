@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Render the template-13 writing-animation invitation video for any couple.
+
+Everything visual is FIXED (layout, Aref Ruqaa font, burnt-brown ink,
+positions, writing timings). Only the words change, and they come from a
+JSON config file. The text is composited over your own text-free base
+video (envelope opens -> relief scene -> colourises -> envelope closes);
+the base footage, resolution, fps and audio are preserved.
+
+Example:
+    python3 render_video.py --config config.example.json \
+        --base /path/to/text-free-base.mp4 \
+        --out  /path/to/couple-video.mp4
+
+Requirements: ffmpeg + ffprobe on PATH, Python 3 with Pillow and numpy.
+The Aref Ruqaa font is downloaded once from Google Fonts and cached in
+~/.cache/nova-wedding/fonts (override with --font /path/to/font.ttf).
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import urllib.request
+
+INK = (74, 44, 26)  # burnt brown #4a2c1a
+FONT_URLS = {
+    "regular": "https://github.com/google/fonts/raw/main/ofl/arefruqaa/ArefRuqaa-Regular.ttf",
+    "bold": "https://github.com/google/fonts/raw/main/ofl/arefruqaa/ArefRuqaa-Bold.ttf",
+}
+
+# Fixed page-1 writing timings (start, duration) in seconds.
+PAGE1 = [
+    ("basmala", 3.60, 1.50),
+    ("invite_line_1", 5.40, 0.80),
+    ("invite_line_2", 6.50, 1.10),
+    ("groom", 8.00, 1.10),
+    ("bride", 9.50, 0.85),
+    ("warm_line_1", 10.60, 1.25),
+    ("warm_line_2", 11.60, 1.25),
+]
+PAGE1_FADE = (14.5, 15.3)      # page-1 text fades out
+# Calmer page 2: the four detail cells write in one after another over
+# ~2.7s total, then hold for reading, then fade before the envelope closes.
+PAGE2_START = 15.3
+PAGE2_CELL_DURATION = 1.10
+PAGE2_CELL_STAGGER = 0.45
+PAGE2_FADE = (20.8, 22.2)
+
+DEFAULTS = {
+    "basmala": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ",
+    "invite_line_1": "بكل حب وفرح",
+    "invite_line_2": "نتشرف بدعوتكم لمشاركتنا فرحة زفاف",
+    "warm_line_1": "بحضوركم تكتمل فرحتنا",
+    "warm_line_2": "وبمشاركتكم تحلو أجمل لحظاتنا",
+}
+REQUIRED = ["groom", "bride", "time_label", "date_lines", "rsvp_label", "venue_lines"]
+
+
+def die(message):
+    print(f"error: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def ensure_font(explicit=None):
+    if explicit:
+        if not os.path.isfile(explicit):
+            die(f"font file not found: {explicit}")
+        return explicit, explicit
+    cache = os.path.expanduser("~/.cache/nova-wedding/fonts")
+    os.makedirs(cache, exist_ok=True)
+    paths = {}
+    for weight, url in FONT_URLS.items():
+        path = os.path.join(cache, f"ArefRuqaa-{weight}.ttf")
+        if not os.path.isfile(path) or os.path.getsize(path) < 10000:
+            print(f"downloading Aref Ruqaa ({weight}) font...")
+            try:
+                urllib.request.urlretrieve(url, path)
+            except Exception as exc:  # noqa: BLE001
+                die(f"could not download the Aref Ruqaa font ({exc}). "
+                    "Check your connection or pass --font /path/to/ArefRuqaa.ttf")
+        paths[weight] = path
+    return paths["regular"], paths["bold"]
+
+
+def load_config(path):
+    if not os.path.isfile(path):
+        die(f"config file not found: {path}")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            config = json.load(fh)
+    except json.JSONDecodeError as exc:
+        die(f"config is not valid JSON: {exc}")
+    for key in REQUIRED:
+        if key not in config or config[key] in ("", [], None):
+            die(f"config is missing required field: {key}")
+    for key, value in DEFAULTS.items():
+        config.setdefault(key, value)
+    for key in ("date_lines", "venue_lines"):
+        if isinstance(config[key], str):
+            config[key] = [config[key]]
+    return config
+
+
+def probe(base):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height,r_frame_rate",
+         "-show_entries", "format=duration", "-of", "json", base],
+        capture_output=True, text=True)
+    if out.returncode != 0:
+        die(f"ffprobe could not read the base video: {out.stderr.strip()}")
+    data = json.loads(out.stdout)
+    stream = data["streams"][0]
+    num, den = stream["r_frame_rate"].split("/")
+    return stream["width"], stream["height"], float(num) / float(den), float(data["format"]["duration"])
+
+
+class Layer:
+    """A pre-rendered RGBA text/icon layer with its top-left position."""
+
+    def __init__(self, image, x, y):
+        self.image = image
+        self.x = x
+        self.y = y
+
+
+def text_layer(draw_text, font_path, size, cx, cy, max_width, bold=False):
+    """Render one centred Arabic line, auto-shrinking to fit max_width."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    while size > 18:
+        font = ImageFont.truetype(font_path, size)
+        probe_img = Image.new("RGBA", (10, 10))
+        bbox = ImageDraw.Draw(probe_img).textbbox((0, 0), draw_text, font=font, direction="rtl")
+        if bbox[2] - bbox[0] <= max_width:
+            break
+        size -= 4
+    pad = 30
+    width = (bbox[2] - bbox[0]) + pad * 2
+    height = (bbox[3] - bbox[1]) + pad * 2
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    ImageDraw.Draw(img).text(
+        (pad - bbox[0], pad - bbox[1]), draw_text, font=font,
+        fill=INK + (255,), direction="rtl")
+    return Layer(img, int(cx - width / 2), int(cy - height / 2))
+
+
+def icon_layer(kind, cx, cy, scale=1.0):
+    """Thin burnt-brown line icon: clock, calendar, envelope or pin."""
+    from PIL import Image, ImageDraw
+
+    s = int(110 * scale)
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    ink = INK + (255,)
+    w = max(3, int(4 * scale))
+    m = s * 0.18
+    if kind == "clock":
+        d.ellipse([m, m, s - m, s - m], outline=ink, width=w)
+        d.line([s / 2, s / 2, s / 2, s * 0.30], fill=ink, width=w)
+        d.line([s / 2, s / 2, s * 0.66, s * 0.58], fill=ink, width=w)
+    elif kind == "calendar":
+        d.rounded_rectangle([m, s * 0.24, s - m, s - m], radius=8, outline=ink, width=w)
+        d.line([m, s * 0.42, s - m, s * 0.42], fill=ink, width=w)
+        for fx in (0.34, 0.5, 0.66):
+            d.line([s * fx, s * 0.16, s * fx, s * 0.30], fill=ink, width=w)
+    elif kind == "envelope":
+        d.rounded_rectangle([s * 0.12, s * 0.28, s * 0.88, s * 0.74], radius=6, outline=ink, width=w)
+        d.line([s * 0.12, s * 0.30, s / 2, s * 0.56], fill=ink, width=w)
+        d.line([s * 0.88, s * 0.30, s / 2, s * 0.56], fill=ink, width=w)
+    elif kind == "pin":
+        d.ellipse([s * 0.30, s * 0.14, s * 0.70, s * 0.54], outline=ink, width=w)
+        d.line([s * 0.34, s * 0.46, s / 2, s * 0.86], fill=ink, width=w)
+        d.line([s * 0.66, s * 0.46, s / 2, s * 0.86], fill=ink, width=w)
+        d.ellipse([s * 0.44, s * 0.28, s * 0.56, s * 0.40], outline=ink, width=w)
+    return Layer(img, int(cx - s / 2), int(cy - s / 2))
+
+
+def build_layers(config, regular, bold, width, height):
+    """Fixed layout, scaled from the 1080x1920 reference frame."""
+    sx, sy = width / 1080.0, height / 1920.0
+    s = min(sx, sy)
+    cx = width / 2
+
+    page1 = []
+    specs = {
+        "basmala": (54, 470, 820, False),
+        "invite_line_1": (48, 615, 760, False),
+        "invite_line_2": (48, 705, 860, False),
+        "groom": (165, 880, 860, True),
+        "bride": (165, 1065, 860, True),
+        "warm_line_1": (48, 1265, 820, False),
+        "warm_line_2": (48, 1355, 860, False),
+    }
+    for key, start, duration in PAGE1:
+        size, y, max_w, is_bold = specs[key]
+        layer = text_layer(config[key], bold if is_bold else regular,
+                           int(size * s), cx, y * sy, max_w * sx)
+        page1.append((layer, start, duration))
+
+    # Page 2 grid: RTL order — time top-right, date top-left,
+    # RSVP bottom-right, venue bottom-left.
+    cells = [
+        ("clock", ["الساعة", config["time_label"]], 780, 640),
+        ("calendar", ["التاريخ"] + list(config["date_lines"]), 300, 640),
+        ("envelope", ["تأكيد الحضور", config["rsvp_label"]], 780, 1010),
+        ("pin", ["المكان"] + list(config["venue_lines"]), 300, 1010),
+    ]
+    page2 = []
+    for index, (icon, lines, cell_x, cell_y) in enumerate(cells):
+        layers = [icon_layer(icon, cell_x * sx, (cell_y - 95) * sy, s)]
+        for i, line in enumerate(lines):
+            size = 52 if i == 0 else 46
+            layers.append(text_layer(line, regular, int(size * s),
+                                     cell_x * sx, (cell_y + i * 78) * sy, 430 * sx))
+        start = PAGE2_START + index * PAGE2_CELL_STAGGER
+        page2.append((layers, start, PAGE2_CELL_DURATION))
+    return page1, page2
+
+
+def swept_layer(layer, progress, fade=1.0):
+    """Right-to-left soft-edge mask sweep (handwriting draw-on), cached."""
+    from PIL import Image, ImageChops
+
+    if not hasattr(layer, "cache"):
+        layer.cache = {}
+    key = (round(progress, 2), round(fade, 2))
+    if key in layer.cache:
+        return layer.cache[key]
+    img = layer.image.copy()
+    w, h = img.size
+    if progress < 1.0:
+        edge = w - progress * (w + 90) + 45  # pen tip travels right -> left
+        gradient = Image.linear_gradient("L").resize((w, 1))
+        # Build the sweep mask: 0 left of the pen, 255 right of it.
+        import numpy as np
+
+        xs = np.arange(w, dtype=np.float32)
+        mask = (np.clip((xs - edge) / 70.0 + 0.5, 0.0, 1.0) * 255).astype("uint8")
+        mask_img = Image.fromarray(np.tile(mask, (h, 1)), "L")
+        img.putalpha(ImageChops.multiply(img.split()[3], mask_img))
+    if fade < 1.0:
+        img.putalpha(img.split()[3].point(lambda a: int(a * fade)))
+    if len(layer.cache) < 400:
+        layer.cache[key] = img
+    return img
+
+
+def composite(frame_img, layer, progress, fade=1.0):
+    frame_img.alpha_composite(swept_layer(layer, progress, fade), (layer.x, layer.y))
+    return frame_img
+
+
+def fade_factor(t, fade_range, entering=False):
+    start, end = fade_range
+    if entering:
+        return min(1.0, max(0.0, (t - start) / (end - start)))
+    return min(1.0, max(0.0, (end - t) / (end - start)))
+
+
+def render(config, base, out, font=None):
+    from PIL import Image
+
+    if not os.path.isfile(base):
+        die(f"base video not found: {base}")
+    regular, bold = ensure_font(font)
+    width, height, fps, duration = probe(base)
+    page1, page2 = build_layers(config, regular, bold, width, height)
+    print(f"base: {width}x{height} @ {fps:g}fps, {duration:.1f}s")
+
+    decoder = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-i", base,
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        stdout=subprocess.PIPE)
+    encoder = subprocess.Popen(
+        ["ffmpeg", "-y", "-v", "error",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
+         "-r", str(fps), "-i", "-",
+         "-i", base, "-map", "0:v", "-map", "1:a?",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+         "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", out],
+        stdin=subprocess.PIPE)
+
+    frame_bytes = width * height * 3
+    index = 0
+    try:
+        while True:
+            raw = decoder.stdout.read(frame_bytes)
+            if len(raw) < frame_bytes:
+                break
+            t = index / fps
+            if PAGE1[0][1] <= t <= PAGE2_FADE[1]:
+                frame = Image.frombytes("RGB", (width, height), raw).convert("RGBA")
+                if t < PAGE1_FADE[1]:
+                    fade = fade_factor(t, PAGE1_FADE) if t > PAGE1_FADE[0] else 1.0
+                    for layer, start, dur in page1:
+                        if t >= start:
+                            frame = composite(frame, layer, min(1.0, (t - start) / dur), fade)
+                if t >= PAGE2_START:
+                    fade = fade_factor(t, PAGE2_FADE) if t > PAGE2_FADE[0] else 1.0
+                    for layers, start, dur in page2:
+                        if t >= start:
+                            for layer in layers:
+                                frame = composite(frame, layer, min(1.0, (t - start) / dur), fade)
+                raw = frame.convert("RGB").tobytes()
+            encoder.stdin.write(raw)
+            index += 1
+    finally:
+        decoder.stdout.close()
+        encoder.stdin.close()
+        decoder.wait()
+        encoder.wait()
+    if encoder.returncode != 0:
+        die("ffmpeg encoding failed")
+    print(f"done: {out} ({index} frames)")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Render the template-13 writing-animation video for any couple. "
+                    "Fixed layout/font/timings; only the JSON words change.")
+    parser.add_argument("--config", required=True, help="JSON file with groom/bride/details")
+    parser.add_argument("--base", required=True, help="your text-free base video (mp4)")
+    parser.add_argument("--out", required=True, help="output mp4 path")
+    parser.add_argument("--font", help="optional Aref Ruqaa .ttf path (else auto-downloaded)")
+    args = parser.parse_args()
+    render(load_config(args.config), args.base, args.out, args.font)
+
+
+if __name__ == "__main__":
+    main()
