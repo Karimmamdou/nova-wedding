@@ -124,6 +124,34 @@
 
 <script>
 'use strict';
+/* Fail-safe: older Android browsers/WebViews lack roundRect/ellipse and
+   would throw while building the preview, leaving a dead page. Polyfill
+   both, and surface any unexpected error in-page instead of a blank stop. */
+if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r){
+    r = Math.min(r || 0, w / 2, h / 2);
+    this.moveTo(x + r, y);
+    this.lineTo(x + w - r, y); this.arcTo(x + w, y, x + w, y + r, r);
+    this.lineTo(x + w, y + h - r); this.arcTo(x + w, y + h, x + w - r, y + h, r);
+    this.lineTo(x + r, y + h); this.arcTo(x, y + h, x, y + h - r, r);
+    this.lineTo(x, y + r); this.arcTo(x, y, x + r, y, r);
+    this.closePath();
+    return this;
+  };
+}
+if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.ellipse){
+  CanvasRenderingContext2D.prototype.ellipse = function(x, y, rx, ry, rot, a0, a1){
+    this.save(); this.translate(x, y); this.rotate(rot || 0); this.scale(rx, ry);
+    this.arc(0, 0, 1, a0, a1); this.restore();
+  };
+}
+window.addEventListener('error', function(e){
+  var el = document.getElementById('status');
+  if (el && !el.textContent){
+    el.textContent = 'حصل خطأ في المعاينة على المتصفح ده، بس المحرر شغال: غيّر البيانات أو جرّب Chrome. (' + (e.message || 'error') + ')';
+    el.classList.add('err');
+  }
+});
 /* Fixed template values — mirror template-13/customize/render_video.py */
 const W = 1080, H = 1920, INK = '#4a2c1a';
 const PAGE1 = [
@@ -543,8 +571,13 @@ $('configBtn').addEventListener('click', () => {
 
 /* ---------- init: fonts with timeout fallback ---------- */
 function init(){
-  buildLayers();
-  draw(0);
+  /* UI must open even if preview drawing fails on this browser. */
+  try {
+    buildLayers();
+    draw(0);
+  } catch (err) {
+    setStatus('المحرر فتح، بس المعاينة مش شغالة على المتصفح ده. جرّب Chrome على الكمبيوتر للمعاينة والتصدير. (' + err.message + ')', true);
+  }
 }
 if (document.fonts && document.fonts.load){
   Promise.race([
