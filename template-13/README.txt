@@ -1,16 +1,33 @@
-Nova Wedding — Template 13 (Envelope & Swans)
+template-13 — محرر فيديو الدعوة
+================================
 
-Guest page:  invitation.html?invite=<slug>
-Editor:      editor.html
+template-13 هو قالب فيديو: دعوة زفاف بأنيميشن كتابة عربي (خط رقعة،
+حبر بني محروق) فوق فيديو ظرف وبجعتين. مفيش قالب ويب تفاعلي هنا.
 
-Sequence: tap the wax seal, the four envelope flaps open onto a relief
-scene, Arabic text writes in, the scene colorizes, then the page scrolls
-to countdown, details grid, gallery and RSVP. Skip button and a 14s hard
-cap mean the intro can never trap a guest.
+رابط المحرر:
+https://karimmamdou.github.io/nova-wedding/template-13/
 
-Publishing: sign in from editor.html, choose a slug, fill the details and
-publish. The invitation row is created with template_id='template-13'.
-RSVP replies save to public.rsvps (run the root supabase-rsvps.sql once)
-and appear in the editor replies panel with summary, delete and CSV.
+إزاي تستخدمه:
+1. افتح الرابط واكتب اسم العريس والعروسة والتفاصيل
+   (الساعة، التاريخ، تأكيد الحضور، المكان).
+2. اختر الفيديو الأساسي من غير نص من جهازك
+   (الفيديو الأساسي مش موجود في الريبو، ده ملفك).
+3. عاين الأنيميشن مباشرة، وبعدين اضغط "تصدير الفيديو"
+   وهينزل الفيديو جاهز (MP4 لو المتصفح يدعمه، وإلا WebM —
+   يُفضّل Chrome على الكمبيوتر).
 
-Artwork in assets/ is original generated artwork for this template.
+الثابت والمتغير:
+- ثابت: التصميم، خط الرقعة، اللون البني المحروق، أماكن النصوص،
+  توقيتات الكتابة، علامة & بين الاسمين، مدة ٣٠ ثانية افتراضيًا
+  (الزيادة وقفات قراءة هادية في الصفحتين).
+- متغير: الأسماء والتفاصيل بس.
+
+للجودة القصوى:
+نزّل ملف البيانات JSON من المحرر وشغّل أداة الرندر:
+  python3 customize/render_video.py --config <البيانات.json> \
+      --base <الفيديو الأساسي.mp4> --out <فيديو العميل.mp4>
+الشرح الكامل في customize/README.md.
+
+الملفات:
+- index.html        صفحة محرر الفيديو (دي اللي بتفتح من الرابط)
+- customize/        أداة الرندر عالي الجودة + مثال بيانات + شرح

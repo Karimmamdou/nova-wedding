@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرر فيديو الدعوة — template-13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7efe6; --cream2:#fdf9f3; --gold:#b8912f; --gold-soft:#d9bc72;
+    --ink:#4a2c1a; --ink-soft:#7a5a44; --blush:#e8c4c4; --line:#e3d3bd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Tajawal',system-ui,sans-serif;background:linear-gradient(180deg,var(--cream2),var(--cream));color:var(--ink)}
+  header{text-align:center;padding:28px 16px 8px}
+  header h1{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,5vw,42px);margin:0;color:var(--ink)}
+  header p{margin:6px 0 0;color:var(--ink-soft)}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px;display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+  .card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(74,44,26,.07)}
+  .card h2{margin:0 0 14px;font-size:18px;color:var(--gold)}
+  label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+  input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  .toggle{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:500}
+  .toggle input{width:20px;height:20px;accent-color:var(--gold)}
+  .filebox{border:1.5px dashed var(--gold-soft);border-radius:14px;padding:16px;text-align:center;background:var(--cream2)}
+  .filebox input{display:none}
+  .filebox label{margin:0;cursor:pointer;color:var(--gold);font-weight:700}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;transition:transform .15s,opacity .15s}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#96741f);color:#fff;width:100%;margin-top:16px;font-size:17px}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);width:100%;margin-top:10px}
+  .stage{position:sticky;top:16px}
+  @media(max-width:900px){.stage{position:static}}
+  canvas#preview{width:100%;aspect-ratio:9/16;display:block;border-radius:16px;background:#f3e7d8;box-shadow:0 14px 36px rgba(74,44,26,.16)}
+  .controls{display:flex;align-items:center;gap:10px;margin-top:12px;direction:ltr}
+  .controls button{padding:9px 16px;background:var(--ink);color:#fff;border-radius:10px}
+  .controls input[type=range]{flex:1;accent-color:var(--gold)}
+  .controls .time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-soft);min-width:86px;text-align:center}
+  .progress{height:8px;background:#efe2cd;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .2s}
+  .status{font-size:14px;margin-top:10px;color:var(--ink-soft);min-height:20px}
+  .status.err{color:#a33}
+  .links{text-align:center;margin-top:14px;font-size:14px}
+  .links a{color:var(--gold);font-weight:700;text-decoration:none}
+  .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .steps span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>محرر فيديو الدعوة</h1>
+  <p>غيّر الأسماء والتفاصيل، وكل حاجة تانية ثابتة: الخط الرقعة، البني المحروق، والتوقيتات.</p>
+  <div class="steps"><span>١ — اكتب الأسماء والتفاصيل</span><span>٢ — اختر الفيديو الأساسي</span><span>٣ — عاين وصدّر</span></div>
+</header>
+
+<div class="wrap">
+  <div>
+    <section class="card">
+      <h2>بيانات العروسين</h2>
+      <div class="row">
+        <div><label for="groom">اسم العريس</label><input type="text" id="groom" value="مصطفى"></div>
+        <div><label for="bride">اسم العروسة</label><input type="text" id="bride" value="نورهان"></div>
+      </div>
+      <div class="row">
+        <div><label for="timeLabel">الساعة</label><input type="text" id="timeLabel" value="السابعة مساءً"></div>
+        <div><label for="rsvpLabel">تأكيد الحضور</label><input type="text" id="rsvpLabel" value="قبل ١ حزيران ٢٠٢٧"></div>
+      </div>
+      <div class="row">
+        <div><label for="date1">التاريخ — سطر أول</label><input type="text" id="date1" value="السبت"></div>
+        <div><label for="date2">التاريخ — سطر تاني</label><input type="text" id="date2" value="١٢ حزيران ٢٠٢٧"></div>
+      </div>
+      <div class="row">
+        <div><label for="venue1">المكان — سطر أول</label><input type="text" id="venue1" value="قاعة حدائق الياسمين"></div>
+        <div><label for="venue2">المكان — سطر تاني</label><input type="text" id="venue2" value="بيروت، لبنان"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="duration">مدة الفيديو (ثانية)</label>
+          <input type="number" id="duration" value="30" min="24" max="45" step="1">
+          <div class="hint">الوقت الزيادة بيبقى وقفات قراءة هادية في الصفحتين.</div>
+        </div>
+        <div>
+          <label class="toggle"><input type="checkbox" id="ampersand" checked> علامة &amp; بين الاسمين</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>الفيديو الأساسي (من غير نص)</h2>
+      <div class="filebox">
+        <label for="baseFile">📁 اختر الفيديو الأساسي من جهازك</label>
+        <input type="file" id="baseFile" accept="video/*">
+        <div class="hint" id="baseName">لسه ما اخترتش فيديو — المعاينة شغالة على خلفية تجريبية، والتصدير محتاج الفيديو الأساسي.</div>
+      </div>
+      <button class="btn-gold" id="exportBtn">تصدير الفيديو</button>
+      <div class="progress" id="progressWrap"><i id="progressBar"></i></div>
+      <div class="status" id="status"></div>
+      <button class="btn-ghost" id="configBtn">تنزيل ملف البيانات JSON (للرندر عالي الجودة)</button>
+      <div class="hint">التصدير من المتصفح بيتم في الوقت الحقيقي (٣٠ ثانية) وبيطلع MP4 لو المتصفح يدعمه، وإلا WebM. يُفضّل Chrome على الكمبيوتر. للجودة القصوى استخدم ملف البيانات مع أداة <span dir="ltr">template-13/customize/render_video.py</span>.</div>
+      <div class="links">
+        <a href="customize/README.md">شرح أداة الرندر عالي الجودة</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="stage">
+    <canvas id="preview" width="1080" height="1920"></canvas>
+    <div class="controls">
+      <button id="playBtn" type="button">▶ Play</button>
+      <input type="range" id="scrub" min="0" max="30" step="0.01" value="0">
+      <span class="time" id="timeLabel2">0.0 / 30s</span>
+    </div>
+  </section>
+</div>
+
+<video id="baseVideo" playsinline muted loop style="display:none"></video>
+
+<script>
+'use strict';
+/* Fixed template values — mirror template-13/customize/render_video.py */
+const W = 1080, H = 1920, INK = '#4a2c1a';
+const PAGE1 = [
+  ['basmala', 3.60, 1.50], ['invite1', 5.40, 0.80], ['invite2', 6.50, 1.10],
+  ['groom', 8.00, 1.10], ['bride', 9.50, 0.85],
+  ['warm1', 10.60, 1.25], ['warm2', 11.60, 1.25]
+];
+const SPECS = {
+  basmala:[54,470,820,false], invite1:[48,615,760,false], invite2:[48,705,860,false],
+  groom:[165,880,860,true], bride:[165,1065,860,true],
+  warm1:[48,1265,820,false], warm2:[48,1355,860,false]
+};
+const FIXED = {
+  basmala:'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ',
+  invite1:'بكل حب وفرح',
+  invite2:'نتشرف بدعوتكم لمشاركتنا فرحة زفاف',
+  warm1:'بحضوركم تكتمل فرحتنا',
+  warm2:'وبمشاركتكم تحلو أجمل لحظاتنا'
+};
+const HOLD_A = [12.85, 14.5], HOLD_B = [17.75, 20.8]; // calm segments in base time
+const DEFAULT_BASE_DURATION = 24.4;
+
+const $ = id => document.getElementById(id);
+const canvas = $('preview'), ctx = canvas.getContext('2d');
+const video = $('baseVideo');
+let baseLoaded = false, baseDuration = DEFAULT_BASE_DURATION;
+let playing = false, exporting = false, playhead = 0, lastStamp = null;
+let layers = null;
+
+function config(){
+  return {
+    groom: $('groom').value.trim() || 'العريس',
+    bride: $('bride').value.trim() || 'العروسة',
+    time_label: $('timeLabel').value.trim(),
+    date_lines: [$('date1').value.trim(), $('date2').value.trim()].filter(Boolean),
+    rsvp_label: $('rsvpLabel').value.trim(),
+    venue_lines: [$('venue1').value.trim(), $('venue2').value.trim()].filter(Boolean),
+    duration_seconds: Math.min(45, Math.max(24, Number($('duration').value) || 30)),
+    ampersand: $('ampersand').checked
+  };
+}
+/* Extra time split evenly between the two reading holds. */
+function timing(){
+  const cfg = config();
+  const extra = Math.max(0, cfg.duration_seconds - baseDuration);
+  const extraA = extra / 2, extraB = extra / 2;
+  return {
+    total: baseDuration + extra, extraA, extraB,
+    page1Fade: [14.5 + extraA, 15.3 + extraA],
+    page2Start: 15.3 + extraA,
+    page2Fade: [20.8 + extraA + extraB, 22.2 + extraA + extraB]
+  };
+}
+/* Output time -> base-video time (holds slow down, envelope natural). */
+function baseTime(t){
+  const { extraA, extraB } = timing();
+  const aLen = HOLD_A[1] - HOLD_A[0], bLen = HOLD_B[1] - HOLD_B[0];
+  if (t < HOLD_A[0]) return t;
+  if (t < HOLD_A[1] + extraA) return HOLD_A[0] + (t - HOLD_A[0]) * aLen / (aLen + extraA);
+  t -= extraA;
+  if (t < HOLD_B[0]) return t;
+  if (t < HOLD_B[1] + extraB) return HOLD_B[0] + (t - HOLD_B[0]) * bLen / (bLen + extraB);
+  return t - extraB;
+}
+function baseRate(t){
+  const { extraA, extraB } = timing();
+  const aLen = HOLD_A[1] - HOLD_A[0], bLen = HOLD_B[1] - HOLD_B[0];
+  if (t >= HOLD_A[0] && t < HOLD_A[1] + extraA) return aLen / (aLen + extraA);
+  const t2 = t - extraA;
+  if (t2 >= HOLD_B[0] && t2 < HOLD_B[1] + extraB) return bLen / (bLen + extraB);
+  return 1;
+}
+
+/* ---------- text layers ---------- */
+function textLayer(text, size, cx, cy, maxW, bold, fontFamily){
+  const c = document.createElement('canvas');
+  const g = c.getContext('2d');
+  const fam = fontFamily || "'Aref Ruqaa', serif";
+  let s = size;
+  while (s > 18){
+    g.font = (bold ? '700 ' : '400 ') + s + 'px ' + fam;
+    if (g.measureText(text).width <= maxW) break;
+    s -= 4;
+  }
+  const w = Math.ceil(g.measureText(text).width) + 80;
+  const h = Math.ceil(s * 1.9) + 40;
+  c.width = w; c.height = h;
+  g.font = (bold ? '700 ' : '400 ') + s + 'px ' + fam;
+  g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.direction = 'rtl';
+  g.fillText(text, w / 2, h / 2);
+  return { canvas: c, x: cx - w / 2, y: cy - h / 2, w, h };
+}
+function iconLayer(kind, cx, cy){
+  const s = 110, c = document.createElement('canvas');
+  c.width = s; c.height = s;
+  const g = c.getContext('2d');
+  g.strokeStyle = INK; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+  const m = s * 0.18;
+  g.beginPath();
+  if (kind === 'clock'){
+    g.arc(s/2, s/2, s/2 - m, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.moveTo(s/2, s/2); g.lineTo(s/2, s*0.30);
+    g.moveTo(s/2, s/2); g.lineTo(s*0.66, s*0.58); g.stroke();
+  } else if (kind === 'calendar'){
+    g.roundRect(m, s*0.24, s - 2*m, s*0.76 - m, 8); g.stroke();
+    g.beginPath(); g.moveTo(m, s*0.42); g.lineTo(s - m, s*0.42);
+    [0.34,0.5,0.66].forEach(fx => { g.moveTo(s*fx, s*0.16); g.lineTo(s*fx, s*0.30); });
+    g.stroke();
+  } else if (kind === 'envelope'){
+    g.roundRect(s*0.12, s*0.28, s*0.76, s*0.46, 6); g.stroke();
+    g.beginPath(); g.moveTo(s*0.12, s*0.30); g.lineTo(s/2, s*0.56); g.lineTo(s*0.88, s*0.30); g.stroke();
+  } else if (kind === 'pin'){
+    g.arc(s/2, s*0.34, s*0.20, Math.PI * 0.15, Math.PI * 0.85, true);
+    g.lineTo(s/2, s*0.86); g.closePath(); g.stroke();
+    g.beginPath(); g.arc(s/2, s*0.34, s*0.07, 0, Math.PI * 2); g.stroke();
+  }
+  return { canvas: c, x: cx - s/2, y: cy - s/2, w: s, h: s };
+}
+function buildLayers(){
+  const cfg = config();
+  const values = Object.assign({}, FIXED, { groom: cfg.groom, bride: cfg.bride });
+  const page1 = [];
+  for (const [key, start, dur] of PAGE1){
+    const [size, y, maxW, bold] = SPECS[key];
+    page1.push({ layer: textLayer(values[key], size, W/2, y, maxW, bold), start, dur, kind:'sweep' });
+    if (key === 'groom' && cfg.ampersand){
+      page1.push({
+        layer: textLayer('&', 125, W/2, 985, 300, false, "'Playfair Display', serif"),
+        start: 9.15, dur: 0.35, kind: 'fade'
+      });
+    }
+  }
+  const cells = [
+    ['clock',    ['الساعة', cfg.time_label],        780, 640],
+    ['calendar', ['التاريخ'].concat(cfg.date_lines), 300, 640],
+    ['envelope', ['تأكيد الحضور', cfg.rsvp_label],  780, 1010],
+    ['pin',      ['المكان'].concat(cfg.venue_lines), 300, 1010]
+  ];
+  const { page2Start } = timing();
+  const page2 = cells.map(([icon, lines, cx, cy], i) => ({
+    layers: [iconLayer(icon, cx, cy - 95)].concat(
+      lines.map((line, j) => textLayer(line, j === 0 ? 52 : 46, cx, cy + j * 78, 430, false))),
+    start: page2Start + i * 0.45, dur: 1.10
+  }));
+  layers = { page1, page2 };
+}
+
+/* ---------- drawing ---------- */
+const tmp = document.createElement('canvas');
+function drawLayer(layer, progress, fade){
+  if (fade <= 0 || progress <= 0) return;
+  if (progress >= 1){
+    ctx.save(); ctx.globalAlpha = fade;
+    ctx.drawImage(layer.canvas, layer.x, layer.y); ctx.restore();
+    return;
+  }
+  /* Right-to-left soft-edge sweep: reveal right of the pen tip. */
+  tmp.width = layer.w; tmp.height = layer.h;
+  const g = tmp.getContext('2d');
+  g.clearRect(0, 0, layer.w, layer.h);
+  g.drawImage(layer.canvas, 0, 0);
+  const edge = layer.w - progress * (layer.w + 90) + 45;
+  const grad = g.createLinearGradient(edge - 35, 0, edge + 35, 0);
+  grad.addColorStop(0, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, 'rgba(0,0,0,1)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = grad;
+  g.fillRect(0, 0, layer.w, layer.h);
+  ctx.save(); ctx.globalAlpha = fade;
+  ctx.drawImage(tmp, layer.x, layer.y); ctx.restore();
+}
+function drawPlaceholder(t){
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#f6e3d3'); sky.addColorStop(0.55, '#f3dcc9'); sky.addColorStop(1, '#cfe0e4');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  /* arch */
+  ctx.strokeStyle = 'rgba(184,145,47,.75)'; ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(150, 1620); ctx.lineTo(150, 620);
+  ctx.arc(W/2, 620, W/2 - 150, Math.PI, 0);
+  ctx.lineTo(W - 150, 1620); ctx.stroke();
+  ctx.strokeStyle = 'rgba(184,145,47,.35)'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(185, 1620); ctx.lineTo(185, 620);
+  ctx.arc(W/2, 620, W/2 - 185, Math.PI, 0);
+  ctx.lineTo(W - 185, 1620); ctx.stroke();
+  /* roses along the arch */
+  for (let i = 0; i < 46; i++){
+    const a = Math.PI + (i / 45) * Math.PI;
+    const r = W/2 - 150 + Math.sin(i * 7.3) * 26;
+    const x = W/2 + Math.cos(a) * r, y = 620 + Math.sin(a) * r;
+    ctx.fillStyle = i % 3 ? 'rgba(214,138,155,.85)' : 'rgba(196,105,128,.9)';
+    ctx.beginPath(); ctx.arc(x, y, 17 + (i % 4) * 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(120,140,105,.8)';
+    ctx.beginPath(); ctx.arc(x + 20, y + 14, 11, 0, Math.PI * 2); ctx.fill();
+  }
+  /* lake + swans */
+  ctx.fillStyle = 'rgba(168,199,209,.85)'; ctx.fillRect(0, 1620, W, H - 1620);
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  [[330, 1720, 1], [750, 1760, -1]].forEach(([x, y, dir]) => {
+    ctx.beginPath(); ctx.ellipse(x, y, 105, 42, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x + dir * 70, y - 18);
+    ctx.quadraticCurveTo(x + dir * 118, y - 95, x + dir * 78, y - 128); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + dir * 78, y - 128, 19, 0, Math.PI * 2); ctx.fill();
+  });
+  /* drifting petals */
+  ctx.fillStyle = 'rgba(232,196,196,.8)';
+  for (let i = 0; i < 26; i++){
+    const x = ((i * 173 + t * (14 + i % 5 * 4)) % (W + 60)) - 30;
+    const y = ((i * 241 + t * (26 + i % 7 * 5)) % H);
+    ctx.beginPath(); ctx.ellipse(x, y, 10, 6, t + i, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(122,90,68,.85)';
+  ctx.font = "500 30px Tajawal, sans-serif"; ctx.textAlign = 'center';
+  ctx.fillText('معاينة على خلفية تجريبية — اختر الفيديو الأساسي للشكل النهائي', W/2, H - 46);
+}
+function fadeFactor(t, range){
+  return Math.min(1, Math.max(0, (range[1] - t) / (range[1] - range[0])));
+}
+function draw(t){
+  if (!layers) buildLayers();
+  const tm = timing();
+  if (baseLoaded && video.readyState >= 2){
+    ctx.drawImage(video, 0, 0, W, H);
+  } else {
+    drawPlaceholder(t);
+  }
+  if (t < tm.page1Fade[1]){
+    const fade = t > tm.page1Fade[0] ? fadeFactor(t, tm.page1Fade) : 1;
+    for (const item of layers.page1){
+      if (t < item.start) continue;
+      const p = Math.min(1, (t - item.start) / item.dur);
+      if (item.kind === 'fade') drawLayer(item.layer, 1, fade * p);
+      else drawLayer(item.layer, p, fade);
+    }
+  }
+  if (t >= tm.page2Start){
+    const fade = t > tm.page2Fade[0] ? fadeFactor(t, tm.page2Fade) : 1;
+    for (const cell of layers.page2){
+      if (t < cell.start) continue;
+      const p = Math.min(1, (t - cell.start) / cell.dur);
+      for (const layer of cell.layers) drawLayer(layer, p, fade);
+    }
+  }
+  $('scrub').max = tm.total;
+  if (document.activeElement !== $('scrub')) $('scrub').value = t;
+  $('timeLabel2').textContent = t.toFixed(1) + ' / ' + tm.total.toFixed(0) + 's';
+}
+
+/* ---------- playback ---------- */
+function syncVideo(t){
+  if (!baseLoaded) return;
+  const bt = baseTime(t);
+  video.playbackRate = baseRate(t);
+  if (Math.abs(video.currentTime - bt) > 0.18) video.currentTime = bt;
+}
+function frame(stamp){
+  if (!playing) return;
+  if (lastStamp === null) lastStamp = stamp;
+  playhead += (stamp - lastStamp) / 1000;
+  lastStamp = stamp;
+  const { total } = timing();
+  if (playhead >= total){
+    playhead = total;
+    draw(playhead);
+    if (exporting) return finishExport();
+    pause();
+    return;
+  }
+  syncVideo(playhead);
+  draw(playhead);
+  if (exporting){
+    $('progressBar').style.width = (playhead / total * 100).toFixed(1) + '%';
+    setStatus('جارٍ التصدير… ' + playhead.toFixed(0) + ' / ' + total.toFixed(0) + ' ثانية — سيب الصفحة مفتوحة.');
+  }
+  requestAnimationFrame(frame);
+}
+function play(from){
+  if (typeof from === 'number') playhead = from;
+  if (playhead >= timing().total - 0.01) playhead = 0;
+  playing = true; lastStamp = null;
+  $('playBtn').textContent = '⏸ Pause';
+  if (baseLoaded){
+    video.muted = !exporting;
+    video.currentTime = baseTime(playhead);
+    video.playbackRate = baseRate(playhead);
+    video.play().catch(() => {});
+  }
+  requestAnimationFrame(frame);
+}
+function pause(){
+  playing = false;
+  $('playBtn').textContent = '▶ Play';
+  if (baseLoaded) video.pause();
+}
+$('playBtn').addEventListener('click', () => playing ? pause() : play());
+$('scrub').addEventListener('input', e => {
+  playhead = Number(e.target.value);
+  if (baseLoaded){ video.pause(); video.currentTime = baseTime(playhead); }
+  draw(playhead);
+  if (playing && baseLoaded) video.play().catch(() => {});
+});
+
+/* ---------- inputs ---------- */
+let rebuildTimer = null;
+document.querySelectorAll('input').forEach(el => {
+  el.addEventListener('input', () => {
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(() => { buildLayers(); draw(playhead); }, 120);
+  });
+});
+$('baseFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  video.src = URL.createObjectURL(file);
+  video.addEventListener('loadedmetadata', () => {
+    baseLoaded = true;
+    baseDuration = video.duration || DEFAULT_BASE_DURATION;
+    $('baseName').textContent = '✅ ' + file.name + ' (' + baseDuration.toFixed(1) + ' ثانية)';
+    buildLayers(); playhead = 0; video.currentTime = 0;
+    draw(0);
+    setStatus('الفيديو الأساسي جاهز. عاين، وبعدين صدّر.');
+  }, { once: true });
+  video.addEventListener('error', () => {
+    baseLoaded = false;
+    setStatus('المتصفح مش قادر يقرأ الفيديو ده. جرّب MP4 أو استخدم Chrome.', true);
+  }, { once: true });
+});
+
+/* ---------- export ---------- */
+let recorder = null, chunks = [], audioCtx = null, audioDest = null;
+function setStatus(msg, isErr){
+  const el = $('status');
+  el.textContent = msg || '';
+  el.classList.toggle('err', !!isErr);
+}
+function pickMime(){
+  const candidates = [
+    'video/mp4;codecs="avc1.640028,mp4a.40.2"', 'video/mp4',
+    'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'
+  ];
+  for (const m of candidates){
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  }
+  return '';
+}
+$('exportBtn').addEventListener('click', () => {
+  if (exporting) return;
+  if (!baseLoaded){
+    setStatus('اختار الفيديو الأساسي الأول عشان التصدير يطلع بالمشهد والصوت الأصليين.', true);
+    $('baseFile').click();
+    return;
+  }
+  if (!canvas.captureStream || !window.MediaRecorder){
+    setStatus('المتصفح ده لا يدعم تسجيل الفيديو. استخدم Chrome على الكمبيوتر، أو نزّل ملف البيانات وارندر بالأداة.', true);
+    return;
+  }
+  const mime = pickMime();
+  const stream = canvas.captureStream(60);
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!audioDest){
+      const src = audioCtx.createMediaElementSource(video);
+      audioDest = audioCtx.createMediaStreamDestination();
+      src.connect(audioDest);
+      src.connect(audioCtx.destination);
+    }
+    audioCtx.resume();
+    audioDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+  } catch (err) { /* export continues without audio */ }
+  chunks = [];
+  recorder = new MediaRecorder(stream, {
+    mimeType: mime || undefined,
+    videoBitsPerSecond: 14000000, audioBitsPerSecond: 160000
+  });
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = saveExport;
+  exporting = true;
+  $('exportBtn').disabled = true;
+  $('progressWrap').style.display = 'block';
+  $('progressBar').style.width = '0';
+  recorder.start(500);
+  play(0);
+});
+function finishExport(){
+  pause();
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+function saveExport(){
+  exporting = false;
+  $('exportBtn').disabled = false;
+  $('progressWrap').style.display = 'none';
+  const type = (recorder && recorder.mimeType) || 'video/webm';
+  const ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+  const cfg = config();
+  const blob = new Blob(chunks, { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = cfg.groom + '-' + cfg.bride + '-invitation.' + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setStatus('✅ خلص التصدير ونزل الفيديو (' + ext.toUpperCase() + ').' +
+    (ext === 'webm' ? ' المتصفح ده ما بيدعمش MP4 — للـMP4 استخدم Chrome أو أداة الرندر.' : ''));
+}
+$('configBtn').addEventListener('click', () => {
+  const cfg = config();
+  const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = cfg.groom + '-' + cfg.bride + '-config.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setStatus('نزل ملف البيانات — متوافق مع template-13/customize/render_video.py');
+});
+
+/* ---------- init: fonts with timeout fallback ---------- */
+function init(){
+  buildLayers();
+  draw(0);
+}
+if (document.fonts && document.fonts.load){
+  Promise.race([
+    Promise.all([
+      document.fonts.load("700 100px 'Aref Ruqaa'"),
+      document.fonts.load("400 60px 'Aref Ruqaa'"),
+      document.fonts.load("italic 600 100px 'Playfair Display'")
+    ]),
+    new Promise(r => setTimeout(r, 3000))
+  ]).then(init).catch(init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
