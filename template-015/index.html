@@ -117,6 +117,13 @@ header,section,footer{position:relative;z-index:3}
 #cover .names h1.write .ltr{opacity:1;filter:none;transform:none;animation:shimmer 3.6s ease 1.2s 1}
 @keyframes shimmer{from{background-position:180% 0}to{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){#cover .names h1 .ltr{opacity:1;filter:none;transform:none;transition:none}}
+
+#fallingStars{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#fallingStars i{position:absolute;top:-4vh;color:rgba(238,214,170,.75);font-style:normal;line-height:1;
+  text-shadow:0 0 8px rgba(238,214,170,.8);opacity:0;animation:starfall var(--d) linear infinite}
+@keyframes starfall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
+ 12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--sway),108vh,0) rotate(140deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#fallingStars{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -236,6 +243,7 @@ header,section,footer{position:relative;z-index:3}
   <div>صُنعت بحب بواسطة Nova Digital Invitations</div>
 </footer>
 
+<div id="fallingStars" aria-hidden="true"></div>
 <div id="sparkles" aria-hidden="true"></div>
 <button id="editBtn">تعديل ✎</button>
 <div id="editor">
@@ -382,6 +390,15 @@ header,section,footer{position:relative;z-index:3}
     requestAnimationFrame(function(){h.classList.add('write');});
   }
   window.__writeNames=writeNames;
+
+  // light falling stars over the invitation card
+  var fs=document.getElementById('fallingStars');
+  if(fs){for(var k=0;k<26;k++){var st=document.createElement('i');st.textContent='✦';
+    st.style.left=Math.random()*100+'%';st.style.fontSize=(7+Math.random()*9)+'px';
+    st.style.setProperty('--d',(9+Math.random()*9)+'s');
+    st.style.setProperty('--o',(.35+Math.random()*.45).toFixed(2));
+    st.style.setProperty('--sway',(-40+Math.random()*80)+'px');
+    st.style.animationDelay=(-Math.random()*16)+'s';fs.appendChild(st);}}
 })();
 </script>
 </body>
