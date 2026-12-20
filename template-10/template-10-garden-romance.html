@@ -303,7 +303,22 @@ body,.content,.bg-part,.section,.section p,.date strong,.program-item,.form inpu
   50%{transform:translate(-50%,calc(-50% - 6px)) rotate(.8deg)}
 }
 @media(prefers-reduced-motion:reduce){.floral-divider img{animation:none}}
-</style></head>
+</style>
+<style>
+/* Calm Luxury motion upgrade */
+.reveal{transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.36,1),filter .95s ease!important}
+.hero-names .name{animation:inkWrite 1.6s cubic-bezier(.2,.65,.25,1) both!important}
+.hero-names .name:last-child{animation-delay:.5s!important}
+.hero video{animation:heroBreath 14s ease-in-out infinite alternate}
+@keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.06)}}
+#petals{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#petals i{position:absolute;top:-5vh;background:radial-gradient(ellipse at 35% 35%,rgba(255,244,238,.95),rgba(244,205,200,.55) 60%,rgba(244,205,200,.08));
+ border-radius:80% 0 80% 0;opacity:0;animation:petalFall var(--d) linear infinite}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+ 12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--sway),108vh,0) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#petals{display:none}.hero video{animation:none}}
+</style>
+</head>
 <body>
 <div class="intro" id="intro"><video id="introVideo" playsinline muted preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video><button class="open" id="openBtn">اضغط هنا لفتح الدعوة</button></div>
 <main class="invite">
@@ -387,4 +402,21 @@ const intro=document.getElementById('intro'),introVideo=document.getElementById(
 document.getElementById('openBtn').addEventListener('click',()=>{introVideo.pause();intro.classList.add('hide');heroVideo.play().catch(()=>{});document.body.style.overflow='auto'});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();alert('تم تسجيل الرد محلياً. اربط رقم واتساب أو خدمة استقبال الردود قبل النشر.');});
-</script></body></html>
+</script><div id="petals" aria-hidden="true"></div>
+<script>
+(function(){var box=document.getElementById('petals');if(!box)return;
+for(var k=0;k<16;k++){var el=document.createElement('i');var sz=9+Math.random()*10;
+el.style.width=sz+'px';el.style.height=(sz*.72)+'px';el.style.left=Math.random()*100+'%';
+el.style.setProperty('--d',(11+Math.random()*8)+'s');
+el.style.setProperty('--o',(.3+Math.random()*.4).toFixed(2));
+el.style.setProperty('--sway',(-50+Math.random()*100)+'px');
+el.style.animationDelay=(-Math.random()*16)+'s';box.appendChild(el);}
+// damped parallax on hero copy (calm luxury .06)
+var copy=document.querySelector('.hero-copy'),cur=0;
+(function raf(){var t=window.scrollY||0;cur+=(t-cur)*0.06;
+if(copy&&cur<window.innerHeight){copy.style.transform='translateY('+(cur*0.08)+'px)';
+copy.style.opacity=Math.max(0,1-cur/(window.innerHeight*0.9));}
+requestAnimationFrame(raf);})();
+})();
+</script>
+</body></html>
