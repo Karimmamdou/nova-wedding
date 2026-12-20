@@ -114,7 +114,7 @@ header,section,footer{position:relative;z-index:3}
 
 <!-- COVER: couple slowly rotating under the spotlight (video) -->
 <header id="cover">
-  <video id="coupleVideo" src="assets/couple-reveal.mp4" poster="assets/couple.webp" muted loop playsinline preload="auto"></video>
+  <video id="coupleVideo" src="assets/couple-reveal.mp4" poster="assets/couple.webp" muted playsinline preload="auto"></video>
   <div class="shade"></div>
   <div class="names">
     <div class="small reveal">The Wedding Of</div>
@@ -240,7 +240,8 @@ header,section,footer{position:relative;z-index:3}
       cover=document.getElementById('cover'),couple=document.getElementById('coupleVideo');
   // autoplay may be blocked on some phones: poster shows, tap still works
   if(stars.play)stars.play().catch(function(){});
-  var opened=false;
+  var opened=false,coupleDone=false;
+  couple.addEventListener('ended',function(){coupleDone=true;try{couple.currentTime=Math.max(0,couple.duration-0.05);}catch(e){}});
   function open(){
     if(opened)return;opened=true;
     intro.classList.add('gone');
@@ -254,8 +255,8 @@ header,section,footer{position:relative;z-index:3}
     });
   }
   intro.addEventListener('click',open);
-  cover.addEventListener('click',function(){if(opened&&couple.paused)couple.play().catch(function(){});});
-  document.addEventListener('visibilitychange',function(){if(opened&&!document.hidden&&couple.paused)couple.play().catch(function(){});});
+  cover.addEventListener('click',function(){if(opened&&!coupleDone&&couple.paused)couple.play().catch(function(){});});
+  document.addEventListener('visibilitychange',function(){if(opened&&!coupleDone&&!document.hidden&&couple.paused)couple.play().catch(function(){});});
   intro.addEventListener('touchend',function(e){e.preventDefault();open();},{passive:false});
   // if the stars video fails, the poster + tap still open the invitation
   stars.addEventListener('error',function(){stars.style.display='none';},true);
