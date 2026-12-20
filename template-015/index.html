@@ -13,7 +13,9 @@ html{scroll-behavior:smooth}
 body{background:linear-gradient(180deg,#0a0d1a 0%,#0e1226 30%,#0a0d1a 55%,#0d1124 80%,#090c18 100%);background-attachment:fixed;color:var(--ivory);font-family:Tajawal,sans-serif;overflow-x:hidden}
 body.locked{overflow:hidden;height:100dvh}
 /* ---------- INTRO : stars video ---------- */
-#intro{position:fixed;inset:0;z-index:50;background:#05070f url(assets/stars.webp) center/cover no-repeat;cursor:pointer;transition:opacity 1.1s ease}
+#intro{position:fixed;inset:0;z-index:50;background:#05070f url(assets/stars.webp) center/cover no-repeat;cursor:pointer;transition:opacity 1.6s ease;overflow:hidden}
+#intro video{transition:transform 1.6s ease}
+#intro.gone video{transform:scale(1.18)}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #intro .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(3,5,12,.55) 100%)}
 #intro .cta{position:absolute;left:0;right:0;bottom:12dvh;text-align:center;z-index:2;animation:pulse 2.6s ease-in-out infinite}
@@ -77,8 +79,8 @@ footer .sig{font-family:"Great Vibes",cursive;font-size:34px;color:var(--gold-l)
 
 /* twinkling pearls */
 #sparkles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-#sparkles i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(238,214,170,.55) 40%,transparent 72%);box-shadow:0 0 8px 2px rgba(238,214,170,.35);animation:twinkle var(--d) ease-in-out infinite;opacity:.25}
-@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+#sparkles i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(238,214,170,.55) 40%,transparent 72%);box-shadow:0 0 5px 1px rgba(238,214,170,.18);animation:twinkle var(--d) ease-in-out infinite;opacity:.25}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.55;transform:scale(1.15)}}
 #petals{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #petals i{position:absolute;top:-6vh;background:radial-gradient(ellipse at 35% 35%,rgba(255,255,255,.95),rgba(245,237,227,.55) 60%,rgba(245,237,227,.08));border-radius:80% 0 80% 0;animation:fall var(--d) linear infinite;opacity:0}
 @keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}8%{opacity:var(--o)}50%{transform:translate3d(var(--sway),52vh,0) rotate(210deg)}92%{opacity:var(--o)}100%{transform:translate3d(calc(var(--sway)*-.6),108vh,0) rotate(420deg);opacity:0}}
@@ -233,13 +235,16 @@ header,section,footer{position:relative;z-index:3}
     intro.classList.add('gone');
     document.body.classList.remove('locked');
     cover.classList.add('playing');
-    if(couple.play)couple.play().catch(function(){});
-    setTimeout(function(){intro.style.display='none';if(stars.pause)stars.pause();},1300);
+    try{couple.currentTime=0;}catch(e){}
+    var pr=couple.play&&couple.play(); if(pr&&pr.catch)pr.catch(function(){couple.muted=true;couple.play().catch(function(){});});
+    setTimeout(function(){intro.style.display='none';if(stars.pause)stars.pause();},1700);
     document.querySelectorAll('#cover .reveal').forEach(function(el,i){
       setTimeout(function(){el.classList.add('in');},350+i*220);
     });
   }
   intro.addEventListener('click',open);
+  cover.addEventListener('click',function(){if(opened&&couple.paused)couple.play().catch(function(){});});
+  document.addEventListener('visibilitychange',function(){if(opened&&!document.hidden&&couple.paused)couple.play().catch(function(){});});
   intro.addEventListener('touchend',function(e){e.preventDefault();open();},{passive:false});
   // if the stars video fails, the poster + tap still open the invitation
   stars.addEventListener('error',function(){stars.style.display='none';},true);
@@ -296,7 +301,7 @@ header,section,footer{position:relative;z-index:3}
 
   // background pearls (twinkling sparkles)
   var sp=document.getElementById('sparkles'),i,el;
-  for(i=0;i<130;i++){el=document.createElement('i');var sz=2+Math.random()*5;
+  for(i=0;i<70;i++){el=document.createElement('i');var sz=1.5+Math.random()*3;
     el.style.width=el.style.height=sz+'px';el.style.left=Math.random()*100+'%';el.style.top=Math.random()*100+'%';
     el.style.setProperty('--d',(2.2+Math.random()*3.6)+'s');el.style.animationDelay=(-Math.random()*5)+'s';sp.appendChild(el);}
     el.style.width=ps+'px';el.style.height=(ps*.72)+'px';el.style.left=Math.random()*100+'%';
