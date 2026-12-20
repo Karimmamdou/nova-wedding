@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adam &amp; Salma — Starlight Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d9a85c;--gold-l:#eed6aa;--ivory:#f5ede3;--ink:#0a0d1a}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:Tajawal,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+/* ---------- INTRO : stars video ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:#05070f url(assets/stars.webp) center/cover no-repeat;cursor:pointer;transition:opacity 1.1s ease}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(3,5,12,.55) 100%)}
+#intro .cta{position:absolute;left:0;right:0;bottom:12dvh;text-align:center;z-index:2;animation:pulse 2.6s ease-in-out infinite}
+#intro .cta .en{font-family:"Cormorant Garamond",serif;letter-spacing:.45em;font-size:15px;color:var(--gold-l);text-transform:uppercase}
+#intro .cta .ar{margin-top:10px;font-size:17px;font-weight:500;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+@keyframes pulse{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+#intro.gone{opacity:0;pointer-events:none}
+/* ---------- COVER : couple rotating video ---------- */
+#cover{position:relative;height:100dvh;min-height:560px;overflow:hidden;background:#05070f url(assets/couple.webp) center/cover no-repeat}
+#cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+#cover.playing video{opacity:1}
+#cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,14,.55),transparent 34%,transparent 62%,rgba(4,6,14,.82))}
+#cover .names{position:absolute;top:9dvh;left:0;right:0;text-align:center;z-index:2;padding:0 20px}
+#cover .names .small{font-family:"Cormorant Garamond",serif;letter-spacing:.5em;font-size:13px;color:var(--gold-l);text-transform:uppercase}
+#cover .names h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(44px,13vw,84px);line-height:1.15;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.75);margin-top:6px}
+#cover .names .date{font-family:"Cormorant Garamond",serif;letter-spacing:.35em;font-size:16px;color:var(--gold-l);margin-top:8px}
+#cover .scroll{position:absolute;bottom:26px;left:0;right:0;text-align:center;z-index:2;font-size:14px;color:var(--gold-l);animation:pulse 2.6s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+/* ---------- SECTIONS ---------- */
+section{position:relative;padding:84px 24px;max-width:640px;margin:0 auto;text-align:center}
+section::before{content:"✦";display:block;color:var(--gold);font-size:18px;margin-bottom:22px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;letter-spacing:.14em;color:var(--gold-l);text-transform:uppercase}
+h2.ar{font-family:Tajawal,sans-serif;letter-spacing:0;text-transform:none;font-size:28px;font-weight:700}
+.sub{margin-top:14px;font-size:16px;line-height:1.9;color:#d8d2c4;font-weight:300}
+.count{display:flex;gap:12px;justify-content:center;margin-top:34px;direction:ltr}
+.count div{background:rgba(255,255,255,.045);border:1px solid rgba(217,168,92,.35);border-radius:16px;min-width:68px;padding:16px 6px}
+.count b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:#fff}
+.count span{font-size:12px;color:var(--gold-l);letter-spacing:.12em}
+.bigdate{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.2em;color:#fff;margin-top:18px}
+.program{margin-top:36px;text-align:right}
+.program li{list-style:none;display:flex;gap:18px;padding:18px 4px;border-bottom:1px solid rgba(217,168,92,.18);align-items:baseline}
+.program .t{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold);min-width:86px;direction:ltr;text-align:left}
+.program .e b{display:block;font-size:17px;font-weight:500;color:#fff}
+.program .e span{font-size:14px;color:#b9b2a2;font-weight:300}
+.btn{display:inline-block;margin-top:28px;padding:14px 38px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-l);text-decoration:none;font-size:16px;font-weight:500;background:rgba(217,168,92,.08);transition:.3s}
+.btn:active{background:rgba(217,168,92,.25)}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.gifts div{background:rgba(255,255,255,.045);border:1px solid rgba(217,168,92,.3);border-radius:18px;padding:26px 14px}
+.gifts .ic{font-size:30px}
+.gifts b{display:block;margin-top:10px;color:#fff;font-weight:500}
+.gifts span{font-size:13px;color:#b9b2a2;font-weight:300;line-height:1.7;display:block;margin-top:6px}
+form.rsvp{margin-top:34px;display:grid;gap:14px}
+form.rsvp input,form.rsvp select,form.rsvp textarea{width:100%;padding:15px 18px;border-radius:14px;border:1px solid rgba(217,168,92,.35);background:rgba(255,255,255,.05);color:#fff;font-family:Tajawal,sans-serif;font-size:16px;outline:none}
+form.rsvp select option{color:#111}
+form.rsvp button{padding:16px;border:none;border-radius:999px;background:linear-gradient(135deg,#c9973f,#d9a85c);color:#1a1206;font-family:Tajawal,sans-serif;font-size:17px;font-weight:700;cursor:pointer}
+#rsvpOk{display:none;margin-top:20px;color:var(--gold-l);font-size:16px}
+footer{padding:50px 24px 70px;text-align:center;color:#8f887a;font-size:13px;font-weight:300}
+footer .sig{font-family:"Great Vibes",cursive;font-size:34px;color:var(--gold-l);margin-bottom:8px}
+/* ---------- EDITOR ---------- */
+#editBtn{position:fixed;bottom:20px;left:20px;z-index:60;padding:11px 22px;border-radius:999px;border:1px solid var(--gold);background:rgba(10,13,26,.85);color:var(--gold-l);font-family:Tajawal,sans-serif;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
+#editor{position:fixed;inset:auto 0 0 0;z-index:61;background:#10142a;border-top:1px solid rgba(217,168,92,.4);border-radius:24px 24px 0 0;padding:26px 22px 34px;transform:translateY(105%);transition:transform .5s cubic-bezier(.22,.61,.36,1);max-height:82dvh;overflow:auto}
+#editor.open{transform:none}
+#editor h3{font-size:19px;margin-bottom:18px;color:var(--gold-l)}
+#editor label{display:block;font-size:13px;color:#b9b2a2;margin:14px 0 6px}
+#editor input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(217,168,92,.35);background:rgba(255,255,255,.05);color:#fff;font-family:Tajawal,sans-serif;font-size:16px;outline:none}
+#editor .row{display:flex;gap:12px;margin-top:24px}
+#editor .row button{flex:1;padding:14px;border-radius:999px;font-family:Tajawal,sans-serif;font-size:16px;font-weight:700;cursor:pointer;border:1px solid var(--gold)}
+#saveEdit{background:linear-gradient(135deg,#c9973f,#d9a85c);color:#1a1206}
+#closeEdit{background:transparent;color:var(--gold-l)}
+</style>
+</head>
+<body class="locked">
+
+<!-- INTRO: travelling between the stars (video) -->
+<div id="intro" role="button" aria-label="اضغط على النجوم لفتح الدعوة">
+  <video id="starsVideo" src="assets/stars-intro.mp4" poster="assets/stars.webp" autoplay muted loop playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="cta">
+    <div class="en">Blow on the stars</div>
+    <div class="ar">اضغط على النجوم لفتح الدعوة ✦</div>
+  </div>
+</div>
+
+<!-- COVER: couple slowly rotating under the spotlight (video) -->
+<header id="cover">
+  <video id="coupleVideo" src="assets/couple-reveal.mp4" poster="assets/couple.webp" muted loop playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="names">
+    <div class="small reveal">The Wedding Of</div>
+    <h1 class="reveal"><span id="groomName">Adam</span> &amp; <span id="brideName">Salma</span></h1>
+    <div class="date reveal" id="coverDate">31 · 12 · 2027</div>
+  </div>
+  <div class="scroll">اسحب لأسفل ↓</div>
+</header>
+
+<section id="welcome">
+  <h2 class="ar reveal">أهلًا بيكم في ليلتنا</h2>
+  <p class="sub reveal">تحت ضوء النجوم، بنبدأ أجمل حكاية. وجودكم معانا هو اللي هيكمّل فرحتنا، فمستنينكم تشاركونا الليلة اللي حلمنا بيها.</p>
+</section>
+
+<section id="when">
+  <h2 class="reveal">Save The Date</h2>
+  <div class="bigdate reveal" id="bigDate">31 · 12 · 2027</div>
+  <p class="sub reveal" id="dayLine">الجمعة — الساعة 8 مساءً</p>
+  <div class="count reveal" id="countdown">
+    <div><b id="cdD">0</b><span>DAYS</span></div>
+    <div><b id="cdH">0</b><span>HOURS</span></div>
+    <div><b id="cdM">0</b><span>MINUTES</span></div>
+    <div><b id="cdS">0</b><span>SECONDS</span></div>
+  </div>
+</section>
+
+<section id="venue">
+  <h2 class="ar reveal">المكان</h2>
+  <p class="sub reveal"><b id="venueName" style="color:#fff">قاعة النجوم الكبرى</b><br><span id="venueAddr">طريق الملك فهد، الرياض</span></p>
+  <a class="btn reveal" id="mapBtn" href="https://maps.google.com/?q=Riyadh" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+</section>
+
+<section id="program">
+  <h2 class="ar reveal">برنامج الليلة</h2>
+  <ul class="program">
+    <li class="reveal"><span class="t">8:00 PM</span><span class="e"><b>استقبال الضيوف</b><span>مشروبات ترحيبية وموسيقى هادية</span></span></li>
+    <li class="reveal"><span class="t">9:00 PM</span><span class="e"><b>دخول العريس والعروسة</b><span>الرقصة الأولى تحت ضوء النجوم</span></span></li>
+    <li class="reveal"><span class="t">10:00 PM</span><span class="e"><b>العشاء</b><span>بوفيه مفتوح</span></span></li>
+    <li class="reveal"><span class="t">11:30 PM</span><span class="e"><b>تقطيع التورتة والحفلة</b><span>سهرة ورقص لآخر الليل</span></span></li>
+  </ul>
+</section>
+
+<section id="gifts">
+  <h2 class="ar reveal">الهدايا</h2>
+  <p class="sub reveal">حضوركم هو أجمل هدية. ولو حابين تهدونا حاجة، دي اختيارات بسيطة:</p>
+  <div class="gifts">
+    <div class="reveal"><div class="ic">💌</div><b>ظرف نقدي</b><span>في صندوق الهدايا عند مدخل القاعة</span></div>
+    <div class="reveal"><div class="ic">🏦</div><b>تحويل بنكي</b><span id="ibanLine">IBAN: SA00 0000 0000 0000 0000 0000</span></div>
+    <div class="reveal"><div class="ic">🎁</div><b>قائمة هدايا</b><span>اختيارات جاهزة من متجرنا المفضل</span></div>
+    <div class="reveal"><div class="ic">🌙</div><b>شهر العسل</b><span>مساهمة في رحلة أحلامنا</span></div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <h2 class="ar reveal">تأكيد الحضور</h2>
+  <p class="sub reveal">من فضلكم أكّدوا حضوركم قبل <span id="rsvpDeadline">15 ديسمبر 2027</span></p>
+  <form class="rsvp reveal" id="rsvpForm">
+    <input required id="rsvpName" placeholder="الاسم بالكامل">
+    <select id="rsvpAttend">
+      <option value="yes">هحضر إن شاء الله</option>
+      <option value="no">مش هقدر أحضر</option>
+    </select>
+    <select id="rsvpCount">
+      <option value="1">شخص واحد</option>
+      <option value="2">شخصين</option>
+      <option value="3">3 أشخاص</option>
+      <option value="4">4 أشخاص</option>
+    </select>
+    <textarea id="rsvpMsg" rows="3" placeholder="رسالة للعريس والعروسة (اختياري)"></textarea>
+    <button type="submit">إرسال التأكيد ✦</button>
+  </form>
+  <div id="rsvpOk">وصل تأكيدكم، شكرًا ليكم ✦ مستنينكم في ليلتنا</div>
+</section>
+
+<footer>
+  <div class="sig"><span class="groomEcho">Adam</span> &amp; <span class="brideEcho">Salma</span></div>
+  <div>صُنعت بحب بواسطة Nova Digital Invitations</div>
+</footer>
+
+<button id="editBtn">تعديل ✎</button>
+<div id="editor">
+  <h3>تعديل بيانات الدعوة</h3>
+  <label>اسم العريس</label><input id="inGroom" value="Adam">
+  <label>اسم العروسة</label><input id="inBride" value="Salma">
+  <label>التاريخ (يوم · شهر · سنة)</label><input id="inDate" value="31 · 12 · 2027">
+  <label>اليوم والساعة</label><input id="inDay" value="الجمعة — الساعة 8 مساءً">
+  <label>اسم القاعة</label><input id="inVenue" value="قاعة النجوم الكبرى">
+  <label>العنوان</label><input id="inAddr" value="طريق الملك فهد، الرياض">
+  <label>رابط الخريطة</label><input id="inMap" value="https://maps.google.com/?q=Riyadh">
+  <div class="row">
+    <button id="saveEdit">حفظ</button>
+    <button id="closeEdit">إغلاق</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'),stars=document.getElementById('starsVideo'),
+      cover=document.getElementById('cover'),couple=document.getElementById('coupleVideo');
+  // autoplay may be blocked on some phones: poster shows, tap still works
+  if(stars.play)stars.play().catch(function(){});
+  var opened=false;
+  function open(){
+    if(opened)return;opened=true;
+    intro.classList.add('gone');
+    document.body.classList.remove('locked');
+    cover.classList.add('playing');
+    if(couple.play)couple.play().catch(function(){});
+    setTimeout(function(){intro.style.display='none';if(stars.pause)stars.pause();},1300);
+    document.querySelectorAll('#cover .reveal').forEach(function(el,i){
+      setTimeout(function(){el.classList.add('in');},350+i*220);
+    });
+  }
+  intro.addEventListener('click',open);
+  intro.addEventListener('touchend',function(e){e.preventDefault();open();},{passive:false});
+  // if the stars video fails, the poster + tap still open the invitation
+  stars.addEventListener('error',function(){stars.style.display='none';},true);
+  couple.addEventListener('error',function(){couple.style.display='none';},true);
+
+  // scroll reveals
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.18}):null;
+  document.querySelectorAll('section .reveal').forEach(function(el){
+    if(io)io.observe(el);else el.classList.add('in');
+  });
+
+  // countdown to 31 Dec 2027 20:00 Riyadh
+  var target=new Date('2027-12-31T20:00:00+03:00').getTime();
+  function tick(){
+    var d=Math.max(0,target-Date.now());
+    document.getElementById('cdD').textContent=Math.floor(d/864e5);
+    document.getElementById('cdH').textContent=Math.floor(d/36e5)%24;
+    document.getElementById('cdM').textContent=Math.floor(d/6e4)%60;
+    document.getElementById('cdS').textContent=Math.floor(d/1e3)%60;
+  }
+  tick();setInterval(tick,1000);
+
+  // RSVP (demo: confirms on screen; wire to Supabase/WhatsApp per client)
+  document.getElementById('rsvpForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    this.style.display='none';
+    document.getElementById('rsvpOk').style.display='block';
+  });
+
+  // editor
+  var editor=document.getElementById('editor');
+  document.getElementById('editBtn').addEventListener('click',function(){editor.classList.add('open');});
+  document.getElementById('closeEdit').addEventListener('click',function(){editor.classList.remove('open');});
+  document.getElementById('saveEdit').addEventListener('click',function(){
+    var g=document.getElementById('inGroom').value||'Adam',
+        b=document.getElementById('inBride').value||'Salma',
+        dt=document.getElementById('inDate').value;
+    document.getElementById('groomName').textContent=g;
+    document.getElementById('brideName').textContent=b;
+    document.querySelector('.groomEcho').textContent=g;
+    document.querySelector('.brideEcho').textContent=b;
+    document.getElementById('coverDate').textContent=dt;
+    document.getElementById('bigDate').textContent=dt;
+    document.getElementById('dayLine').textContent=document.getElementById('inDay').value;
+    document.getElementById('venueName').textContent=document.getElementById('inVenue').value;
+    document.getElementById('venueAddr').textContent=document.getElementById('inAddr').value;
+    document.getElementById('mapBtn').href=document.getElementById('inMap').value;
+    document.title=g+' & '+b+' — Starlight Invitation';
+    editor.classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
