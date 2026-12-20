@@ -75,7 +75,7 @@ footer .sig{font-family:"Great Vibes",cursive;font-size:34px;color:var(--gold-l)
 #saveEdit{background:linear-gradient(135deg,#c9973f,#d9a85c);color:#1a1206}
 #closeEdit{background:transparent;color:var(--gold-l)}
 
-/* twinkling pearls + falling white petals */
+/* twinkling pearls */
 #sparkles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #sparkles i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(238,214,170,.55) 40%,transparent 72%);box-shadow:0 0 8px 2px rgba(238,214,170,.35);animation:twinkle var(--d) ease-in-out infinite;opacity:.25}
 @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
@@ -294,7 +294,7 @@ header,section,footer{position:relative;z-index:3}
     window.scrollTo({top:0,behavior:'smooth'});
   });
 
-  // background pearls (twinkling sparkles) + light falling white petals
+  // background pearls (twinkling sparkles)
   var sp=document.getElementById('sparkles'),i,el;
   for(i=0;i<130;i++){el=document.createElement('i');var sz=2+Math.random()*5;
     el.style.width=el.style.height=sz+'px';el.style.left=Math.random()*100+'%';el.style.top=Math.random()*100+'%';
